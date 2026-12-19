@@ -2780,7 +2780,7 @@ return renderAt;
 <script>
 {
 // ================= CONFIG =================
-const PUBLIC_URL='https://lkaskey2.github.io/north-pole/';
+const PUBLIC_URL='https://lkaskey2.github.io/Saving-Christmas/';
 const HAS_MUSIC=!!document.getElementById('music').getAttribute('src')&&document.getElementById('music').getAttribute('src').startsWith('data:');
 const INTRO_LEN=97;
 const qs=new URLSearchParams(location.search);
@@ -2851,16 +2851,35 @@ function makeClient(code,pid,onMsg,onStatus){
     setTimeout(()=>onStatus('open'),50);
     return {send:msg=>bc.postMessage({toHost:1,from:pid,msg})};
   }
-  let conn=null,ready=false;const queue=[];
-  const peer=new Peer();
-  const connect=()=>{
-    conn=peer.connect('rtnp-'+code.toLowerCase(),{reliable:true});
-    conn.on('open',()=>{ready=true;onStatus('open');while(queue.length)conn.send(queue.shift());});
-    conn.on('data',d=>d&&d.msg&&onMsg(d.msg));
-    conn.on('close',()=>{ready=false;onStatus('closed');setTimeout(connect,1500);});
-  };
-  peer.on('open',connect);
-  peer.on('error',e=>onStatus('error:'+(e.type||e)));
+  let peer=null,conn=null,ready=false,connecting=false,last=Date.now(),startedAt=0;const queue=[];
+  const hostId='rtnp-'+code.toLowerCase();
+  function start(){
+    connecting=true;ready=false;startedAt=Date.now();
+    try{conn&&conn.close();}catch(_){}
+    try{peer&&peer.destroy();}catch(_){}
+    const pr=new Peer();peer=pr;
+    pr.on('open',()=>{
+      if(pr!==peer)return;
+      const c=pr.connect(hostId,{reliable:true});conn=c;
+      c.on('open',()=>{if(c!==conn)return;ready=true;connecting=false;last=Date.now();onStatus('open');while(queue.length){try{c.send(queue.shift());}catch(_){}}});
+      c.on('data',d=>{if(c!==conn)return;last=Date.now();if(d&&d.msg)onMsg(d.msg);});
+      c.on('close',()=>{if(c===conn)ready=false;});
+    });
+    pr.on('error',e=>{if(pr!==peer)return;connecting=false;onStatus('error:'+(e.type||e));});
+  }
+  start();
+  // heartbeat: ping the TV; if nothing comes back, rebuild the connection
+  setInterval(()=>{
+    if(ready&&conn&&conn.open){try{conn.send({pid,msg:{t:'ping'}});}catch(_){}}
+    const quiet=Date.now()-last;
+    if(!connecting&&quiet>9000){onStatus('reconnecting');start();}
+    else if(connecting&&Date.now()-startedAt>15000){start();}
+  },3000);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return;
+    if(ready&&conn&&conn.open){try{conn.send({pid,msg:{t:'ping'}});}catch(_){}last=Math.min(last,Date.now()-6500);}
+    else if(!connecting)start();
+  });
   return {send:msg=>{const pkt={pid,msg};if(ready&&conn&&conn.open)conn.send(pkt);else queue.push(pkt);}};
 }
 
@@ -2908,6 +2927,7 @@ if(MODE==='tv'){
       lobbyRender();sendAll();return;
     }
     const p=byPid[pid];if(!p)return;
+    if(m.t==='ping'){net.send(pid,{t:'pong'});return;}
     if(m.t==='start'&&pid===S.leader&&S.phase==='lobby'&&S.players.length>=2){startGame();return;}
     if(m.t==='skipIntro'&&pid===S.leader&&S.phase==='intro'){introDone();return;}
     if(m.t==='again'&&pid===S.leader&&S.phase==='over'){resetGame();return;}
