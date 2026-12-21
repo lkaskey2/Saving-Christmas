@@ -56,6 +56,15 @@ button{font:inherit;cursor:pointer}
 .dot{width:2.6vw;height:2.6vw;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.3vw;border:.2vw solid #fff}
 .hint{color:var(--ice);font-size:1.4vw;margin:0}
 
+#lineup{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#13284a,#03070f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.3s;color:#fff;font-family:Helvetica Neue,Arial;text-align:center}
+.lu-row{display:flex;gap:1.3vw;align-items:flex-start}
+.lu{opacity:0;transform:translateY(3vw);animation:luIn .9s ease forwards}
+@keyframes luIn{to{opacity:1;transform:none}}
+.lu-img{height:56vh;border:.3vw solid;border-radius:1vw;background-size:cover;background-position:center top;display:flex;align-items:center;justify-content:center}
+.lu-img span{font-size:8vw;font-weight:900;color:#fff}
+.lu-n{font-weight:900;font-size:1.45vw;margin-top:.7vw;text-shadow:0 0 1vw #000}
+.lu-p{font-size:1.25vw;color:#dbe7ff}
+.lu-pw{font-size:1.05vw;color:#F3D27A;margin-top:.2vw}
 #game{position:absolute;inset:0;display:grid;grid-template-columns:69vw 31vw}
 #boardwrap{position:relative;padding:1.2vw}
 #board{width:100%;height:100%;display:block}
@@ -224,7 +233,7 @@ button{font:inherit;cursor:pointer}
     <p>She is done with the North Pole. She dreams of Italy. Of Spain. Of Ibiza.</p>
     <p>So Santa has made his decision. He is hanging up his snowboard to travel the world with the love of his life.</p>
     <p>But Christmas cannot go without a Santa. He needs a worthy successor.</p>
-    <p>Tonight, the elves race through avalanches, blizzards and snowball ambushes.</p>
+    <p>Tonight, the greatest superheroes on earth have been recruited to compete for the job.</p>
     <p>Be the first to reach the North Pole, and the greatest job on earth is yours.</p>
   </div></div></div>
   <div id="fade"></div>
@@ -2785,6 +2794,7 @@ return renderAt;
 const PUBLIC_URL='https://lkaskey2.github.io/Saving-Christmas/';
 const HAS_MUSIC=!!document.getElementById('music').getAttribute('src')&&document.getElementById('music').getAttribute('src').startsWith('data:');
 const INTRO_LEN=97;
+const NUMW=['Zero','One','Two','Three','Four','Five','Six','Seven'];
 const qs=new URLSearchParams(location.search);
 const LOCAL=qs.has('local');
 const hash=location.hash.replace('#','');
@@ -2840,7 +2850,8 @@ SP[1]={k:'start',l:'Start',c:'start'};
 const PAL={gray:['#4b6480','#8aa3bf'],start:['#c9d6e6','#e8eef6'],blue:['#4FA3FF','#bfe0ff'],coral:['#FF7A3D','#ffc2a3'],red:['#FF3B3B','#ffb3b3'],green:['#5BD16B','#c6f5cc'],pink:['#36D6E7','#c4f6fb'],amber:['#FFB020','#ffe2a3'],purple:['#A78BFA','#ddd2ff'],teal:['#2DD4BF','#b9f5ec'],gold:['#F3D27A','#fff1c4']};
 const CATS=['Math','Architecture','Interior Design','Banking','Communications','Christmas'];
 const SPEED=new URLSearchParams(location.search).has('fast')?0.04:1;
-const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPEED));
+let ABORT=false;
+const sleep=ms=>new Promise((r,j)=>setTimeout(()=>ABORT?j('abort'):r(),ms*SPEED));
 const rnd=n=>Math.floor(Math.random()*n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -2955,6 +2966,7 @@ if(MODE==='tv'){
     if(m.t==='start'&&pid===S.leader&&S.phase==='lobby'&&S.players.length>=2){startGame();return;}
     if(m.t==='skipIntro'&&pid===S.leader&&S.phase==='intro'){introDone();return;}
     if(m.t==='again'&&pid===S.leader&&S.phase==='over'){resetGame();return;}
+    if(m.t==='restart'&&pid===S.leader){startOver();return;}
     if(m.t==='resp'&&p.prompt&&p.prompt.id===m.id&&pending[m.id]){pending[m.id](m.value);}
   }
 
@@ -2971,10 +2983,10 @@ if(MODE==='tv'){
   // ---------- prompts ----------
   let pseq=0;const pending={};
   function ask(p,type,data={},ms=60000,def=null){
-    return new Promise(res=>{
+    return new Promise((res,rej)=>{
       const id=++pseq;let tm=null;
       p.prompt={id,type,data,ms,at:Date.now()};
-      pending[id]=v=>{if(!pending[id])return;delete pending[id];clearTimeout(tm);if(p.prompt&&p.prompt.id===id)p.prompt=null;sendView(p);res(v);};
+      pending[id]=v=>{if(!pending[id])return;delete pending[id];clearTimeout(tm);if(p.prompt&&p.prompt.id===id)p.prompt=null;sendView(p);if(ABORT)rej('abort');else res(v);};
       tm=setTimeout(()=>pending[id]&&pending[id](typeof def==='function'?def():def),ms*(SPEED<1?0.2:1));
       sendView(p);
     });
@@ -3005,8 +3017,19 @@ if(MODE==='tv'){
     if(S.phase!=='intro')return;
     cancelAnimationFrame(introRaf);
     if(HAS_MUSIC){const v0=music.volume;let k=0;const f=setInterval(()=>{k++;music.volume=Math.max(0,v0*(1-k/10));if(k>=10){clearInterval(f);music.pause();music.volume=v0;}},60);}
-    $('intro').hidden=true;$('tv').hidden=false;$('lobby').hidden=true;$('game').hidden=false;
-    beginPlay();
+    S.phase='lineup';
+    lineup().then(()=>{$('intro').hidden=true;$('tv').hidden=false;$('lobby').hidden=true;const g=$('game');g.style.opacity=0;g.hidden=false;
+      beginPlay();requestAnimationFrame(()=>{g.style.transition='opacity 1.4s';g.style.opacity=1;});});
+  }
+  async function lineup(){
+    const ps=S.players,n=ps.length,W=Math.min(15,88/n);
+    const L=document.createElement('div');L.id='lineup';
+    L.innerHTML=`<h1 class="xmas" style="font-size:3.6vw;margin:0 0 .4vw">The Contenders</h1><p style="font-size:1.7vw;color:#cfe3ff;margin:0 0 1.6vw">${NUMW[n]||n} superheroes have been recruited to compete for the job.</p><div class="lu-row">${ps.map((p,i)=>{const H=HEROES[p.hero];const w=PORTRAITS.w&&PORTRAITS.w[p.hero];
+      return `<div class="lu" style="width:${W}vw;animation-delay:${.6+i*.55}s"><div class="lu-img" style="border-color:${H.c};box-shadow:0 0 2.2vw ${H.c}88;${w?`background-image:url(${w})`:`background:${H.c}`}">${w?'':`<span>${esc(H.n[0])}</span>`}</div><div class="lu-n" style="color:${H.c}">${esc(H.n)}</div><div class="lu-p">${esc(p.name)}</div><div class="lu-pw">⚡ ${esc(H.p)}</div></div>`;}).join('')}</div>`;
+    document.body.appendChild(L);
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));L.style.opacity=1;
+    await new Promise(r=>setTimeout(r,(1600+n*550+6500)*SPEED));
+    L.style.opacity=0;await new Promise(r=>setTimeout(r,1300*SPEED));L.remove();
   }
 
   // ---------- board drawing ----------
@@ -3139,7 +3162,22 @@ if(MODE==='tv'){
     drawBoard();dieFace(1);log('The race is on!');sendAll();
     loop();
   }
+  let looping=false;
   async function loop(){
+    looping=true;
+    try{await loopBody();}
+    catch(e){if(e!=='abort')throw e;}
+    finally{looping=false;}
+    if(ABORT){ABORT=false;ovOff();S.players.forEach(p=>p.prompt=null);resetGame();}
+  }
+  function startOver(){
+    if(S.phase==='over'){resetGame();return;}
+    if(S.phase!=='play'||!looping||ABORT)return;
+    ABORT=true;log('The leader started the game over');
+    flash('<h3>Starting over…</h3><p>Everyone back to the Workshop Gate.</p>',2500).catch(()=>{});
+    Object.keys(pending).forEach(id=>pending[id]&&pending[id](null));
+  }
+  async function loopBody(){
     await flash(`<h3>Let the race begin!</h3><p>First to land exactly on the North Pole becomes the new Santa.</p>`,3000);
     while(!S.winner){
       const p=curP();side();sendAll();
@@ -3237,7 +3275,7 @@ if(MODE==='tv'){
       case 'aval':log(`${p.name} got caught in an Avalanche`);await flash(`<h3>AVALANCHE!</h3><p>${esc(p.name)} is swept back 5.</p>`,2000);await moveBy(p,-5);break;
       case 'lights':log(`${p.name} stopped for the Hanukkah lights`);await flash(`<h3>✨ Blue lights</h3><p>${esc(p.name)} got captivated by the wonderful blue lights of Hanukkah and goes back 2.</p>`,2600);await moveBy(p,-2);break;
       case 'cut':log(`${p.name} took a Shortcut`);await flash(`<h3>Candy cane shortcut!</h3><p>${esc(p.name)} climbs up to the Landing.</p>`,1600);await step(p,sp.to);break;
-      case 'gift':{const c=giveCard(p);log(`${p.name} opened a Gift`);sendView(p);await flash(`<h3>🎁 Gift!</h3><p>${esc(p.name)} draws a card.</p>`,1600);side();await enforceHand(p);break;}
+      case 'gift':{const c=giveCard(p);log(`${p.name} opened a Gift`);sendView(p);await flash(`<h3>🎁 Gift!</h3><p>${esc(p.name)} gets a free power card. Check your phone: you can play one card on your turn, before you roll.</p>`,3200);side();await enforceHand(p);break;}
       case 'ask':await askHelp(p);break;
       case 'dreidel':await dreidel(p);break;
       case 'trivia':await trivia(p);break;
@@ -3389,9 +3427,18 @@ if(MODE==='phone'){
     if(v.t!=='view')return;
     const promptChanged=!V||!V.prompt||!v.prompt||V.prompt.id!==(v.prompt&&v.prompt.id);
     V=v;if(promptChanged){busy=false;sel={};}
-    render();
+    render();restartBtn();
   }
   function send(m){cli&&cli.send(m);}
+  let rsArm=0;
+  function restartBtn(){
+    let b=document.getElementById('rsb');
+    const show=V&&V.leader&&V.phase==='play';
+    if(!show){if(b)b.remove();return;}
+    if(!b){b=document.createElement('button');b.id='rsb';b.style.cssText='display:block;margin:28px auto 18px;background:none;border:1px solid #6b7da8;color:#b9c6e4;border-radius:10px;padding:10px 18px;font-size:14px';
+      b.onclick=()=>{if(Date.now()-rsArm<4000){send({t:'restart'});rsArm=0;b.textContent='Starting over…';return;}rsArm=Date.now();b.textContent='Tap again to start over';setTimeout(()=>{if(b.isConnected&&Date.now()-rsArm>=4000)b.textContent='↺ Start over';},4100);};
+      b.textContent='↺ Start over';document.body.appendChild(b);}
+  }
   function resp(value){if(!V.prompt||busy)return;busy=true;send({t:'resp',id:V.prompt.id,value});render();}
   function header(){
     const me=V.me;$('phDot').setAttribute('style',dotStyle(me.hero,me.color));$('phDot').textContent=(me.name[0]||'?').toUpperCase();
