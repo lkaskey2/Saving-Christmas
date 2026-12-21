@@ -57,10 +57,12 @@ button{font:inherit;cursor:pointer}
 .hint{color:var(--ice);font-size:1.4vw;margin:0}
 
 #lineup{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#13284a,#03070f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.3s;color:#fff;font-family:Helvetica Neue,Arial;text-align:center}
+.lu-go{margin-top:2.2vw;font-size:1.8vw;color:#fff;background:rgba(243,210,122,.14);border:.15vw solid #F3D27A;border-radius:1vw;padding:.8vw 2vw;animation:luPulse 1.8s ease-in-out infinite}
+@keyframes luPulse{50%{box-shadow:0 0 2vw #F3D27A88}}
 .lu-row{display:flex;gap:1.3vw;align-items:flex-start}
 .lu{opacity:0;transform:translateY(3vw);animation:luIn .9s ease forwards}
 @keyframes luIn{to{opacity:1;transform:none}}
-.lu-img{height:56vh;border:.3vw solid;border-radius:1vw;background-size:cover;background-position:center top;display:flex;align-items:center;justify-content:center}
+.lu-img{height:50vh;border:.3vw solid;border-radius:1vw;background-size:cover;background-position:center top;display:flex;align-items:center;justify-content:center}
 .lu-img span{font-size:8vw;font-weight:900;color:#fff}
 .lu-n{font-weight:900;font-size:1.45vw;margin-top:.7vw;text-shadow:0 0 1vw #000}
 .lu-p{font-size:1.25vw;color:#dbe7ff}
@@ -2968,6 +2970,7 @@ if(MODE==='tv'){
     if(m.t==='skipIntro'&&pid===S.leader&&S.phase==='intro'){introDone();return;}
     if(m.t==='again'&&pid===S.leader&&S.phase==='over'){resetGame();return;}
     if(m.t==='restart'&&pid===S.leader){startOver();return;}
+    if(m.t==='go'&&pid===S.leader&&S.phase==='lineup'&&lineupGo){lineupGo();return;}
     if(m.t==='resp'&&p.prompt&&p.prompt.id===m.id&&pending[m.id]){pending[m.id](m.value);}
   }
 
@@ -3018,10 +3021,11 @@ if(MODE==='tv'){
     if(S.phase!=='intro')return;
     cancelAnimationFrame(introRaf);
     if(HAS_MUSIC){const v0=music.volume;let k=0;const f=setInterval(()=>{k++;music.volume=Math.max(0,v0*(1-k/10));if(k>=10){clearInterval(f);music.pause();music.volume=v0;}},60);}
-    S.phase='lineup';
+    S.phase='lineup';sendAll();
     lineup().then(()=>{$('intro').hidden=true;$('tv').hidden=false;$('lobby').hidden=true;const g=$('game');g.style.opacity=0;g.hidden=false;
       beginPlay();requestAnimationFrame(()=>{g.style.transition='opacity 1.4s';g.style.opacity=1;});});
   }
+  let lineupGo=null;
   async function lineup(){
     const ps=S.players,n=ps.length,W=Math.min(15,88/n);
     const L=document.createElement('div');L.id='lineup';
@@ -3029,7 +3033,9 @@ if(MODE==='tv'){
       return `<div class="lu" style="width:${W}vw;animation-delay:${.6+i*.55}s"><div class="lu-img" style="border-color:${H.c};box-shadow:0 0 2.2vw ${H.c}88;${w?`background-image:url(${w})`:`background:${H.c}`}">${w?'':`<span>${esc(H.n[0])}</span>`}</div><div class="lu-n" style="color:${H.c}">${esc(H.n)}</div><div class="lu-p">${esc(p.name)}</div><div class="lu-pw">⚡ ${esc(H.p)}</div></div>`;}).join('')}</div>`;
     document.body.appendChild(L);
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));L.style.opacity=1;
-    await new Promise(r=>setTimeout(r,(1600+n*550+6500)*SPEED));
+    await new Promise(r=>setTimeout(r,(1600+n*550)*SPEED));
+    const go=document.createElement('div');go.className='lu-go';go.innerHTML=`<b>${esc((S.players.find(x=>x.pid===S.leader)||{name:'Leader'}).name)}</b>, tap <b>Begin the race</b> on your phone when everyone is ready.`;L.appendChild(go);
+    await new Promise(r=>{lineupGo=r;L.onclick=r;});lineupGo=null;
     L.style.opacity=0;await new Promise(r=>setTimeout(r,1300*SPEED));L.remove();
   }
 
@@ -3493,6 +3499,10 @@ if(MODE==='phone'){
       const b=$('stb');if(b)b.onclick=()=>{send({t:'start'});b.disabled=true;b.textContent='Starting…';};
       M.querySelectorAll('[data-hero]').forEach(x=>x.onclick=()=>send({t:'hero',id:x.dataset.hero}));
       return;
+    }
+    if(V.phase==='lineup'){
+      M.innerHTML=V.leader?`<h2>Meet the contenders 📺</h2><p>When everyone is ready, start the race.</p><button class="pbtn" id="go">Begin the race</button>`:`<h2>Meet the contenders 📺</h2><p>Waiting for the leader to start the race.</p>`;
+      const b=$('go');if(b)b.onclick=()=>{send({t:'go'});b.disabled=true;b.textContent='Starting…';};return;
     }
     if(V.phase==='intro'){
       M.innerHTML=`<h2>Eyes on the TV! 📺</h2><p>The story is starting.</p>${V.leader?'<button class="pbtn sec" id="sk">Skip the intro</button>':''}`;
