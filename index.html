@@ -65,6 +65,12 @@ button{font:inherit;cursor:pointer}
 .hl{animation:hlP 0.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes hlP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.55}}
 .hlbig{display:inline-block;color:#fff;font-weight:900;font-size:3vw;letter-spacing:.1vw;padding:.4vw 2vw;border-radius:.8vw;margin-bottom:.6vw;animation:luPulse 1.2s ease-in-out infinite}
+#bigdie{position:fixed;left:34.5vw;top:50vh;width:13vw;height:13vw;margin:-6.5vw 0 0 -6.5vw;background:linear-gradient(145deg,#fff,#dfe3ee);border-radius:2.2vw;box-shadow:0 2vw 4vw #000b,inset 0 -.5vw 0 #b9c0d4;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:1.7vw;gap:.5vw;z-index:40;animation:bdTumble 1.4s cubic-bezier(.25,.8,.35,1) both;pointer-events:none}
+#bigdie i{border-radius:50%;background:radial-gradient(circle at 35% 35%,#444,#000);visibility:hidden}
+#bigdie.land{animation:bdLand .55s ease-out both}
+#bigdie.out{opacity:0;transition:opacity .3s}
+@keyframes bdTumble{0%{transform:translate(-26vw,-34vh) rotate(-540deg) scale(.45)}30%{transform:translate(-9vw,8vh) rotate(-200deg) scale(1.05)}45%{transform:translate(-4vw,-7vh) rotate(-100deg) scale(1)}60%{transform:translate(-1vw,4vh) rotate(-30deg)}75%{transform:translate(0,-2vh) rotate(-8deg)}88%{transform:translate(0,.6vh) rotate(2deg)}100%{transform:none}}
+@keyframes bdLand{0%{transform:scale(1)}35%{transform:scale(1.3);box-shadow:0 0 5vw #F3D27A,0 2vw 4vw #000b}100%{transform:scale(1.15);box-shadow:0 0 3vw #F3D27A99,0 2vw 4vw #000b}}
 .lu-go{margin-top:2.2vw;font-size:1.8vw;color:#fff;background:rgba(243,210,122,.14);border:.15vw solid #F3D27A;border-radius:1vw;padding:.8vw 2vw;animation:luPulse 1.8s ease-in-out infinite}
 @keyframes luPulse{50%{box-shadow:0 0 2vw #F3D27A88}}
 .lu-row{display:flex;gap:1.3vw;align-items:flex-start}
@@ -2821,11 +2827,11 @@ SP[27]={k:'plus3',l:'+3',c:'blue',why:'Found a hidden tunnel through the ice',ho
 SP[18]={k:'hip',l:'Broken|hip',c:'red'};
 SP[28]={k:'aval',l:'Avalanche',c:'red'};
 SP[21]={k:'lights',l:'Blue|lights',c:'coral'};
-[12,16,25,32,36].forEach(i=>SP[i]={k:'ask',l:'Help|Trivia',c:'green'});
+[12,16,25,32,36].forEach(i=>SP[i]={k:'ask',l:'Trivia|Teammates',c:'green'});
 SP[10]={k:'cut',l:'Shortcut',c:'pink',to:23};SP[19]={k:'cut',l:'Shortcut',c:'pink',to:30};
 SP[23]={k:'land',l:'Landing',c:'pink'};SP[30]={k:'land',l:'Landing',c:'pink'};
 [5,22].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
-[15,33].forEach(i=>SP[i]={k:'bgift',l:'Bonus|Trivia',c:'amber'});
+[15,33].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
 [8,17,26,34].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
 SP[20]={k:'dreidel',l:'Dreidel',c:'amber'};
 [37,38,39].forEach(i=>SP[i]={k:'safe',l:'Safe',c:'teal'});
@@ -3118,7 +3124,7 @@ if(MODE==='tv'){
         if(s==='plus3')p.pos=cl(p.pos+3);else if(s==='back2'||s==='lights')p.pos=cl(p.pos-2);else if(s==='aval')p.pos=cl(p.pos-5);
         else if(s==='hip')p.skip=true;else if(s==='cut')p.pos=SP[p.pos].to;else if(s==='gift')p.c=Math.min(5,p.c+1);
         else if(s==='bgift'){if(R()<.5)p.pos=cl(p.pos+(R()<.75?2*roll:-3*roll));}
-        else if(s==='ask'){const h=st.filter(x=>x!==p)[Math.floor(R()*(N-1))];const d=R()<.75?2:-1;p.pos=cl(p.pos+d);h.pos=cl(h.pos+d);}
+        else if(s==='ask'){const h=st.filter(x=>x!==p)[Math.floor(R()*(N-1))];if(R()<.8){p.pos=cl(p.pos+roll);h.pos=cl(h.pos+roll);}}
         else if(s==='trivia'){if(R()<.7)p.pos=cl(p.pos+roll);}
         else if(s==='dreidel'){const f=R();if(f<.25)p.pos=cl(p.pos+8);else if(f<.5)p.pos=cl(p.pos+4);else if(f<.75&&R()<.7)p.pos=cl(p.pos+roll);}
       }
@@ -3137,7 +3143,12 @@ if(MODE==='tv'){
   function log(s){S.log.unshift(s);side();}
   const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
   function dieFace(n){[...$('die').children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
-  async function rollDie(){const D=$('die');D.classList.add('roll');for(let k=0;k<9;k++){dieFace(1+rnd(6));await sleep(70);}D.classList.remove('roll');const n=1+rnd(6);dieFace(n);return n;}
+  function bigFace(B,n){[...B.children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
+  async function rollDie(){const D=$('die');D.classList.add('roll');
+    const B=document.createElement('div');B.id='bigdie';B.innerHTML='<i></i>'.repeat(9);document.body.appendChild(B);
+    for(let k=0;k<14;k++){const f=1+rnd(6);dieFace(f);bigFace(B,f);await sleep(60+k*8);}
+    D.classList.remove('roll');const n=1+rnd(6);dieFace(n);bigFace(B,n);B.classList.add('land');
+    await sleep(1000);B.classList.add('out');await sleep(300);B.remove();return n;}
 
   // ---------- overlay ----------
   function ov(html){const O=$('ov');O.innerHTML=html;O.hidden=false;}
@@ -3301,7 +3312,7 @@ if(MODE==='tv'){
       case 'back2':log(`${p.name} hit a Snowdrift`);await flash(`<h3>Snowdrift</h3><p>${esc(p.name)} goes back 2.</p>`,1600);await moveBy(p,-2);break;
       case 'aval':log(`${p.name} got caught in an Avalanche`);await flash(`<h3>AVALANCHE!</h3><p>${esc(p.name)} is swept back 5.</p>`,2000);await moveBy(p,-5);break;
       case 'lights':log(`${p.name} stopped for the Hanukkah lights`);await flash(`<h3>✨ Blue lights</h3><p>${esc(p.name)} got captivated by the wonderful blue lights of Hanukkah and goes back 2.</p>`,2600);await moveBy(p,-2);break;
-      case 'cut':log(`${p.name} took a Shortcut`);await flash(`<h3>Candy cane shortcut!</h3><p>${esc(p.name)} climbs up to the Landing.</p>`,1600);await step(p,sp.to);break;
+      case 'cut':log(`${p.name} took a Shortcut`);await flash(`<h3>Shortcut!</h3><p>${esc(p.name)} climbs the rope ladder up to the Landing.</p>`,1600);await step(p,sp.to);break;
       case 'gift':await trivia(p);break;
       case 'ask':await askHelp(p);break;
       case 'dreidel':await dreidel(p);break;
@@ -3324,21 +3335,23 @@ if(MODE==='tv'){
     if(ok){log(`${p.name} won the bonus (+${up})`);await moveBy(p,up);}else{log(`${p.name} lost the bonus (−${down})`);await moveBy(p,-down);}
   }
   async function askHelp(p){
-    const avail=S.players.filter(x=>x!==p);
-    ov(`<div class="card"><div class="hlbig" style="background:#1f8a4c">📞 ASK FOR HELP</div><h3>Help Trivia</h3><p>${esc(p.name)} needs a lifeline. Who will answer the trivia question?</p><div class="spin" id="hs">…</div></div>`);
+    const avail=S.players.filter(x=>x!==p),roll=p.lastRoll||1;
+    ov(`<div class="card"><div class="hlbig" style="background:#1f8a4c">🤝 TRIVIA TEAMMATES</div><p>${esc(p.name)} gets a teammate for this question. Who will it be?</p><div class="spin" id="hs">…</div></div>`);
     for(let k=0;k<14;k++){const x=avail[k%avail.length];const e=$('hs');if(e){e.textContent=x.name;e.style.color=x.color;}await sleep(90+k*12);}
     const h=avail[rnd(avail.length)];
     $('hs').textContent=h.name;$('hs').style.color=h.color;
     await sleep(1400);
     const cat=CATS[rnd(CATS.length)];const q=pickQ(cat,'e');
-    ov(qCard(q,cat,null,`<p><b style="color:${h.color}">${esc(h.name)}</b> answers to help <b style="color:${p.color}">${esc(p.name)}</b> · right: both move up 2 · wrong: both go back 1</p>`));runTimer(15000);
-    const v=await ask(h,'answer',{},15000,null);
+    ov(qCard(q,cat,null,`<p><b style="color:${p.color}">${esc(p.name)}</b> and <b style="color:${h.color}">${esc(h.name)}</b> work together. Agree on an answer, then either of you taps it. Right: you both move up ${roll}.</p>`));runTimer(25000);
+    const v=await new Promise(res=>{let done=false,left=2;
+      const got=(x,v)=>{if(done)return;if(v==null){if(--left<=0){done=true;res(null);}return;}done=true;[p,h].forEach(y=>{if(y!==x)cancelPrompt(y);});res(v);};
+      ask(p,'answer',{team:h.name},25000,null).then(v=>got(p,v));ask(h,'answer',{team:p.name},25000,null).then(v=>got(h,v));});
     const ok=v===q.a;
     $('op'+q.a).classList.add('right');if(v!=null&&!ok){const e=$('op'+v);if(e)e.classList.add('wrong');}
-    $('qs').innerHTML=v==null?'Time ran out! Both go back 1.':(ok?`<b style="color:#27500A">Correct!</b> ${esc(p.name)} and ${esc(h.name)} both move up 2.`:`<b style="color:#A32D2D">Wrong!</b> ${esc(p.name)} and ${esc(h.name)} both go back 1.`);
+    $('qs').innerHTML=v==null?'Time ran out! No move this time.':(ok?`<b style="color:#27500A">Correct!</b> ${esc(p.name)} and ${esc(h.name)} both move up ${roll}.`:`<b style="color:#A32D2D">Wrong!</b> No move this time.`);
     await sleep(2800);ovOff();
-    if(ok){log(`${h.name} helped ${p.name}: both +2`);await moveBy(p,2);await moveBy(h,2);}
-    else{log(`${h.name} couldn't help ${p.name}: both −1`);await moveBy(p,-1);await moveBy(h,-1);}
+    if(ok){log(`${p.name} and ${h.name} got it together: both +${roll}`);await moveBy(p,roll);await moveBy(h,roll);}
+    else log(`${p.name} and ${h.name} missed the teammate question`);
   }
   async function dreidel(p){
     if(p.menorah){await flash(`<h3>Menorah</h3><p>${esc(p.name)} already spun the dreidel this game.</p>`,1800);return;}
@@ -3348,12 +3361,12 @@ if(MODE==='tv'){
     const dr=$('dr'),L=$('ddl');let per=.12;dr.style.animation=`drSpin ${per}s linear infinite, drWob .5s ease-in-out infinite`;
     for(let k=0;k<26;k++){L.textContent=F[k%4][0];await sleep(per*500);per*=1.09;dr.style.animationDuration=`${per}s, .5s`;}
     const r=F[rnd(4)];L.textContent=r[0];dr.style.animation='none';dr.style.transform='rotate(24deg) translateY(1vw)';await sleep(500);
-    const msg={Gimel:'Gimel! Ahead 8 spaces.',Hei:'Hei! Ahead 4 spaces.',Shin:'Shin! Answer a trivia question to move up.',Nun:'Nun! Your candle stays lit: for 3 turns anyone who wrestles you loses.'}[r[1]];
+    const msg={Gimel:'Gimel! Ahead 8 spaces.',Hei:'Hei! Ahead 4 spaces.',Shin:'Shin! Answer a trivia question to move up.',Nun:'Nun! Nothing happens this time.'}[r[1]];
     $('dw').textContent=msg;await sleep(2600);ovOff();log(`${p.name} spun ${r[1]}`);
     if(r[1]==='Gimel')await moveBy(p,8);
     else if(r[1]==='Hei')await moveBy(p,4);
     else if(r[1]==='Shin')await trivia(p);
-    else{p.nun=3;side();}
+
   }
   function pickQ(cat,diff){
     const pool=QUESTIONS.filter(q=>q.c===cat&&q.d===diff&&!S.used[q.q]);
@@ -3518,7 +3531,7 @@ if(MODE==='phone'){
         M.innerHTML=`<h2>The challenge is yours!</h2><p>${esc(d.from)}'s challenge was passed to you: <b>${esc(d.cat)}</b> · ${d.diff==='h'?'Hard':'Easy'}. Get ready!</p><button class="pbtn" id="ok">Bring it on</button>`;
         $('ok').onclick=()=>resp(true);break;
       case 'answer':
-        M.innerHTML=`<h2>Look at the TV and answer!</h2><div class="abcd">${'ABCD'.split('').map((L,i)=>`<button class="pbtn" data-a="${i}">${L}</button>`).join('')}</div>`;
+        M.innerHTML=`<h2>Look at the TV and answer!</h2>${d.team?`<p>🤝 You and <b>${esc(d.team)}</b> are teammates. Agree on an answer, then either of you taps it.</p>`:''}<div class="abcd">${'ABCD'.split('').map((L,i)=>`<button class="pbtn" data-a="${i}">${L}</button>`).join('')}</div>`;
         M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>resp(+b.dataset.a));break;
       case 'bonus':
         M.innerHTML=`<h2>⭐ Bonus Trivia!</h2><p>You rolled a <b>${d.roll}</b>. Answer one trivia question:</p><p>✅ Right: move up <b>${d.up}</b><br>❌ Wrong: go back <b>${d.down}</b></p><button class="pbtn" id="by">Take the risk</button><button class="pbtn sec" id="bn">No thanks</button>`;
