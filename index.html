@@ -3116,6 +3116,7 @@ if(MODE==='tv'){
   let oddsKey='',ODDS={};
   function winOdds(){
     const ord=S.order.map(i=>S.players[i]);const N=ord.length;if(N<2)return {};
+    if(S.turn===0&&ord.every(p=>p.pos===1)){const e={};ord.forEach(p=>e[p.pid]=100/N);return e;}
     const key=S.turn+'|'+ord.map(p=>[p.pos,p.skip?1:0,p.cards.length,p.powerUsed?1:0].join(',')).join(';');
     if(key===oddsKey)return ODDS;oddsKey=key;
     const K=2500,wins=new Array(N).fill(0),R=Math.random,d6=()=>1+Math.floor(R()*6),cl=v=>Math.max(1,Math.min(39,v));
