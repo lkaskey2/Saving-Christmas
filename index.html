@@ -62,6 +62,9 @@ button{font:inherit;cursor:pointer}
 .dr-shadow{position:absolute;left:2vw;right:2vw;bottom:-.6vw;height:1.2vw;border-radius:50%;background:radial-gradient(#0008,transparent 70%)}
 @keyframes drSpin{0%{transform:scaleX(1)}50%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
 @keyframes drWob{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+.hl{animation:hlP 0.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hlP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.55}}
+.hlbig{display:inline-block;color:#fff;font-weight:900;font-size:3vw;letter-spacing:.1vw;padding:.4vw 2vw;border-radius:.8vw;margin-bottom:.6vw;animation:luPulse 1.2s ease-in-out infinite}
 .lu-go{margin-top:2.2vw;font-size:1.8vw;color:#fff;background:rgba(243,210,122,.14);border:.15vw solid #F3D27A;border-radius:1vw;padding:.8vw 2vw;animation:luPulse 1.8s ease-in-out infinite}
 @keyframes luPulse{50%{box-shadow:0 0 2vw #F3D27A88}}
 .lu-row{display:flex;gap:1.3vw;align-items:flex-start}
@@ -2818,7 +2821,7 @@ SP[27]={k:'plus3',l:'+3',c:'blue',why:'Found a hidden tunnel through the ice',ho
 SP[18]={k:'hip',l:'Broken|hip',c:'red'};
 SP[28]={k:'aval',l:'Avalanche',c:'red'};
 SP[21]={k:'lights',l:'Blue|lights',c:'coral'};
-[12,16,25,32,36].forEach(i=>SP[i]={k:'ask',l:'Ask for|help',c:'green'});
+[12,16,25,32,36].forEach(i=>SP[i]={k:'ask',l:'Help|Trivia',c:'green'});
 SP[10]={k:'cut',l:'Shortcut',c:'pink',to:23};SP[19]={k:'cut',l:'Shortcut',c:'pink',to:30};
 SP[23]={k:'land',l:'Landing',c:'pink'};SP[30]={k:'land',l:'Landing',c:'pink'};
 [5,22].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
@@ -2914,7 +2917,7 @@ if(MODE==='tv'){
     $('joinUrl').textContent=url;$('joinCode').textContent=code;
     try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});}catch(e){$('qr').textContent='QR unavailable';}
     net=makeHost(code,onMsg,s=>$('netStatus').textContent=s);
-    window.__np={S,code,get dreidel(){return dreidel},get trivia(){return trivia}};
+    window.__np={S,code,get dreidel(){return dreidel},get trivia(){return trivia},get resolve(){return (p)=>{placePieces();return resolveSpace(p)}}};
   };
   function lobbyRender(){
     const L=$('lobbyList');
@@ -3283,6 +3286,13 @@ if(MODE==='tv'){
     await moveBy(loser,-3);sendView(loser);sendView(winner);side();
   }
   async function resolveSpace(p){
+    const sp=SP[p.pos];if(!sp||!pieceLayer)return resolveSpace0(p);
+    const {x,y}=XY[p.pos],R=p.pos===40?60:50,ring=PAL[sp.c][0];
+    const hl=el('circle',{cx:x,cy:y,r:R+10,fill:ring,'fill-opacity':.18,stroke:'#fff','stroke-width':7,class:'hl'},pieceLayer.parentNode);
+    pieceLayer.parentNode.insertBefore(hl,pieceLayer);
+    try{return await resolveSpace0(p);}finally{hl.remove();}
+  }
+  async function resolveSpace0(p){
     const sp=SP[p.pos];if(!sp)return;
     switch(sp.k){
       case 'plus3':log(`${p.name}: ${sp.why} (+3)`);await flash(`<h3>${esc(sp.why)}!</h3><p>${esc(p.name)}: ${esc(sp.how)}</p>`,2400);await moveBy(p,3);break;
@@ -3315,7 +3325,7 @@ if(MODE==='tv'){
   }
   async function askHelp(p){
     const avail=S.players.filter(x=>x!==p);
-    ov(`<div class="card"><h3>Phone a friend!</h3><p>${esc(p.name)} needs a lifeline. Who picks up?</p><div class="spin" id="hs">…</div></div>`);
+    ov(`<div class="card"><div class="hlbig" style="background:#1f8a4c">📞 ASK FOR HELP</div><h3>Help Trivia</h3><p>${esc(p.name)} needs a lifeline. Who will answer the trivia question?</p><div class="spin" id="hs">…</div></div>`);
     for(let k=0;k<14;k++){const x=avail[k%avail.length];const e=$('hs');if(e){e.textContent=x.name;e.style.color=x.color;}await sleep(90+k*12);}
     const h=avail[rnd(avail.length)];
     $('hs').textContent=h.name;$('hs').style.color=h.color;
