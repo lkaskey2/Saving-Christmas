@@ -71,6 +71,18 @@ button{font:inherit;cursor:pointer}
 #bigdie.out{opacity:0;transition:opacity .3s}
 @keyframes bdTumble{0%{transform:translate(-26vw,-34vh) rotate(-540deg) scale(.45)}30%{transform:translate(-9vw,8vh) rotate(-200deg) scale(1.05)}45%{transform:translate(-4vw,-7vh) rotate(-100deg) scale(1)}60%{transform:translate(-1vw,4vh) rotate(-30deg)}75%{transform:translate(0,-2vh) rotate(-8deg)}88%{transform:translate(0,.6vh) rotate(2deg)}100%{transform:none}}
 @keyframes bdLand{0%{transform:scale(1)}35%{transform:scale(1.3);box-shadow:0 0 5vw #F3D27A,0 2vw 4vw #000b}100%{transform:scale(1.15);box-shadow:0 0 3vw #F3D27A99,0 2vw 4vw #000b}}
+.d3-scene{position:relative;width:16vw;height:22vw;margin:.5vw auto;perspective:60vw}
+.d3{position:absolute;left:50%;top:42%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-16deg)}
+.d3-face,.d3-top{position:absolute;width:8vw;height:8vw;left:-4vw;top:-4vw;box-sizing:border-box;border:.25vw solid #F3D27A}
+.d3-face{background:linear-gradient(90deg,#1e3a8a,#2563eb 45%,#1d4ed8 70%,#172554);color:#F3D27A;font:900 5.2vw/7.5vw serif;text-align:center;text-shadow:0 .2vw .3vw #0008}
+.d3-top{background:radial-gradient(#3b82f6,#1e40af);transform:rotateX(90deg) translateZ(4vw)}
+.d3-handle{position:absolute;width:1.5vw;height:5.5vw;left:-.75vw;top:-9.3vw;background:linear-gradient(90deg,#8a6a1f,#f3d27a,#8a6a1f);border-radius:.6vw .6vw .2vw .2vw}
+.d3-tip{position:absolute;width:8vw;height:6vw;left:-4vw;top:4vw;transform-origin:50% 0;background:linear-gradient(90deg,#172554,#1d4ed8 50%,#172554);clip-path:polygon(0 0,100% 0,50% 100%)}
+.d3-shadow{position:absolute;left:4vw;right:4vw;bottom:2.2vw;height:1.4vw;border-radius:50%;background:radial-gradient(#000a,transparent 70%)}
+#die.roll3{animation:dieTumble .34s linear infinite}
+@keyframes dieTumble{0%{transform:perspective(30vw) rotateX(0) rotateY(0) translateY(0)}25%{transform:perspective(30vw) rotateX(90deg) rotateY(45deg) translateY(-.8vw)}50%{transform:perspective(30vw) rotateX(180deg) rotateY(90deg) translateY(0)}75%{transform:perspective(30vw) rotateX(270deg) rotateY(135deg) translateY(-.8vw)}100%{transform:perspective(30vw) rotateX(360deg) rotateY(180deg) translateY(0)}}
+#die.landed{animation:dieLand .6s ease-out}
+@keyframes dieLand{0%{transform:scale(.85)}40%{transform:scale(1.28);box-shadow:0 0 2.5vw #F3D27A}100%{transform:scale(1);box-shadow:0 0 1vw #F3D27A66}}
 .lu-go{margin-top:2.2vw;font-size:1.8vw;color:#fff;background:rgba(243,210,122,.14);border:.15vw solid #F3D27A;border-radius:1vw;padding:.8vw 2vw;animation:luPulse 1.8s ease-in-out infinite}
 @keyframes luPulse{50%{box-shadow:0 0 2vw #F3D27A88}}
 .lu-row{display:flex;gap:1.3vw;align-items:flex-start}
@@ -3144,11 +3156,9 @@ if(MODE==='tv'){
   const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
   function dieFace(n){[...$('die').children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
   function bigFace(B,n){[...B.children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
-  async function rollDie(){const D=$('die');D.classList.add('roll');
-    const B=document.createElement('div');B.id='bigdie';B.innerHTML='<i></i>'.repeat(9);document.body.appendChild(B);
-    for(let k=0;k<14;k++){const f=1+rnd(6);dieFace(f);bigFace(B,f);await sleep(60+k*8);}
-    D.classList.remove('roll');const n=1+rnd(6);dieFace(n);bigFace(B,n);B.classList.add('land');
-    await sleep(1000);B.classList.add('out');await sleep(300);B.remove();return n;}
+  async function rollDie(){const D=$('die');D.classList.remove('landed');D.classList.add('roll3');
+    for(let k=0;k<16;k++){dieFace(1+rnd(6));await sleep(55+k*9);}
+    const n=1+rnd(6);dieFace(n);D.classList.remove('roll3');void D.offsetWidth;D.classList.add('landed');await sleep(650);return n;}
 
   // ---------- overlay ----------
   function ov(html){const O=$('ov');O.innerHTML=html;O.hidden=false;}
@@ -3357,10 +3367,12 @@ if(MODE==='tv'){
     if(p.menorah){await flash(`<h3>Menorah</h3><p>${esc(p.name)} already spun the dreidel this game.</p>`,1800);return;}
     p.menorah=true;
     const F=[['נ','Nun'],['ג','Gimel'],['ה','Hei'],['ש','Shin']];
-    ov(`<div class="card"><h3>Spin the dreidel!</h3><div class="dr-wrap"><div class="dr" id="dr"><svg viewBox="0 0 120 200" width="100%" height="100%"><defs><linearGradient id="drg" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><rect x="52" y="6" width="16" height="44" rx="6" fill="#c7a24a"/><path d="M14 50 H106 V128 L60 194 L14 128 Z" fill="url(#drg)" stroke="#0b1a3d" stroke-width="4"/><text id="ddl" x="60" y="112" text-anchor="middle" font-size="58" font-weight="900" fill="#F3D27A" font-family="serif">נ</text></svg></div><div class="dr-shadow"></div></div><p id="dw" style="font-size:2vw;min-height:2.6vw"></p></div>`);
-    const dr=$('dr'),L=$('ddl');let per=.12;dr.style.animation=`drSpin ${per}s linear infinite, drWob .5s ease-in-out infinite`;
-    for(let k=0;k<26;k++){L.textContent=F[k%4][0];await sleep(per*500);per*=1.09;dr.style.animationDuration=`${per}s, .5s`;}
-    const r=F[rnd(4)];L.textContent=r[0];dr.style.animation='none';dr.style.transform='rotate(24deg) translateY(1vw)';await sleep(500);
+    const ri=rnd(4),r=F[ri];
+    ov(`<div class="card"><h3>Spin the dreidel!</h3><div class="d3-scene"><div class="d3-shadow" id="d3s"></div><div class="d3" id="d3">${F.map((f,i)=>`<div class="d3-face" style="transform:rotateY(${i*90}deg) translateZ(4vw)">${f[0]}</div>`).join('')}<div class="d3-top"></div><div class="d3-handle" style="transform:rotateY(0deg)"></div><div class="d3-handle" style="transform:rotateY(90deg)"></div>${[0,1,2,3].map(i=>`<div class="d3-tip" style="transform:rotateY(${i*90}deg) translateZ(4vw) rotateX(TIPdeg)"></div>`).join('')}</div></div><p id="dw" style="font-size:2vw;min-height:2.6vw"></p></div>`.replace(/TIP/g,'-41.8'));
+    const D3=$('d3'),T=5200*SPEED,target=360*9+((360-ri*90)%360);
+    await new Promise(res=>{const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/Math.max(1,T)),e=1-Math.pow(1-k,3),a=target*e,w=(1-e)*10*Math.sin(now/90);
+      D3.style.transform=`rotateX(-16deg) rotateZ(${w}deg) rotateY(${a}deg)`;if(k<1)requestAnimationFrame(f);else res();};requestAnimationFrame(f);});
+    D3.style.transition='transform .6s cubic-bezier(.5,0,.6,1.4)';D3.style.transform=`rotateX(-16deg) rotateZ(26deg) translateX(1.5vw) rotateY(${target}deg)`;await sleep(700);
     const msg={Gimel:'Gimel! Ahead 8 spaces.',Hei:'Hei! Ahead 4 spaces.',Shin:'Shin! Answer a trivia question to move up.',Nun:'Nun! Nothing happens this time.'}[r[1]];
     $('dw').textContent=msg;await sleep(2600);ovOff();log(`${p.name} spun ${r[1]}`);
     if(r[1]==='Gimel')await moveBy(p,8);
