@@ -57,6 +57,11 @@ button{font:inherit;cursor:pointer}
 .hint{color:var(--ice);font-size:1.4vw;margin:0}
 
 #lineup{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#13284a,#03070f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.3s;color:#fff;font-family:Helvetica Neue,Arial;text-align:center}
+.dr-wrap{position:relative;width:12vw;height:20vw;margin:1vw auto}
+.dr{width:12vw;height:20vw;transform-origin:50% 95%;transition:transform .5s ease-out}
+.dr-shadow{position:absolute;left:2vw;right:2vw;bottom:-.6vw;height:1.2vw;border-radius:50%;background:radial-gradient(#0008,transparent 70%)}
+@keyframes drSpin{0%{transform:scaleX(1)}50%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+@keyframes drWob{0%,100%{rotate:-6deg}50%{rotate:6deg}}
 .lu-go{margin-top:2.2vw;font-size:1.8vw;color:#fff;background:rgba(243,210,122,.14);border:.15vw solid #F3D27A;border-radius:1vw;padding:.8vw 2vw;animation:luPulse 1.8s ease-in-out infinite}
 @keyframes luPulse{50%{box-shadow:0 0 2vw #F3D27A88}}
 .lu-row{display:flex;gap:1.3vw;align-items:flex-start}
@@ -2596,134 +2601,107 @@ var qrcode = function() {
 }));
 </script>
 <script>const QUESTIONS=[
-// ---------- MATH ----------
-{c:'Math',d:'e',q:'What is 7 × 8?',o:['54','56','58','64'],a:1},
-{c:'Math',d:'e',q:'What is 15% of 200?',o:['15','20','30','35'],a:2},
-{c:'Math',d:'e',q:'What is the square root of 81?',o:['7','8','9','11'],a:2},
-{c:'Math',d:'e',q:'How many sides does a hexagon have?',o:['5','6','7','8'],a:1},
-{c:'Math',d:'e',q:'What is 1/4 written as a decimal?',o:['0.14','0.25','0.4','0.75'],a:1},
-{c:'Math',d:'e',q:'What is 12 × 12?',o:['124','132','144','156'],a:2},
-{c:'Math',d:'e',q:'How many degrees are in a right angle?',o:['45','90','180','360'],a:1},
-{c:'Math',d:'e',q:'What is 100 ÷ 4?',o:['20','24','25','40'],a:2},
-{c:'Math',d:'e',q:'What is the next prime number after 7?',o:['8','9','10','11'],a:3},
-{c:'Math',d:'e',q:'How many minutes are in 3 hours?',o:['120','150','180','300'],a:2},
-{c:'Math',d:'h',q:'What is 15% of 240?',o:['32','36','38','42'],a:1},
-{c:'Math',d:'h',q:'What is 2 to the 10th power?',o:['512','1,000','1,024','2,048'],a:2},
-{c:'Math',d:'h',q:'What do the interior angles of a pentagon add up to?',o:['360°','450°','540°','720°'],a:2},
-{c:'Math',d:'h',q:'What is 17 × 23?',o:['381','391','401','411'],a:1},
-{c:'Math',d:'h',q:'What is the derivative of x³?',o:['x²','3x','3x²','x⁴/4'],a:2},
-{c:'Math',d:'h',q:'What is the area of a circle with radius 3?',o:['6π','9π','3π','12π'],a:1},
-{c:'Math',d:'h',q:'What is log base 10 of 1,000?',o:['2','3','10','100'],a:1},
-{c:'Math',d:'h',q:'What is 13 squared?',o:['156','169','173','196'],a:1},
-{c:'Math',d:'h',q:'What is 5! (5 factorial)?',o:['25','60','100','120'],a:3},
-{c:'Math',d:'h',q:'What are the odds of rolling two sixes with two dice?',o:['1 in 6','1 in 12','1 in 36','1 in 72'],a:2},
-// ---------- ARCHITECTURE ----------
-{c:'Architecture',d:'e',q:'Which ancient wonder of the world is still standing?',o:['Colossus of Rhodes','Great Pyramid of Giza','Hanging Gardens of Babylon','Lighthouse of Alexandria'],a:1},
-{c:'Architecture',d:'e',q:'Which city is the Eiffel Tower in?',o:['London','Rome','Paris','Madrid'],a:2},
-{c:'Architecture',d:'e',q:'The famous leaning tower is in which Italian city?',o:['Venice','Pisa','Florence','Milan'],a:1},
-{c:'Architecture',d:'e',q:'The Taj Mahal is in which country?',o:['India','Egypt','Turkey','Pakistan'],a:0},
-{c:'Architecture',d:'e',q:'How many sides does the Pentagon building have?',o:['4','5','6','8'],a:1},
-{c:'Architecture',d:'e',q:'The Sydney Opera House is in which country?',o:['New Zealand','England','Australia','Canada'],a:2},
-{c:'Architecture',d:'e',q:'The Colosseum is in which city?',o:['Athens','Rome','Istanbul','Naples'],a:1},
-{c:'Architecture',d:'e',q:'Big Ben is in which city?',o:['Dublin','Edinburgh','London','Manchester'],a:2},
-{c:'Architecture',d:'e',q:'What are most skyscraper frames made of?',o:['Wood','Steel','Brick','Glass'],a:1},
-{c:'Architecture',d:'e',q:'What is the top part of a classical column called?',o:['Base','Shaft','Capital','Plinth'],a:2},
-{c:'Architecture',d:'h',q:'Who designed Fallingwater?',o:['Frank Gehry','Frank Lloyd Wright','Le Corbusier','Mies van der Rohe'],a:1},
-{c:'Architecture',d:'h',q:'Who designed the Guggenheim Museum in Bilbao?',o:['Zaha Hadid','I. M. Pei','Frank Gehry','Renzo Piano'],a:2},
-{c:'Architecture',d:'h',q:'Who designed the glass pyramid at the Louvre?',o:['I. M. Pei','Norman Foster','Philip Johnson','Rem Koolhaas'],a:0},
-{c:'Architecture',d:'h',q:"What is the name of Gaudí's unfinished basilica in Barcelona?",o:['Casa Batlló','Park Güell','Sagrada Família','Casa Milà'],a:2},
-{c:'Architecture',d:'h',q:"Which Dubai building opened in 2010 as the world's tallest?",o:['Burj Al Arab','Burj Khalifa','Shanghai Tower','Taipei 101'],a:1},
-{c:'Architecture',d:'h',q:'Which style is known for pointed arches and flying buttresses?',o:['Baroque','Romanesque','Gothic','Art Deco'],a:2},
-{c:'Architecture',d:'h',q:'Who designed the Sydney Opera House?',o:['Jørn Utzon','Alvar Aalto','Oscar Niemeyer','Eero Saarinen'],a:0},
-{c:'Architecture',d:'h',q:'The Bauhaus school was founded in which country?',o:['Austria','Netherlands','Germany','Switzerland'],a:2},
-{c:'Architecture',d:'h',q:'Le Corbusier was born in which country?',o:['France','Belgium','Switzerland','Italy'],a:2},
-{c:'Architecture',d:'h',q:'What is a keystone?',o:['The first stone laid','The wedge stone at the top of an arch','A stone floor tile','A corner stone of a wall'],a:1},
-// ---------- INTERIOR DESIGN ----------
-{c:'Interior Design',d:'e',q:'What color is opposite blue on the color wheel?',o:['Green','Purple','Orange','Red'],a:2},
-{c:'Interior Design',d:'e',q:'Mixing red and yellow paint makes what color?',o:['Orange','Green','Brown','Pink'],a:0},
-{c:'Interior Design',d:'e',q:'Which of these is a "warm" color?',o:['Blue','Green','Red','Purple'],a:2},
-{c:'Interior Design',d:'e',q:'A headboard is attached to what?',o:['A sofa','A bed','A desk','A dresser'],a:1},
-{c:'Interior Design',d:'e',q:'A sconce is a type of what?',o:['Rug','Wall light','Curtain','Shelf'],a:1},
-{c:'Interior Design',d:'e',q:'Which of these is a neutral color?',o:['Beige','Turquoise','Magenta','Lime'],a:0},
-{c:'Interior Design',d:'e',q:'An ottoman is a type of what?',o:['Lamp','Footstool','Mirror','Bookcase'],a:1},
-{c:'Interior Design',d:'e',q:'Feng shui comes from which country?',o:['Japan','India','China','Korea'],a:2},
-{c:'Interior Design',d:'e',q:'Shiplap walls are made of what?',o:['Wooden boards','Tiles','Wallpaper','Stone'],a:0},
-{c:'Interior Design',d:'e',q:'A valance goes at the top of what?',o:['A bed','A window','A door','A fireplace'],a:1},
-{c:'Interior Design',d:'h',q:'What is wainscoting?',o:['A ceiling trim','Paneling on the lower part of a wall','A type of floor tile','A window seat'],a:1},
-{c:'Interior Design',d:'h',q:'"Mid-century modern" design mostly comes from which years?',o:['1900–1920','1920–1940','1945–1970','1975–1995'],a:2},
-{c:'Interior Design',d:'h',q:'"Hygge," the idea of cozy living, comes from which country?',o:['Sweden','Denmark','Finland','Iceland'],a:1},
-{c:'Interior Design',d:'h',q:'Charles and Ray Eames are famous for designing what?',o:['A lounge chair','A floor lamp','A wallpaper line','A kitchen range'],a:0},
-{c:'Interior Design',d:'h',q:'In decorating, the "60-30-10 rule" is about what?',o:['Furniture height','Color proportions','Room temperature','Lighting angles'],a:1},
-{c:'Interior Design',d:'h',q:"Chinoiserie is a decorating style that imitates which country's art?",o:['Japan','China','India','Thailand'],a:1},
-{c:'Interior Design',d:'h',q:'What is a chaise longue?',o:['A long reclining chair','A tall cabinet','A hanging light','A low coffee table'],a:0},
-{c:'Interior Design',d:'h',q:'What is trompe l\'oeil?',o:['A French curtain','Painting that tricks the eye into seeing 3D','A type of marble','A gilded mirror'],a:1},
-{c:'Interior Design',d:'h',q:'Art Deco was most popular in which decades?',o:['1880s–1890s','1920s–1930s','1950s–1960s','1970s–1980s'],a:1},
-{c:'Interior Design',d:'h',q:'What is a Murphy bed?',o:['A bunk bed','A bed that folds up into the wall','A canopy bed','A waterbed'],a:1},
-// ---------- BANKING ----------
-{c:'Banking',d:'e',q:'What does ATM stand for?',o:['Automated Teller Machine','Account Transfer Method','Automatic Transaction Money','All-Time Money'],a:0},
-{c:'Banking',d:'e',q:'What does PIN stand for?',o:['Private Internet Number','Personal Identification Number','Payment Index Number','Personal Investment Note'],a:1},
-{c:'Banking',d:'e',q:'Money a bank pays you for keeping savings there is called what?',o:['A fee','Interest','A loan','A dividend check'],a:1},
-{c:'Banking',d:'e',q:'Spending more than is in your checking account is called what?',o:['An overdraft','A deposit','A transfer','A withdrawal limit'],a:0},
-{c:'Banking',d:'e',q:'Putting money into your bank account is called a what?',o:['Withdrawal','Deposit','Statement','Charge'],a:1},
-{c:'Banking',d:'e',q:"Whose portrait is on the US $100 bill?",o:['George Washington','Abraham Lincoln','Benjamin Franklin','Alexander Hamilton'],a:2},
-{c:'Banking',d:'e',q:"Whose portrait is on the US $1 bill?",o:['George Washington','Thomas Jefferson','Andrew Jackson','Ulysses S. Grant'],a:0},
-{c:'Banking',d:'e',q:'A debit card takes money from where?',o:["The bank's money",'Your bank account','A credit line','Your paycheck stub'],a:1},
-{c:'Banking',d:'e',q:'A mortgage is a loan used to buy what?',o:['A car','A home','Stocks','A business license'],a:1},
-{c:'Banking',d:'e',q:'At a bank, what does CD stand for?',o:['Cash Drawer','Certificate of Deposit','Credit Debt','Current Dividend'],a:1},
-{c:'Banking',d:'h',q:'Which US agency insures bank deposits?',o:['SEC','FDIC','IRS','FTC'],a:1},
-{c:'Banking',d:'h',q:'How much does standard FDIC insurance cover per depositor, per bank, per ownership category?',o:['$100,000','$150,000','$250,000','$500,000'],a:2},
-{c:'Banking',d:'h',q:'What does APR stand for?',o:['Annual Percentage Rate','Average Payment Ratio','Account Profit Return','Applied Principal Rate'],a:0},
-{c:'Banking',d:'h',q:'What is the central bank of the United States?',o:['The Treasury','The Federal Reserve','The Mint','The FDIC'],a:1},
-{c:'Banking',d:'h',q:'In what year was the Federal Reserve created?',o:['1865','1913','1929','1944'],a:1},
-{c:'Banking',d:'h',q:'How many digits are in a US bank routing number?',o:['6','8','9','12'],a:2},
-{c:'Banking',d:'h',q:'Interest earned on top of earlier interest is called what?',o:['Simple interest','Compound interest','Prime interest','Fixed interest'],a:1},
-{c:'Banking',d:'h',q:'What is the SWIFT network used for?',o:['Credit scores','Messages between banks for international payments','ATM cash delivery','Printing money'],a:1},
-{c:'Banking',d:'h',q:'In the US, which rate replaced LIBOR as the main benchmark?',o:['SOFR','EURIBOR','The prime rate','The discount rate'],a:0},
-{c:'Banking',d:'h',q:"The world's oldest bank still operating, founded in 1472, is in which country?",o:['England','Switzerland','Italy','Netherlands'],a:2},
-// ---------- COMMUNICATIONS ----------
-{c:'Communications',d:'e',q:'What does "CC" mean in an email?',o:['Copy check','Carbon copy','Courtesy contact','Central copy'],a:1},
-{c:'Communications',d:'e',q:'What does "BCC" stand for?',o:['Blind carbon copy','Business contact code','Basic copy count','Bulk carbon copy'],a:0},
-{c:'Communications',d:'e',q:'Who is credited with inventing the telephone?',o:['Thomas Edison','Alexander Graham Bell','Nikola Tesla','Samuel Morse'],a:1},
-{c:'Communications',d:'e',q:'What is the famous Morse code distress signal?',o:['SOS','HELP','MAYDAY','911'],a:0},
-{c:'Communications',d:'e',q:'What does "LOL" stand for?',o:['Lots of love','Laugh out loud','Lots of laughs','Look over there'],a:1},
-{c:'Communications',d:'e',q:'Which company makes the iPhone?',o:['Samsung','Google','Apple','Microsoft'],a:2},
-{c:'Communications',d:'e',q:'What does "FYI" stand for?',o:['For your information','Find your item','For you instantly','Follow your instinct'],a:0},
-{c:'Communications',d:'e',q:'What does "ASAP" stand for?',o:['As soon as possible','Always say a please','As simple as possible','All staff at party'],a:0},
-{c:'Communications',d:'e',q:'Which social platform used to be called Twitter?',o:['Threads','X','Bluesky','Mastodon'],a:1},
-{c:'Communications',d:'e',q:'In an email address, what does the @ sign separate?',o:['First and last name','Username and domain','Subject and body','Sender and receiver'],a:1},
-{c:'Communications',d:'h',q:'What does the "S" in SMS stand for?',o:['Secure','Short','Simple','Standard'],a:1},
-{c:'Communications',d:'h',q:'Who sent the telegraph message "What hath God wrought" in 1844?',o:['Samuel Morse','Guglielmo Marconi','Alexander Graham Bell','Thomas Edison'],a:0},
-{c:'Communications',d:'h',q:'In what year did Ray Tomlinson send the first networked email?',o:['1965','1971','1983','1991'],a:1},
-{c:'Communications',d:'h',q:'What does HTTP stand for?',o:['High Transfer Text Protocol','Hypertext Transfer Protocol','Home Tool Transfer Program','Hyperlink Text Transport Path'],a:1},
-{c:'Communications',d:'h',q:'Who invented the World Wide Web?',o:['Bill Gates','Steve Jobs','Tim Berners-Lee','Vint Cerf'],a:2},
-{c:'Communications',d:'h',q:'KDKA, one of the first commercial radio stations, broadcast from which city?',o:['New York','Chicago','Pittsburgh','Detroit'],a:2},
-{c:'Communications',d:'h',q:'Which phrase is Marshall McLuhan famous for?',o:['The medium is the message','Content is king','Less is more','The world is flat'],a:0},
-{c:'Communications',d:'h',q:'What does GPS stand for?',o:['Global Positioning System','General Purpose Satellite','Geographic Path Service','Global Phone Signal'],a:0},
-{c:'Communications',d:'h',q:'In what year was the first iPhone released?',o:['2005','2007','2009','2010'],a:1},
-{c:'Communications',d:'h',q:'In communication theory, what is "noise"?',o:['Only loud sound','Anything that interferes with a message','The sender\'s tone of voice','A reply to a message'],a:1},
-// ---------- CHRISTMAS ----------
-{c:'Christmas',d:'e',q:"What is Frosty the Snowman's nose made of?",o:['A carrot','A button','A coal lump','A pinecone'],a:1},
-{c:'Christmas',d:'e',q:'How many reindeer pull the sleigh, not counting Rudolph?',o:['6','8','9','12'],a:1},
-{c:'Christmas',d:'e',q:"What color is Rudolph's nose?",o:['Pink','Gold','Red','Orange'],a:2},
-{c:'Christmas',d:'e',q:"What is the name of the Grinch's dog?",o:['Buddy','Max','Rex','Toby'],a:1},
-{c:'Christmas',d:'e',q:'What do people hang by the fireplace for Santa to fill?',o:['Mittens','Stockings','Wreaths','Bells'],a:1},
-{c:'Christmas',d:'e',q:"In \"Home Alone,\" where is Kevin's family flying to?",o:['London','Rome','Paris','Chicago'],a:2},
-{c:'Christmas',d:'e',q:'Which plant do people kiss under at Christmas?',o:['Holly','Ivy','Mistletoe','Poinsettia'],a:2},
-{c:'Christmas',d:'e',q:'What is December 26 called in the UK and Canada?',o:['Gift Day','Boxing Day','Holly Day','Second Christmas'],a:1},
-{c:'Christmas',d:'e',q:'Which spice gives gingerbread its name?',o:['Cinnamon','Nutmeg','Ginger','Clove'],a:2},
-{c:'Christmas',d:'e',q:"What is Santa's famous laugh?",o:['Ha ha ha','Ho ho ho','He he he','Hee haw'],a:1},
-{c:'Christmas',d:'h',q:'Which country started the Christmas tree tradition?',o:['England','Germany','Sweden','France'],a:1},
-{c:'Christmas',d:'h',q:'In "The Twelve Days of Christmas," what is given on day 7?',o:['Geese a-laying','Swans a-swimming','Maids a-milking','Ladies dancing'],a:1},
-{c:'Christmas',d:'h',q:"Which of these is NOT one of Santa's reindeer?",o:['Comet','Cupid','Rascal','Blitzen'],a:2},
-{c:'Christmas',d:'h',q:'The poem "A Visit from St. Nicholas" is better known as what?',o:["'Twas the Night Before Christmas",'Jingle Bells','Silent Night','The Night Sleigh'],a:0},
-{c:'Christmas',d:'h',q:"Which country gives London's Trafalgar Square Christmas tree every year?",o:['Sweden','Denmark','Norway','Finland'],a:2},
-{c:'Christmas',d:'h',q:'Who wrote and sang "Feliz Navidad"?',o:['Julio Iglesias','José Feliciano','Ricky Martin','Marc Anthony'],a:1},
-{c:'Christmas',d:'h',q:'In what year did Rudolph the Red-Nosed Reindeer first appear?',o:['1929','1939','1949','1959'],a:1},
-{c:'Christmas',d:'h',q:"What is the angel's name in \"It's a Wonderful Life\"?",o:['Gabriel','Clarence','Joseph','Henry'],a:1},
-{c:'Christmas',d:'h',q:'Christmas Island is a territory of which country?',o:['New Zealand','United Kingdom','Australia','Canada'],a:2},
-{c:'Christmas',d:'h',q:'Poinsettias are native to which country?',o:['Brazil','Mexico','Spain','Peru'],a:1},
-];
-</script>
+{"c": "Sports", "d": "e", "q": "How many players does a soccer team have on the field?", "o": ["12", "9", "11", "10"], "a": 2},
+{"c": "Sports", "d": "e", "q": "How many points is a touchdown worth (before the extra point)?", "o": ["3", "7", "5", "6"], "a": 3},
+{"c": "Sports", "d": "e", "q": "Which sport uses a shuttlecock?", "o": ["Tennis", "Badminton", "Volleyball", "Squash"], "a": 1},
+{"c": "Sports", "d": "e", "q": "How many holes are in a standard round of golf?", "o": ["24", "12", "18", "9"], "a": 2},
+{"c": "Sports", "d": "e", "q": "Michael Jordan won all six of his NBA titles with which team?", "o": ["Boston Celtics", "Chicago Bulls", "Los Angeles Lakers", "New York Knicks"], "a": 1},
+{"c": "Sports", "d": "e", "q": "The Stanley Cup is the championship trophy of which sport?", "o": ["Basketball", "Football", "Ice hockey", "Baseball"], "a": 2},
+{"c": "Sports", "d": "e", "q": "How many bases are on a baseball diamond, counting home plate?", "o": ["3", "6", "5", "4"], "a": 3},
+{"c": "Sports", "d": "e", "q": "In tennis, what is a score of zero called?", "o": ["Duck", "Love", "Zip", "Nil"], "a": 1},
+{"c": "Sports", "d": "e", "q": "The Tour de France is a race in which sport?", "o": ["Running", "Car racing", "Cycling", "Horse racing"], "a": 2},
+{"c": "Sports", "d": "e", "q": "How often are the Summer Olympics held?", "o": ["Every 2 years", "Every 5 years", "Every 3 years", "Every 4 years"], "a": 3},
+{"c": "Sports", "d": "e", "q": "Which swimmer has won the most Olympic gold medals ever?", "o": ["Ian Thorpe", "Michael Phelps", "Mark Spitz", "Ryan Lochte"], "a": 1},
+{"c": "Sports", "d": "e", "q": "The Super Bowl is the championship game of which league?", "o": ["NHL", "NBA", "MLB", "NFL"], "a": 3},
+{"c": "Sports", "d": "e", "q": "How many players per team are on a basketball court at once?", "o": ["7", "6", "5", "4"], "a": 2},
+{"c": "Sports", "d": "e", "q": "In bowling, what are three strikes in a row called?", "o": ["A hat trick", "A spare", "A turkey", "A triple"], "a": 2},
+{"c": "Sports", "d": "e", "q": "Which tennis tournament is played on grass in London?", "o": ["US Open", "Australian Open", "French Open", "Wimbledon"], "a": 3},
+{"c": "Sports", "d": "e", "q": "Eldrick Woods is better known by what nickname?", "o": ["Tiger", "Shark", "Golden Bear", "Lefty"], "a": 0},
+{"c": "Sports", "d": "e", "q": "How many periods are in an NHL hockey game?", "o": ["3", "5", "2", "4"], "a": 0},
+{"c": "Sports", "d": "e", "q": "Tom Brady won his first Super Bowl with which team?", "o": ["Denver Broncos", "New England Patriots", "Tampa Bay Buccaneers", "New York Giants"], "a": 1},
+{"c": "Sports", "d": "e", "q": "How long is a marathon?", "o": ["30 miles", "26.2 miles", "20 miles", "13.1 miles"], "a": 1},
+{"c": "Sports", "d": "e", "q": "What is the name of Miami's NBA team?", "o": ["Marlins", "Magic", "Dolphins", "Heat"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "On which show does the host say \"The tribe has spoken\"?", "o": ["Survivor", "The Amazing Race", "Big Brother", "Lost"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "On The Bachelor, what does he hand to the women he wants to keep?", "o": ["A ring", "A rose", "A necklace", "A key"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "Kris Jenner is the mom on which reality show?", "o": ["Real Housewives", "The Osbournes", "Duck Dynasty", "Keeping Up with the Kardashians"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "On which show do houseguests compete to be \"Head of Household\"?", "o": ["Love Island", "Big Brother", "The Real World", "Survivor"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "Gordon Ramsay yells at chefs on which show?", "o": ["Top Chef", "Hell's Kitchen", "Chopped", "MasterChef Junior"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "On Shark Tank, what are the investors called?", "o": ["Tigers", "Lions", "Dragons", "Sharks"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "Which reality show starred the Robertson family and their duck-call business?", "o": ["Duck Dynasty", "Swamp People", "Moonshiners", "Pawn Stars"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "The very first Real Housewives show was set in which place?", "o": ["Orange County", "New Jersey", "Beverly Hills", "Atlanta"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Simon Cowell, Paula Abdul and Randy Jackson were the original judges of which show?", "o": ["America's Got Talent", "The Voice", "The X Factor", "American Idol"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "On Jersey Shore, what did \"GTL\" stand for?", "o": ["Go To Lunch", "Gym, Tan, Laundry", "Get The Look", "Girls, Tan, Lounge"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "Teams on The Amazing Race compete by doing what?", "o": ["Surviving on an island", "Cooking", "Singing", "Racing around the world"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "In The Voice's blind auditions, which way are the judges' chairs turned?", "o": ["Away from the singer", "Toward the audience", "Toward the singer", "Toward each other"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Where do the contestants on Love Island live?", "o": ["A castle", "A yacht", "A villa", "A cabin"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Which reality show is a competition for tattoo artists?", "o": ["Project Runway", "Shark Tank", "Ink Master", "Top Chef"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "What trophy do winners of Dancing with the Stars get?", "o": ["The Golden Shoe", "The Star Cup", "The Mirrorball Trophy", "The Silver Slipper"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Where was the very first season of Survivor filmed?", "o": ["Australia", "Thailand", "Borneo", "Africa"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "On which show do couples marry a stranger chosen by experts?", "o": ["Married at First Sight", "The Bachelor", "90 Day Fiance", "Love Is Blind"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Below Deck follows the crew working on what?", "o": ["A submarine", "A cruise ship", "A fishing boat", "A luxury yacht"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "Pawn Stars is set in which city?", "o": ["Las Vegas", "Miami", "New Orleans", "Los Angeles"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Fixer Upper stars Chip and Joanna who?", "o": ["Gaines", "Johnson", "Gates", "Scott"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "What is 7 × 8?", "o": ["56", "58", "54", "64"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "What is H2O better known as?", "o": ["Hydrogen peroxide", "Oxygen", "Water", "Salt"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "Which planet is closest to the Sun?", "o": ["Mars", "Earth", "Mercury", "Venus"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "What is the square root of 81?", "o": ["8", "11", "9", "7"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "At what temperature does water boil, in Fahrenheit?", "o": ["212°F", "180°F", "250°F", "100°F"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "How many sides does a hexagon have?", "o": ["7", "5", "8", "6"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "Which planet is known as the Red Planet?", "o": ["Mars", "Jupiter", "Saturn", "Venus"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "What is 15% of 200?", "o": ["35", "30", "20", "15"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "Which gas do plants take in from the air?", "o": ["Carbon dioxide", "Oxygen", "Nitrogen", "Helium"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "How many bones are in the adult human body?", "o": ["206", "306", "106", "156"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "About how fast does light travel?", "o": ["1 million miles per second", "18,600 miles per hour", "186 miles per second", "186,000 miles per second"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is the largest planet in our solar system?", "o": ["Saturn", "Neptune", "Earth", "Jupiter"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is 1/4 written as a decimal?", "o": ["0.14", "0.25", "0.75", "0.4"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "What is the chemical symbol for gold?", "o": ["Gd", "Ag", "Go", "Au"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is pi rounded to two decimal places?", "o": ["3.41", "3.12", "3.16", "3.14"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "How many degrees are in a right angle?", "o": ["180", "360", "45", "90"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is the hardest natural substance?", "o": ["Iron", "Granite", "Quartz", "Diamond"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is the largest organ of the human body?", "o": ["Skin", "Heart", "Brain", "Liver"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "What is 12 squared?", "o": ["144", "124", "148", "122"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "At what temperature does water freeze, in Celsius?", "o": ["32°C", "-10°C", "0°C", "10°C"], "a": 2},
+{"c": "History", "d": "e", "q": "Who was the first President of the United States?", "o": ["George Washington", "John Adams", "Thomas Jefferson", "Abraham Lincoln"], "a": 0},
+{"c": "History", "d": "e", "q": "In what year did Columbus first sail to the Americas?", "o": ["1392", "1492", "1592", "1776"], "a": 1},
+{"c": "History", "d": "e", "q": "In what year was the Declaration of Independence signed?", "o": ["1812", "1765", "1776", "1789"], "a": 2},
+{"c": "History", "d": "e", "q": "Which famous ship sank on its first voyage in 1912?", "o": ["Mayflower", "Titanic", "Lusitania", "Britannic"], "a": 1},
+{"c": "History", "d": "e", "q": "Who was Britain's Prime Minister for most of World War II?", "o": ["Margaret Thatcher", "Neville Chamberlain", "Tony Blair", "Winston Churchill"], "a": 3},
+{"c": "History", "d": "e", "q": "The Great Wall is in which country?", "o": ["Mongolia", "China", "India", "Japan"], "a": 1},
+{"c": "History", "d": "e", "q": "Who was the first person to walk on the Moon?", "o": ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "John Glenn"], "a": 1},
+{"c": "History", "d": "e", "q": "In what year did the Berlin Wall fall?", "o": ["1989", "1979", "1961", "1991"], "a": 0},
+{"c": "History", "d": "e", "q": "The Great Pyramids of Giza are in which country?", "o": ["Peru", "Egypt", "Greece", "Mexico"], "a": 1},
+{"c": "History", "d": "e", "q": "Who gave the \"I Have a Dream\" speech?", "o": ["Malcolm X", "Martin Luther King Jr.", "Frederick Douglass", "John F. Kennedy"], "a": 1},
+{"c": "History", "d": "e", "q": "Which Roman city was buried by Mount Vesuvius?", "o": ["Athens", "Venice", "Pompeii", "Rome"], "a": 2},
+{"c": "History", "d": "e", "q": "The American war between the North and the South was called what?", "o": ["The War of 1812", "The Mexican War", "The Civil War", "The Revolutionary War"], "a": 2},
+{"c": "History", "d": "e", "q": "Which French emperor was defeated at Waterloo?", "o": ["Louis XIV", "Napoleon", "Julius Caesar", "Charlemagne"], "a": 1},
+{"c": "History", "d": "e", "q": "The Statue of Liberty was a gift from which country?", "o": ["Italy", "Spain", "England", "France"], "a": 3},
+{"c": "History", "d": "e", "q": "In what year did World War II end?", "o": ["1950", "1918", "1945", "1941"], "a": 2},
+{"c": "History", "d": "e", "q": "Who is credited with inventing the telephone?", "o": ["Alexander Graham Bell", "Thomas Edison", "Nikola Tesla", "Samuel Morse"], "a": 0},
+{"c": "History", "d": "e", "q": "Which empire built the Colosseum?", "o": ["The Greek Empire", "The Persian Empire", "The Roman Empire", "The Ottoman Empire"], "a": 2},
+{"c": "History", "d": "e", "q": "In what year was Pearl Harbor attacked?", "o": ["1944", "1939", "1945", "1941"], "a": 3},
+{"c": "History", "d": "e", "q": "Which British queen reigned for 70 years?", "o": ["Elizabeth I", "Elizabeth II", "Mary I", "Victoria"], "a": 1},
+{"c": "History", "d": "e", "q": "The Wright brothers made their first flight in which state?", "o": ["Ohio", "North Carolina", "Florida", "Kansas"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"Here's looking at you, kid\"?", "o": ["Casablanca", "Gone with the Wind", "Citizen Kane", "The Godfather"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Who played Jack in Titanic?", "o": ["Brad Pitt", "Johnny Depp", "Matt Damon", "Leonardo DiCaprio"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "What did the Hollywood sign originally say?", "o": ["Hollywood Hills", "Hollywoodland", "Hollywood Studios", "Holly Woods"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "In which movie does a great white shark terrorize Amity Island?", "o": ["Deep Blue Sea", "The Meg", "Jaws", "Open Water"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Who played Kevin in Home Alone?", "o": ["Jonathan Taylor Thomas", "Elijah Wood", "Macaulay Culkin", "Haley Joel Osment"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Who directed Jurassic Park?", "o": ["George Lucas", "Steven Spielberg", "James Cameron", "Ridley Scott"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "What is the name of Dorothy's dog in The Wizard of Oz?", "o": ["Rex", "Benji", "Toto", "Lassie"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"I'll be back\"?", "o": ["Die Hard", "Rambo", "Predator", "The Terminator"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "Who played Forrest Gump?", "o": ["Tom Hanks", "Jim Carrey", "Robin Williams", "Kevin Costner"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Which was the first non-English-language film to win Best Picture?", "o": ["Roma", "Life Is Beautiful", "Parasite", "Crouching Tiger, Hidden Dragon"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Who starred as Buddy in the Christmas movie Elf?", "o": ["Jim Carrey", "Adam Sandler", "Vince Vaughn", "Will Ferrell"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "Who played Holly Golightly in Breakfast at Tiffany's?", "o": ["Grace Kelly", "Audrey Hepburn", "Elizabeth Taylor", "Marilyn Monroe"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "What is the name of the cowboy doll in Toy Story?", "o": ["Jessie", "Bo", "Woody", "Buzz"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "What is the family name in The Godfather?", "o": ["Gambino", "Corleone", "Montana", "Soprano"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "In which Christmas movie does George Bailey appear?", "o": ["It's a Wonderful Life", "A Christmas Story", "Miracle on 34th Street", "White Christmas"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Which actor played Tony Stark in the Iron Man movies?", "o": ["Chris Hemsworth", "Mark Ruffalo", "Robert Downey Jr.", "Chris Evans"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "The movie Rocky is set in which city?", "o": ["Philadelphia", "New York", "Boston", "Chicago"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"Nobody puts Baby in a corner\"?", "o": ["Flashdance", "Dirty Dancing", "Footloose", "Grease"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Which movie alien wants to \"phone home\"?", "o": ["Yoda", "Stitch", "Alf", "E.T."], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "Which actor plays Jack Sparrow in Pirates of the Caribbean?", "o": ["Orlando Bloom", "Keanu Reeves", "Tom Cruise", "Johnny Depp"], "a": 3},
+];</script>
 <script>
 function initIntroScene(){
 
@@ -2851,7 +2829,7 @@ SP[20]={k:'dreidel',l:'Dreidel',c:'amber'};
 SP[40]={k:'pole',l:'North|Pole',c:'gold'};
 SP[1]={k:'start',l:'Start',c:'start'};
 const PAL={gray:['#4b6480','#8aa3bf'],start:['#c9d6e6','#e8eef6'],blue:['#4FA3FF','#bfe0ff'],coral:['#FF7A3D','#ffc2a3'],red:['#FF3B3B','#ffb3b3'],green:['#5BD16B','#c6f5cc'],pink:['#36D6E7','#c4f6fb'],amber:['#FFB020','#ffe2a3'],purple:['#A78BFA','#ddd2ff'],teal:['#2DD4BF','#b9f5ec'],gold:['#F3D27A','#fff1c4']};
-const CATS=['Math','Architecture','Interior Design','Banking','Communications','Christmas'];
+const CATS=['Sports','Reality TV','Math and Science','History','Hollywood'];
 const SPEED=new URLSearchParams(location.search).has('fast')?0.04:1;
 let ABORT=false;
 const sleep=ms=>new Promise((r,j)=>setTimeout(()=>ABORT?j('abort'):r(),ms*SPEED));
@@ -2936,7 +2914,7 @@ if(MODE==='tv'){
     $('joinUrl').textContent=url;$('joinCode').textContent=code;
     try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});}catch(e){$('qr').textContent='QR unavailable';}
     net=makeHost(code,onMsg,s=>$('netStatus').textContent=s);
-    window.__np={S,code};
+    window.__np={S,code,get dreidel(){return dreidel},get trivia(){return trivia}};
   };
   function lobbyRender(){
     const L=$('lobbyList');
@@ -3309,7 +3287,7 @@ if(MODE==='tv'){
     const sp=SP[p.pos];if(!sp)return;
     switch(sp.k){
       case 'plus3':log(`${p.name}: ${sp.why} (+3)`);await flash(`<h3>${esc(sp.why)}!</h3><p>${esc(p.name)}: ${esc(sp.how)}</p>`,2400);await moveBy(p,3);break;
-      case 'hip':p.skip=true;p.skipWhy='recovering from a broken hip';log(`${p.name} slid on the ice and broke a hip`);side();await flash(`<h3>Slid on the ice and broke your hip!</h3><p>${esc(p.name)} loses a turn to recover.</p>`,2600);break;
+      case 'hip':p.skip=true;p.skipWhy='recovering from a broken hip';log(`${p.name} slipped on ice and broke a hip`);side();await flash(`<h3>Slipped on ice and broke your hip!</h3><p>${esc(p.name)} loses a turn to recover.</p>`,2600);break;
       case 'bgift':await bonusGift(p);break;
       case 'back2':log(`${p.name} hit a Snowdrift`);await flash(`<h3>Snowdrift</h3><p>${esc(p.name)} goes back 2.</p>`,1600);await moveBy(p,-2);break;
       case 'aval':log(`${p.name} got caught in an Avalanche`);await flash(`<h3>AVALANCHE!</h3><p>${esc(p.name)} is swept back 5.</p>`,2000);await moveBy(p,-5);break;
@@ -3330,7 +3308,7 @@ if(MODE==='tv'){
     const go=await ask(p,'bonus',{roll:r,up,down},20000,false);
     if(go!==true){ovOff();log(`${p.name} played it safe`);return;}
     const cat=CATS[rnd(CATS.length)];const q=pickQ(cat,'e');
-    ov(qCard(q,cat,'e',`<p><b>${esc(p.name)}</b> is going for the bonus · right: up ${up} · wrong: back ${down}</p>`));runTimer(15000);
+    ov(qCard(q,cat,null,`<p><b>${esc(p.name)}</b> is going for the bonus · right: up ${up} · wrong: back ${down}</p>`));runTimer(15000);
     const v=await ask(p,'answer',{},15000,null);const ok=v===q.a;
     $('op'+q.a).classList.add('right');if(v!=null&&!ok){const e=$('op'+v);if(e)e.classList.add('wrong');}
     $('qs').innerHTML=ok?`<b style="color:#27500A">Correct!</b> ${esc(p.name)} moves up ${up}.`:(v==null?`Time ran out! ${esc(p.name)} goes back ${down}.`:`<b style="color:#A32D2D">Wrong!</b> ${esc(p.name)} goes back ${down}.`);
@@ -3345,7 +3323,7 @@ if(MODE==='tv'){
     $('hs').textContent=h.name;$('hs').style.color=h.color;
     await sleep(1400);
     const cat=CATS[rnd(CATS.length)];const q=pickQ(cat,'e');
-    ov(qCard(q,cat,'e',`<p><b style="color:${h.color}">${esc(h.name)}</b> answers to help <b style="color:${p.color}">${esc(p.name)}</b> · right: both move up 2 · wrong: both go back 1</p>`));runTimer(15000);
+    ov(qCard(q,cat,null,`<p><b style="color:${h.color}">${esc(h.name)}</b> answers to help <b style="color:${p.color}">${esc(p.name)}</b> · right: both move up 2 · wrong: both go back 1</p>`));runTimer(15000);
     const v=await ask(h,'answer',{},15000,null);
     const ok=v===q.a;
     $('op'+q.a).classList.add('right');if(v!=null&&!ok){const e=$('op'+v);if(e)e.classList.add('wrong');}
@@ -3358,9 +3336,10 @@ if(MODE==='tv'){
     if(p.menorah){await flash(`<h3>Menorah</h3><p>${esc(p.name)} already spun the dreidel this game.</p>`,1800);return;}
     p.menorah=true;
     const F=[['נ','Nun'],['ג','Gimel'],['ה','Hei'],['ש','Shin']];
-    ov(`<div class="card"><h3>Spin the dreidel!</h3><div class="spin" id="dd" style="font-size:8vw">נ</div><p id="dw"></p></div>`);
-    for(let k=0;k<16;k++){$('dd').textContent=F[k%4][0];await sleep(80+k*10);}
-    const r=F[rnd(4)];$('dd').textContent=r[0];
+    ov(`<div class="card"><h3>Spin the dreidel!</h3><div class="dr-wrap"><div class="dr" id="dr"><svg viewBox="0 0 120 200" width="100%" height="100%"><defs><linearGradient id="drg" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><rect x="52" y="6" width="16" height="44" rx="6" fill="#c7a24a"/><path d="M14 50 H106 V128 L60 194 L14 128 Z" fill="url(#drg)" stroke="#0b1a3d" stroke-width="4"/><text id="ddl" x="60" y="112" text-anchor="middle" font-size="58" font-weight="900" fill="#F3D27A" font-family="serif">נ</text></svg></div><div class="dr-shadow"></div></div><p id="dw" style="font-size:2vw;min-height:2.6vw"></p></div>`);
+    const dr=$('dr'),L=$('ddl');let per=.12;dr.style.animation=`drSpin ${per}s linear infinite, drWob .5s ease-in-out infinite`;
+    for(let k=0;k<26;k++){L.textContent=F[k%4][0];await sleep(per*500);per*=1.09;dr.style.animationDuration=`${per}s, .5s`;}
+    const r=F[rnd(4)];L.textContent=r[0];dr.style.animation='none';dr.style.transform='rotate(24deg) translateY(1vw)';await sleep(500);
     const msg={Gimel:'Gimel! Ahead 8 spaces.',Hei:'Hei! Draw 2 cards.',Shin:'Shin! A free Elf Shield.',Nun:'Nun! Your candle stays lit: for 3 turns anyone who wrestles you loses.'}[r[1]];
     $('dw').textContent=msg;await sleep(2600);ovOff();log(`${p.name} spun ${r[1]}`);
     if(r[1]==='Gimel')await moveBy(p,8);
@@ -3374,52 +3353,23 @@ if(MODE==='tv'){
     const q=list[rnd(list.length)];S.used[q.q]=1;return q;
   }
   function qCard(q,cat,diff,extra=''){
-    return `<div class="card" style="min-width:60vw"><div><span class="tag" style="background:#CECBF6;color:#3C3489">${esc(cat)}</span><span class="tag" style="background:${diff==='h'?'#F7C1C1':'#C0DD97'};color:${diff==='h'?'#791F1F':'#27500A'}">${diff==='h'?'HARD':'EASY'}</span></div>${extra}<div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<div class="opt" id="op${i}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`).join('')}</div><div class="tbar"><div id="tb"></div></div><p id="qs" style="margin-top:1vw;font-size:1.6vw"></p></div>`;
+    return `<div class="card" style="min-width:60vw"><div><span class="tag" style="background:#CECBF6;color:#3C3489">${esc(cat)}</span>${diff?`<span class="tag" style="background:${diff==='h'?'#F7C1C1':'#C0DD97'};color:${diff==='h'?'#791F1F':'#27500A'}">${diff==='h'?'HARD':'EASY'}</span>`:''}</div>${extra}<div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<div class="opt" id="op${i}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`).join('')}</div><div class="tbar"><div id="tb"></div></div><p id="qs" style="margin-top:1vw;font-size:1.6vw"></p></div>`;
   }
   function runTimer(ms){const b=$('tb');if(!b)return;b.style.transition='none';b.style.width='100%';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=`width ${ms}ms linear`;b.style.width='0%';}));}
   async function trivia(p){
-    const cat=CATS[rnd(CATS.length)];
-    ov(`<div class="card"><h3>Snow Globe Trivia</h3><div class="spin" id="cs">…</div><p>${esc(p.name)}: pick Easy or Hard on your phone, or challenge someone.</p></div>`);
-    for(let k=0;k<12;k++){$('cs').textContent=CATS[k%6];await sleep(80+k*10);}
-    $('cs').textContent=cat;
-    const others=S.players.filter(x=>x!==p).map(x=>({pid:x.pid,name:x.name}));
-    const ch=await ask(p,'triviaMode',{cat,others},30000,{diff:'e'});
-    const diff=ch&&ch.diff==='h'?'h':'e';
-    let opp=ch&&ch.opp?S.players.find(x=>x.pid===ch.opp&&x!==p):null;
-    if(opp){
-      ov(`<div class="card"><h3>Challenge!</h3><p>${esc(p.name)} challenges ${esc(opp.name)}</p><p><b>${esc(cat)} · ${diff==='h'?'Hard':'Easy'}</b></p><p class="small">${esc(opp.name)}: accept, or pass it to someone else.</p></div>`);
-      const pass=S.players.filter(x=>x!==p&&x!==opp).map(x=>({pid:x.pid,name:x.name}));
-      const r=await ask(opp,'challenge',{from:p.name,cat,diff,pass},20000,{accept:true});
-      if(r&&r.pass){const np=S.players.find(x=>x.pid===r.pass&&x!==p&&x!==opp);if(np){log(`${opp.name} passed the challenge to ${np.name}`);ov(`<div class="card"><h3>Passed!</h3><p>${esc(opp.name)} passes the challenge to <b>${esc(np.name)}</b>, who must accept.</p></div>`);opp=np;await ask(opp,'mustAccept',{from:p.name,cat,diff},6000,true);}}
-    }
-    const q=pickQ(cat,diff);const R=diff==='h'?5:2;
-    if(!opp){
-      ov(qCard(q,cat,diff,`<p><b>${esc(p.name)}</b> is answering…</p>`));runTimer(15000);
-      const v=await ask(p,'answer',{},15000,null);
-      const ok=v===q.a;
-      $('op'+q.a).classList.add('right');if(v!=null&&!ok)$('op'+v)&&$('op'+v).classList.add('wrong');
-      $('qs').innerHTML=v==null?'Time ran out!':(ok?`<b style="color:#27500A">Correct!</b>`:`<b style="color:#A32D2D">Wrong!</b>`);
-      await sleep(2600);ovOff();
-      if(ok){log(`${p.name} got it right (+${R})`);await moveBy(p,R);if(diff==='h')await draw(p,1);}
-      else{log(`${p.name} missed the question (−${diff==='h'?4:2})`);await moveBy(p,diff==='h'?-4:-2);if(diff==='h'){const c=takeRandom(p);if(c){log(`${p.name} lost a ${CARD_INFO[c].t}`);sendView(p);side();}}}
-      return;
-    }
-    log(`${p.name} vs ${opp.name}: ${cat} trivia`);
-    ov(qCard(q,cat,diff,`<p><b style="color:${p.color}">${esc(p.name)}</b> vs <b style="color:${opp.color}">${esc(opp.name)}</b> · first right answer wins</p>`));runTimer(15000);
-    const winner=await new Promise(res=>{
-      let left=2,done=false;
-      const handle=(x,v)=>{if(done)return;const ok=v===q.a;
-        if(v!=null&&!ok){const e=$('op'+v);if(e)e.classList.add('wrong');}
-        if(ok){done=true;[p,opp].forEach(y=>{if(y!==x)cancelPrompt(y);});res(x);}
-        else{left--;if(left<=0){done=true;res(null);}}};
-      ask(p,'answer',{},15000,null).then(v=>handle(p,v));
-      ask(opp,'answer',{},15000,null).then(v=>handle(opp,v));
-    });
-    $('op'+q.a).classList.add('right');
-    $('qs').innerHTML=winner?`<b style="color:${winner.color}">${esc(winner.name)}</b> got it first!`:'Nobody got it. No change.';
-    await sleep(2800);ovOff();
-    if(winner===p){log(`${p.name} won the challenge`);await moveBy(p,R+2);if(diff==='h')await draw(p,1);await moveBy(opp,-1);}
-    else if(winner===opp){log(`${opp.name} beat ${p.name} in the challenge`);await moveBy(p,-4);await moveBy(opp,4);}
+    const cat=CATS[rnd(CATS.length)],roll=p.lastRoll||1;
+    ov(`<div class="card"><h3>🔮 Trivia</h3><div class="spin" id="cs">…</div><p>${esc(p.name)}: get it right to move up ${roll} more!</p></div>`);
+    for(let k=0;k<12;k++){$('cs').textContent=CATS[k%CATS.length];await sleep(80+k*10);}
+    $('cs').textContent=cat;await sleep(900);
+    const q=pickQ(cat,'e');
+    ov(qCard(q,cat,null,`<p><b>${esc(p.name)}</b> is answering on their phone. Right answer: move up ${roll}.</p>`));runTimer(15000);
+    const v=await ask(p,'answer',{},15000,null);
+    const ok=v===q.a;
+    $('op'+q.a).classList.add('right');if(v!=null&&!ok)$('op'+v)&&$('op'+v).classList.add('wrong');
+    $('qs').innerHTML=v==null?'Time ran out! No move this time.':(ok?`<b style="color:#27500A">Correct! Move up ${roll}.</b>`:`<b style="color:#A32D2D">Wrong! No move this time.</b>`);
+    await sleep(2600);ovOff();
+    if(ok){log(`${p.name} got the ${cat} question right (+${roll})`);await moveBy(p,roll);}
+    else log(`${p.name} missed the ${cat} question`);
   }
   async function win(p){
     S.winner=p.name;S.phase='over';log(`${p.name} reached the North Pole!`);sendAll();side();
