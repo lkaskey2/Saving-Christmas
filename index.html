@@ -3316,12 +3316,20 @@ if(MODE==='tv'){
     await flash(`<h3>${esc(winner.name)} wins!</h3><p>${esc(loser.name)} slides back 3.</p>`,2200);
     await moveBy(loser,-3);sendView(loser);sendView(winner);side();
   }
-  async function resolveSpace(p){
-    const sp=SP[p.pos];if(!sp||!pieceLayer)return resolveSpace0(p);
-    const {x,y}=XY[p.pos],R=p.pos===40?60:50,ring=PAL[sp.c][0];
-    const hl=el('circle',{cx:x,cy:y,r:R+10,fill:ring,'fill-opacity':.18,stroke:'#fff','stroke-width':7,class:'hl'},pieceLayer.parentNode);
-    pieceLayer.parentNode.insertBefore(hl,pieceLayer);
-    try{return await resolveSpace0(p);}finally{hl.remove();}
+  async function resolveSpace(p,depth=0){
+    const before=p.pos,sp=SP[p.pos];
+    if(!sp||!pieceLayer)await resolveSpace0(p);
+    else{const {x,y}=XY[p.pos],R=p.pos===40?60:50,ring=PAL[sp.c][0];
+      const hl=el('circle',{cx:x,cy:y,r:R+10,fill:ring,'fill-opacity':.18,stroke:'#fff','stroke-width':7,class:'hl'},pieceLayer.parentNode);
+      pieceLayer.parentNode.insertBefore(hl,pieceLayer);
+      try{await resolveSpace0(p);}finally{hl.remove();}}
+    // a space that moved you lands you on a new space: that space happens too (up to 3 in a row)
+    const ns=SP[p.pos];
+    if(!S.winner&&depth<3&&p.pos!==before&&ns&&!['land','safe','start','pole'].includes(ns.k)){
+      log(`${p.name} landed on ${ns.l.replace('|',' ')}`);
+      await flash(`<h3>${esc(p.name)} landed on ${esc(ns.l.replace('|',' '))}!</h3>`,1500);
+      await resolveSpace(p,depth+1);
+    }
   }
   async function resolveSpace0(p){
     const sp=SP[p.pos];if(!sp)return;
