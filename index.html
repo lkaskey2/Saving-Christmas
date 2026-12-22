@@ -101,7 +101,12 @@ button{font:inherit;cursor:pointer}
 .turnbox{background:#132a40;border:.15vw solid #24476a;border-radius:1vw;padding:1vw 1.2vw;display:flex;align-items:center;gap:1.2vw}
 .turnbox .who{font-size:2.4vw;font-weight:900;line-height:1.1}
 .turnbox .sub{font-size:1.2vw;color:var(--ice)}
-#die{width:6vw;height:6vw;border-radius:1vw;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.7vw;gap:.2vw;flex:none}
+#die{width:6vw;height:6vw;flex:none;perspective:30vw;border-radius:1vw}
+#die .cube{position:relative;width:6vw;height:6vw;transform-style:preserve-3d}
+#die .cf{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#e3e7f0);border-radius:.9vw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.7vw;gap:.2vw;box-sizing:border-box;box-shadow:inset 0 0 .6vw #9aa3b8;backface-visibility:hidden}
+#die .cf i{border-radius:50%;background:radial-gradient(circle at 35% 35%,#444,#000)}
+#die.hop{animation:dieHop 1.5s cubic-bezier(.3,.6,.4,1)}
+@keyframes dieHop{0%{transform:translateY(0)}15%{transform:translateY(-2.2vw)}35%{transform:translateY(0)}50%{transform:translateY(-1vw)}65%{transform:translateY(0)}75%{transform:translateY(-.35vw)}85%,100%{transform:translateY(0)}}
 #die i{border-radius:50%;background:#0b1530;visibility:hidden;margin:.15vw}
 #die.roll{animation:shake .12s linear infinite}
 @keyframes shake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
@@ -300,7 +305,7 @@ button{font:inherit;cursor:pointer}
     <div id="boardwrap"><svg id="board" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet"></svg></div>
     <div id="side">
       <h2 class="xmas">Race to the North Pole</h2>
-      <div class="turnbox"><div id="die"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><div class="who" id="turnWho">—</div><div class="sub" id="turnSub"></div></div></div>
+      <div class="turnbox"><div id="die"><div class="cube" id="cube"></div></div><div><div class="who" id="turnWho">—</div><div class="sub" id="turnSub"></div></div></div>
       <div class="stand" id="stand"></div>
       <div id="log"></div>
     </div>
@@ -2836,7 +2841,7 @@ SP[4]={k:'plus3',l:'+3',c:'blue',why:"Shoveled the neighbor's sidewalk",how:'Mov
 SP[13]={k:'plus3',l:'+3',c:'blue',why:'Hitched a ride on a passing dog sled',how:'Move up 3.'};
 SP[27]={k:'plus3',l:'+3',c:'blue',why:'Found a hidden tunnel through the ice',how:'Move up 3.'};
 [7,31,35].forEach(i=>SP[i]={k:'back2',l:'Back 2',c:'coral'});
-SP[18]={k:'hip',l:'Broken|hip',c:'red'};
+SP[18]={k:'hip',l:'Slipped|on ice',c:'red'};
 SP[28]={k:'aval',l:'Avalanche',c:'red'};
 SP[21]={k:'lights',l:'Blue|lights',c:'coral'};
 [12,16,25,32,36].forEach(i=>SP[i]={k:'ask',l:'Trivia|Teammates',c:'green'});
@@ -3154,11 +3159,16 @@ if(MODE==='tv'){
   }
   function log(s){S.log.unshift(s);side();}
   const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-  function dieFace(n){[...$('die').children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
+  const CUBE_ROT={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]},CUBE_POS={1:'rotateY(0deg)',6:'rotateY(180deg)',3:'rotateY(90deg)',4:'rotateY(-90deg)',2:'rotateX(90deg)',5:'rotateX(-90deg)'};
+  let cubeSpin=[0,0];
+  function buildCube(){const C=$('cube');if(!C||C.children.length)return;C.innerHTML=[1,2,3,4,5,6].map(n=>`<div class="cf" style="transform:${CUBE_POS[n]} translateZ(3vw)">${[...Array(9)].map((_,i)=>`<i style="visibility:${FACES[n].includes(i)?'visible':'hidden'}"></i>`).join('')}</div>`).join('');}
+  function cubeTo(n,extraX,extraY,ms){buildCube();const C=$('cube'),[x,y]=CUBE_ROT[n];C.style.transition=ms?`transform ${ms}ms cubic-bezier(.15,.6,.25,1)`:'none';C.style.transform=`rotateX(${x+extraX}deg) rotateY(${y+extraY}deg)`;}
+  function dieFace(n){cubeSpin=[0,0];cubeTo(n,0,0,0);}
   function bigFace(B,n){[...B.children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
-  async function rollDie(){const D=$('die');D.classList.remove('landed');D.classList.add('roll3');
-    for(let k=0;k<16;k++){dieFace(1+rnd(6));await sleep(55+k*9);}
-    const n=1+rnd(6);dieFace(n);D.classList.remove('roll3');void D.offsetWidth;D.classList.add('landed');await sleep(650);return n;}
+  async function rollDie(){const D=$('die');D.classList.remove('landed');void D.offsetWidth;D.classList.add('hop');
+    const n=1+rnd(6),T=1500*SPEED;cubeSpin=[cubeSpin[0]+360*(2+rnd(2)),cubeSpin[1]+360*(2+rnd(2))];
+    cubeTo(n,cubeSpin[0],cubeSpin[1],T);await sleep(1500);
+    D.classList.remove('hop');void D.offsetWidth;D.classList.add('landed');await sleep(600);return n;}
 
   // ---------- overlay ----------
   function ov(html){const O=$('ov');O.innerHTML=html;O.hidden=false;}
@@ -3223,7 +3233,7 @@ if(MODE==='tv'){
     await flash(`<h3>Let the race begin!</h3><p>First to land exactly on the North Pole becomes the new Santa.</p>`,3000);
     while(!S.winner){
       const p=curP();side();sendAll();
-      if(p.skip){const why=p.skipWhy||'snowed in';p.skip=false;p.skipWhy='';log(`${p.name} is ${why} and skips a turn`);await flash(`<h3>${why==='snowed in'?'❄ Snowed in':'🩼 Still recovering'}</h3><p>${esc(p.name)} skips this turn.</p>`,2200);}
+      if(p.skip){const why=p.skipWhy||'snowed in';p.skip=false;p.skipWhy='';log(`${p.name} skips a turn (${why})`);await flash(`<h3>${why==='slipped on the ice'?'🧊 Still getting up off the ice':why==='frozen solid'?'❄ Frozen solid':'❄ Snowed in'}</h3><p>${esc(p.name)} skips this turn.</p>`,2200);}
       else{await takeTurn(p);if(p.extra&&!S.winner){p.extra=false;side();await flash(`<h3>⏳ Time Warp</h3><p>${esc(p.name)} takes another turn!</p>`,1800);await takeTurn(p);}}
       if(S.winner)break;
       if(p.nun>0)p.nun--;
@@ -3317,7 +3327,7 @@ if(MODE==='tv'){
     const sp=SP[p.pos];if(!sp)return;
     switch(sp.k){
       case 'plus3':log(`${p.name}: ${sp.why} (+3)`);await flash(`<h3>${esc(sp.why)}!</h3><p>${esc(p.name)}: ${esc(sp.how)}</p>`,2400);await moveBy(p,3);break;
-      case 'hip':p.skip=true;p.skipWhy='recovering from a broken hip';log(`${p.name} slipped on ice and broke a hip`);side();await flash(`<h3>Slipped on ice and broke your hip!</h3><p>${esc(p.name)} loses a turn to recover.</p>`,2600);break;
+      case 'hip':p.skip=true;p.skipWhy='slipped on the ice';log(`${p.name} slipped on the ice`);side();await flash(`<h3>Slipped on the ice!</h3><p>${esc(p.name)} loses a turn.</p>`,2400);break;
       case 'bgift':await bonusGift(p);break;
       case 'back2':log(`${p.name} hit a Snowdrift`);await flash(`<h3>Snowdrift</h3><p>${esc(p.name)} goes back 2.</p>`,1600);await moveBy(p,-2);break;
       case 'aval':log(`${p.name} got caught in an Avalanche`);await flash(`<h3>AVALANCHE!</h3><p>${esc(p.name)} is swept back 5.</p>`,2000);await moveBy(p,-5);break;
@@ -3364,7 +3374,6 @@ if(MODE==='tv'){
     else log(`${p.name} and ${h.name} missed the teammate question`);
   }
   async function dreidel(p){
-    if(p.menorah){await flash(`<h3>Menorah</h3><p>${esc(p.name)} already spun the dreidel this game.</p>`,1800);return;}
     p.menorah=true;
     const F=[['נ','Nun'],['ג','Gimel'],['ה','Hei'],['ש','Shin']];
     const ri=rnd(4),r=F[ri];
