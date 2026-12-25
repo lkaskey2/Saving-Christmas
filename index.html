@@ -155,6 +155,7 @@ button{font:inherit;cursor:pointer}
 .tbar div{height:100%;background:#E24B4A;width:100%}
 .spin{font-size:calc(5*var(--u));font-weight:900;margin:calc(1*var(--u)) 0;min-height:calc(6*var(--u))}
 .big{font-size:calc(7*var(--u));font-weight:900;line-height:1}
+#musBtn{position:absolute;left:calc(58*var(--u));bottom:calc(.6*var(--u));z-index:5;background:rgba(10,20,38,.7);color:#8aa3bf;border:1px solid #35506f;border-radius:calc(.6*var(--u));font-size:calc(.95*var(--u));padding:calc(.3*var(--u)) calc(.8*var(--u));cursor:pointer}
 .tnPulse,.tnRing,.tnArrow{display:none}
 .tn .tnRing,.tn .tnPulse,.tn .tnArrow{display:inline}
 .tnRing{fill:#0A9BFF;stroke:#fff;stroke-width:3;animation:tnR .8s ease-in-out infinite alternate}
@@ -340,6 +341,7 @@ button{font:inherit;cursor:pointer}
     <p class="hint small" id="netStatus" style="font-size:1.1vw;opacity:.7"></p>
   </div>
   <div id="game" hidden>
+    <button id="musBtn" title="Or press M">♪ Music on</button>
     <div id="boardwrap"><svg id="board" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet"></svg></div>
     <div id="side">
       <h2 class="xmas">Race to the North Pole</h2>
@@ -2725,26 +2727,6 @@ var qrcode = function() {
 {"c": "Math and Science", "d": "e", "q": "What instrument records earthquakes?", "o": ["Altimeter", "Seismograph", "Barometer", "Hygrometer"], "a": 1},
 {"c": "Math and Science", "d": "e", "q": "What is the average of 10, 20, 30 and 60?", "o": ["35", "40", "30", "25"], "a": 2},
 {"c": "Math and Science", "d": "e", "q": "Which blood type is the universal red cell donor?", "o": ["A positive", "AB positive", "B negative", "O negative"], "a": 3},
-{"c": "History", "d": "e", "q": "Who was the second President of the United States?", "o": ["John Adams", "Thomas Jefferson", "James Monroe", "James Madison"], "a": 0},
-{"c": "History", "d": "e", "q": "Which country sold the Louisiana Territory to the US in 1803?", "o": ["Britain", "Mexico", "France", "Spain"], "a": 2},
-{"c": "History", "d": "e", "q": "In what year did the American Civil War begin?", "o": ["1870", "1861", "1855", "1848"], "a": 1},
-{"c": "History", "d": "e", "q": "Which country sold Alaska to the United States?", "o": ["Canada", "Britain", "Japan", "Russia"], "a": 3},
-{"c": "History", "d": "e", "q": "Who was the first woman to fly solo across the Atlantic?", "o": ["Harriet Quimby", "Bessie Coleman", "Sally Ride", "Amelia Earhart"], "a": 3},
-{"c": "History", "d": "e", "q": "Whose assassination helped trigger World War I?", "o": ["Archduke Franz Ferdinand", "Tsar Nicholas II", "Kaiser Wilhelm II", "King George V"], "a": 0},
-{"c": "History", "d": "e", "q": "In what year was the Magna Carta sealed?", "o": ["1588", "1415", "1215", "1066"], "a": 2},
-{"c": "History", "d": "e", "q": "Who painted the ceiling of the Sistine Chapel?", "o": ["Michelangelo", "Raphael", "Donatello", "Leonardo da Vinci"], "a": 0},
-{"c": "History", "d": "e", "q": "The D-Day landings took place in which part of France?", "o": ["Brittany", "Normandy", "Provence", "Burgundy"], "a": 1},
-{"c": "History", "d": "e", "q": "Which civilization built Machu Picchu?", "o": ["Inca", "Maya", "Aztec", "Olmec"], "a": 0},
-{"c": "History", "d": "e", "q": "Who is the only US president elected four times?", "o": ["Theodore Roosevelt", "Harry Truman", "Woodrow Wilson", "Franklin D. Roosevelt"], "a": 3},
-{"c": "History", "d": "e", "q": "In what year did the stock market crash that led to the Great Depression?", "o": ["1919", "1933", "1929", "1939"], "a": 2},
-{"c": "History", "d": "e", "q": "Who was the first person in space?", "o": ["Neil Armstrong", "Yuri Gagarin", "John Glenn", "Alan Shepard"], "a": 1},
-{"c": "History", "d": "e", "q": "Which amendment gave American women the right to vote?", "o": ["21st", "15th", "19th", "13th"], "a": 2},
-{"c": "History", "d": "e", "q": "Who was president during the Cuban Missile Crisis?", "o": ["Lyndon Johnson", "John F. Kennedy", "Dwight Eisenhower", "Richard Nixon"], "a": 1},
-{"c": "History", "d": "e", "q": "Who wrote the 1776 pamphlet Common Sense?", "o": ["Thomas Jefferson", "Benjamin Franklin", "Thomas Paine", "Alexander Hamilton"], "a": 2},
-{"c": "History", "d": "e", "q": "Which wall did the Romans build across northern England?", "o": ["Hadrian's Wall", "Nero's Wall", "Trajan's Wall", "Caesar's Wall"], "a": 0},
-{"c": "History", "d": "e", "q": "Who was South Africa's first Black president?", "o": ["Thabo Mbeki", "Desmond Tutu", "Kofi Annan", "Nelson Mandela"], "a": 3},
-{"c": "History", "d": "e", "q": "In what year did the Soviet Union break up?", "o": ["1995", "1989", "1985", "1991"], "a": 3},
-{"c": "History", "d": "e", "q": "Which city was the first US capital under the Constitution?", "o": ["Washington, D.C.", "New York City", "Philadelphia", "Boston"], "a": 1},
 {"c": "Hollywood", "d": "e", "q": "Who directed Titanic?", "o": ["Ron Howard", "Steven Spielberg", "James Cameron", "Ridley Scott"], "a": 2},
 {"c": "Hollywood", "d": "e", "q": "Which movie won the first Academy Award for Best Picture?", "o": ["The Jazz Singer", "Wings", "City Lights", "Metropolis"], "a": 1},
 {"c": "Hollywood", "d": "e", "q": "Who played the Joker in The Dark Knight?", "o": ["Heath Ledger", "Jack Nicholson", "Joaquin Phoenix", "Jared Leto"], "a": 0},
@@ -2765,6 +2747,26 @@ var qrcode = function() {
 {"c": "Hollywood", "d": "e", "q": "Which singer starred in the movie White Christmas?", "o": ["Dean Martin", "Nat King Cole", "Frank Sinatra", "Bing Crosby"], "a": 3},
 {"c": "Hollywood", "d": "e", "q": "What is Indiana Jones afraid of?", "o": ["Snakes", "Rats", "Heights", "Spiders"], "a": 0},
 {"c": "Hollywood", "d": "e", "q": "Who starred as Maximus in Gladiator?", "o": ["Russell Crowe", "Gerard Butler", "Mel Gibson", "Brad Pitt"], "a": 0},
+{"c": "History", "d": "e", "q": "Who was the second President of the United States?", "o": ["John Adams", "Thomas Jefferson", "James Madison", "James Monroe"], "a": 0},
+{"c": "History", "d": "e", "q": "Which country sold the Louisiana Territory to the US in 1803?", "o": ["Mexico", "Spain", "Britain", "France"], "a": 3},
+{"c": "History", "d": "e", "q": "In what year did the American Civil War begin?", "o": ["1855", "1861", "1848", "1870"], "a": 1},
+{"c": "History", "d": "e", "q": "Which country sold Alaska to the United States?", "o": ["Russia", "Britain", "Canada", "Japan"], "a": 0},
+{"c": "History", "d": "e", "q": "Who is the only US president elected four times?", "o": ["Harry Truman", "Woodrow Wilson", "Theodore Roosevelt", "Franklin D. Roosevelt"], "a": 3},
+{"c": "History", "d": "e", "q": "Which amendment gave American women the right to vote?", "o": ["15th", "19th", "21st", "13th"], "a": 1},
+{"c": "History", "d": "e", "q": "Who was president during the Cuban Missile Crisis?", "o": ["Lyndon Johnson", "Dwight Eisenhower", "Richard Nixon", "John F. Kennedy"], "a": 3},
+{"c": "History", "d": "e", "q": "Who wrote the 1776 pamphlet Common Sense?", "o": ["Benjamin Franklin", "Thomas Paine", "Alexander Hamilton", "Thomas Jefferson"], "a": 1},
+{"c": "History", "d": "e", "q": "Which explorer is Colombia named after?", "o": ["Christopher Columbus", "Hernán Cortés", "Amerigo Vespucci", "Ferdinand Magellan"], "a": 0},
+{"c": "History", "d": "e", "q": "Colombia celebrates its independence on July 20. What year does it mark?", "o": ["1835", "1810", "1791", "1898"], "a": 1},
+{"c": "History", "d": "e", "q": "Who led the army that won the Battle of Boyacá in 1819?", "o": ["José de San Martín", "Bernardo O'Higgins", "Simón Bolívar", "Miguel Hidalgo"], "a": 2},
+{"c": "History", "d": "e", "q": "Which Colombian writer won the Nobel Prize in Literature in 1982?", "o": ["Octavio Paz", "Pablo Neruda", "Mario Vargas Llosa", "Gabriel García Márquez"], "a": 3},
+{"c": "History", "d": "e", "q": "Which country broke away from Colombia in 1903?", "o": ["Panama", "Peru", "Costa Rica", "Bolivia"], "a": 0},
+{"c": "History", "d": "e", "q": "Which walled Colombian city was a major Spanish port on the Caribbean?", "o": ["Cartagena", "Cali", "Bogotá", "Medellín"], "a": 0},
+{"c": "History", "d": "e", "q": "The legend of El Dorado grew out of which Colombian people's ceremonies?", "o": ["Inca", "Aztec", "Muisca", "Maya"], "a": 2},
+{"c": "History", "d": "e", "q": "Which Colombian president won the 2016 Nobel Peace Prize?", "o": ["Álvaro Uribe", "César Gaviria", "Juan Manuel Santos", "Andrés Pastrana"], "a": 2},
+{"c": "History", "d": "e", "q": "Whose assassination helped trigger World War I?", "o": ["King George V", "Kaiser Wilhelm II", "Archduke Franz Ferdinand", "Tsar Nicholas II"], "a": 2},
+{"c": "History", "d": "e", "q": "In what year was the Magna Carta sealed?", "o": ["1066", "1415", "1588", "1215"], "a": 3},
+{"c": "History", "d": "e", "q": "Which civilization built Machu Picchu?", "o": ["Maya", "Inca", "Olmec", "Aztec"], "a": 1},
+{"c": "History", "d": "e", "q": "Who was the first person in space?", "o": ["John Glenn", "Alan Shepard", "Yuri Gagarin", "Neil Armstrong"], "a": 2},
 ];</script>
 <script>
 function initIntroScene(){
@@ -2875,7 +2877,8 @@ const HELPERS=[
 const SP={};
 const END=30,COLS=6;
 SP[5]={k:'plus3',l:'+3',c:'blue',why:"Shoveled the neighbor's sidewalk",how:'Move up 3 as a reward.'};
-SP[17]={k:'plus3',l:'+3',c:'blue',why:'Hitched a ride on a passing dog sled',how:'Move up 3.'};
+SP[20]={k:'plus3',l:'+3',c:'blue',why:'Hitched a ride on a passing dog sled',how:'Move up 3.'};
+SP[25]={k:'plus3',l:'+3',c:'blue',why:'Found a hidden tunnel through the ice',how:'Move up 3.'};
 [6,26].forEach(i=>SP[i]={k:'back2',l:'Back 2',c:'coral'});
 SP[18]={k:'hip',l:'Slipped|on ice',c:'red'};
 SP[21]={k:'aval',l:'Avalanche',c:'red'};
@@ -2981,7 +2984,7 @@ if(MODE==='tv'){
   $('openLobby').onclick=()=>{
     try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});}catch(_){}
     if(HAS_MUSIC){music.muted=true;music.play().then(()=>{music.pause();music.currentTime=0;music.muted=false;}).catch(()=>{music.muted=false;});}
-    try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(_){}
+    try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();if(!MBUF)composeMusic(32000).then(b=>{MBUF=b;if(MWANT)startMusic();}).catch(()=>{});}catch(_){}
     $('tvSplash').hidden=true;$('lobby').hidden=false;
     const url=PUBLIC_URL+'#join-'+code+(LOCAL?'':'');
     $('joinUrl').textContent=url;$('joinCode').textContent=code;
@@ -3080,6 +3083,8 @@ if(MODE==='tv'){
     introRaf=requestAnimationFrame(tick);
   }
   $('skipIntro').onclick=()=>introDone();
+  $('musBtn').onclick=toggleMusic;
+  addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))toggleMusic();});
   function introDone(){
     if(S.phase!=='intro')return;
     cancelAnimationFrame(introRaf);
@@ -3092,10 +3097,10 @@ if(MODE==='tv'){
   function rulesPage(n){
     if(n===1)return `<div class="ru"><h1 class="xmas">How to Play</h1><p class="goal">Be the first to land <b>exactly</b> on the North Pole and become the new Santa.</p>
       <div class="rl">${['Roll the die on your turn.','Your player will automatically move that number of spaces.','Follow the instructions for the space you land on.','Before you roll, you can use your special power. Powers unlock after everyone has had at least 2 turns.'].map((x,i)=>`<div><i>${i+1}</i><span>${x}</span></div>`).join('')}</div>
-      <div class="bx wr"><b>Snow Wrestle</b>Land on another hero and you both roll. The higher roll stays and the lower roll goes back 3. If it's a tie, you both roll again until someone wins. Nothing else happens on that space.</div></div>`;
+      <div class="bx wr"><b>Snowball Fight</b>Land on another hero and you both roll. The higher roll stays and the lower roll goes back 3. If it's a tie, you both roll again until someone wins. Nothing else happens on that space.</div></div>`;
     if(n===2)return `<div class="ru"><h1 class="xmas">Special Powers</h1><p class="goal">Use yours <b>once</b> per game, before you roll, after everyone has had at least 2 turns.</p>
       <div class="pl">${S.players.map(p=>{const H=HEROES[p.hero];return `<div><i style="border-color:${H.c};background-color:${H.c};${pic(p.hero)?`background-image:url(${pic(p.hero)})`:''}"></i><span><b>${esc(H.n)}: ${esc(H.p)}</b>${esc(PSHORT[p.hero]||H.d)}</span></div>`;}).join('')}</div></div>`;
-    const R=[['purple','Trivia','Answer on your phone in 15 seconds. Get it right and move up your roll again.'],['green','Trivia<br>Team-<br>mates','You and a teammate get 25 seconds. Get it right and you both move up.'],['blue','+3','Move up 3.'],['coral','Back 2','Go back 2.'],['pink','Shortcut','Climb the ladder.'],['coral','Blue<br>lights','Stop for the Hanukkah lights and go back 2.'],['amber','Dreidel','Gimel: up 9. Hei: up 4. Shin: trivia. Nun: nothing.'],['red','Ava-<br>lanche','Get swept back 5.'],['teal','Safe','Nobody can Snow Wrestle you here.'],['red','Slipped<br>on ice','Stay put and miss your next turn.']];
+    const R=[['purple','Trivia','Answer on your phone in 15 seconds. Get it right and move up your roll again.'],['green','Trivia<br>Team-<br>mates','You and a teammate get 25 seconds. Get it right and you both move up.'],['blue','+3','Move up 3.'],['coral','Back 2','Go back 2.'],['pink','Shortcut','Climb the ladder.'],['coral','Blue<br>lights','Stop for the Hanukkah lights and go back 2.'],['amber','Dreidel','Gimel: up 9. Hei: up 4. Shin: trivia. Nun: nothing.'],['red','Ava-<br>lanche','Get swept back 5.'],['teal','Safe','Nobody can start a snowball fight with you here.'],['red','Slipped<br>on ice','Stay put and miss your next turn.']];
     return `<div class="ru"><h1 class="xmas" style="margin-bottom:calc(1.6*var(--u))">What the Spaces Do</h1><div class="sp">${R.map(([c,l,d])=>`<div><span class="ci" style="border-color:${PAL[c][0]};color:${PAL[c][1]};box-shadow:0 0 calc(1.2*var(--u)) ${PAL[c][0]}77">${l}</span><span>${d}</span></div>`).join('')}</div></div>`;
   }
   async function showRules(L){
@@ -3109,6 +3114,7 @@ if(MODE==='tv'){
   async function lineup(){
     const ps=S.players,n=ps.length,W=Math.min(15,88/n);
     const L=document.createElement('div');L.id='lineup';
+    startMusic();
     L.innerHTML=`<h1 class="xmas" style="font-size:calc(3.6*var(--u));margin:0 0 calc(.4*var(--u))">The Contenders</h1><p style="font-size:calc(1.7*var(--u));color:#cfe3ff;margin:0 0 calc(1.6*var(--u))">${NUMW[n]||n} superheroes have been recruited to compete for the job.</p><div class="lu-row">${ps.map((p,i)=>{const H=HEROES[p.hero];const w=PORTRAITS.w&&PORTRAITS.w[p.hero];
       return `<div class="lu" style="width:calc(${W}*var(--u));animation-delay:${.6+i*.55}s"><div class="lu-img" style="border-color:${H.c};box-shadow:0 0 calc(2.2*var(--u)) ${H.c}88;${w?`background-image:url(${w})`:`background:${H.c}`}">${w?'':`<span>${esc(H.n[0])}</span>`}</div><div class="lu-n" style="color:${H.c}">${esc(H.n)}</div><div class="lu-pw">⚡ ${esc(H.p)}</div></div>`;}).join('')}</div>`;
     document.body.appendChild(L);
@@ -3169,6 +3175,14 @@ if(MODE==='tv'){
     el('rect',{x:P.x+64,y:P.y-118,width:10,height:104,fill:'#d9d9d9'},B);for(let k=0;k<8;k++)el('rect',{x:P.x+64,y:P.y-114+k*12,width:10,height:5,fill:'#C62828'},B);
     el('path',{d:`M${P.x+74} ${P.y-118} L${P.x+112} ${P.y-104} L${P.x+74} ${P.y-90}Z`,fill:'#C62828'},B);
     // rope-ladder shortcuts
+    // small arrows between the spaces: which way you move
+    {const P=el('path',{d:trailPath(),fill:'none',stroke:'none'},B),T=P.getTotalLength(),at=[];let from=0;
+      for(let i=1;i<=END;i++){let best=from,bd=1e9;for(let L=from;L<=Math.min(T,from+420);L+=4){const q=P.getPointAtLength(L),d=(q.x-XY[i].x)**2+(q.y-XY[i].y)**2;if(d<bd){bd=d;best=L;}}at[i]=best;from=best;}
+      for(let i=1;i<END;i++){const m=(at[i]+at[i+1])/2,q=P.getPointAtLength(m),u=P.getPointAtLength(m-3),v=P.getPointAtLength(m+3),an=Math.atan2(v.y-u.y,v.x-u.x)*180/Math.PI;
+        const g=el('g',{transform:`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${an.toFixed(1)})`,class:'dirArrow'},B);
+        el('path',{d:'M-8 -12 L7 0 L-8 12',fill:'none',stroke:'#0b1a2c','stroke-width':11,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+        el('path',{d:'M-8 -12 L7 0 L-8 12',fill:'none',stroke:'#2DE0C8','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},g);}
+    }
     Object.keys(SP).filter(i=>SP[i].to).map(i=>[+i,SP[i].to]).forEach(([a,b])=>{const A=XY[a],Bp=XY[b];const x=A.x;
       [-12,12].forEach(o=>el('line',{x1:x+o,y1:A.y,x2:x+o,y2:Bp.y,stroke:'#C8A26B','stroke-width':5},B));
       for(let y=Math.min(A.y,Bp.y)+56;y<Math.max(A.y,Bp.y)-50;y+=13)el('line',{x1:x-14,y1:y,x2:x+14,y2:y,stroke:'#8a6a3d','stroke-width':4},B);});
@@ -3251,7 +3265,7 @@ if(MODE==='tv'){
   function cubeTo(n,extraX,extraY,ms){buildCube();const C=$('cube'),[x,y]=CUBE_ROT[n];C.style.transition=ms?`transform ${ms}ms cubic-bezier(.15,.6,.25,1)`:'none';C.style.transform=`rotateX(${x+extraX}deg) rotateY(${y+extraY}deg)`;}
   function dieFace(n){cubeSpin=[0,0];cubeTo(n,0,0,0);}
   function bigFace(B,n){[...B.children].forEach((d,i)=>d.style.visibility=FACES[n].includes(i)?'visible':'hidden');}
-  async function rollDie(){const D=$('die');D.classList.remove('landed');void D.offsetWidth;D.classList.add('hop');
+  async function rollDie(){const D=$('die');D.classList.remove('landed');void D.offsetWidth;D.classList.add('hop');sfx('dice');
     const n=1+rnd(6),T=2000*SPEED;cubeSpin=[cubeSpin[0]+360*(2+rnd(2)),cubeSpin[1]+360*(2+rnd(2))];
     cubeTo(n,cubeSpin[0],cubeSpin[1],T);await sleep(2000);
     D.classList.remove('hop');void D.offsetWidth;D.classList.add('landed');await sleep(900);return n;}
@@ -3327,6 +3341,7 @@ if(MODE==='tv'){
     }
   };
   function powerFx(h){
+    sfx('p_'+h);
     const o=$('ov'),k=document.createElement('canvas');k.className='fxc';const r=o.getBoundingClientRect(),q=Math.min(1,1280/Math.max(1,r.width));k.width=Math.round(r.width*q)||1280;k.height=Math.round(r.height*q)||720;o.appendChild(k);
     const c=k.getContext('2d'),t0=performance.now();
     const f=()=>{if(!k.isConnected){o.classList.remove('fxon');return;}const t=window.__fxt!=null?window.__fxt:(performance.now()-t0)/1000;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,k.width,k.height);POWERFX[h](c,k.width,k.height,t);requestAnimationFrame(f);};f();
@@ -3342,12 +3357,40 @@ if(MODE==='tv'){
   }
   function score(c,out,kind,t0){
     const N=(m)=>440*Math.pow(2,(m-69)/12);
-    if(kind==='good2'){[[67,.14],[72,.14],[76,.14],[79,.26],[76,.13],[79,.6]].reduce((at,[m,l])=>{tone(c,out,N(m),at,l,.24,'square');tone(c,out,N(m+12),at,l,.2);return at+l+.02;},t0);return 1.7;}
-    if(kind==='good3'){for(let i=0;i<14;i++){const m=[72,74,76,79,81][i%5]+12*Math.floor(i/5);tone(c,out,N(m),t0+i*.055,.35,.13,'sine');}[84,88,91].forEach(m=>tone(c,out,N(m),t0+.82,1,.12));return 2;}
-    if(kind==='good'){[72,76,79,84].forEach((m,i)=>{tone(c,out,N(m),t0+i*.12,i===3?.9:.3,.28);tone(c,out,N(m+12),t0+i*.12,i===3?.9:.25,.08,'sine');});return 1.4;}
+    const lpf=(hz)=>{const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=hz;f.connect(out);return f;};
+    const hiss=(at,len,vol,hz,q,type)=>{const n=Math.floor(c.sampleRate*len),B=c.createBuffer(1,n,c.sampleRate),d=B.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=B;f.type=type||'bandpass';f.frequency.value=hz;f.Q.value=q||1;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(out);s.start(at);};
+    // ---- sounds of what is happening on the board ----
+    const knock=(at,f,v,len)=>{tone(c,out,f,at,len||.07,v,'triangle',f*.6);hiss(at,.035,v*.9,f*2.6,1.2);};
+    const crunch=(at,v,hz)=>{hiss(at,.085,v,hz||2300,.8);hiss(at+.055,.07,v*.7,(hz||2300)*.7,.8);tone(c,out,105,at,.07,v*.55,'sine',60);};
+    const sweep=(at,len,f0,f1,v,q)=>{const n=Math.floor(c.sampleRate*len),B=c.createBuffer(1,n,c.sampleRate),d=B.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=B;f.type='bandpass';f.Q.value=q||1.2;f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+len);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+len*.35);g.gain.linearRampToValueAtTime(.0001,at+len);s.connect(f);f.connect(g);g.connect(out);s.start(at);};
+    const rumble=(at,len,v,hz)=>{sweep(at,len,hz,hz*.55,v*1.6,.6);sweep(at+len*.1,len*.9,hz*2.6,hz,v*.7,.6);tone(c,out,52,at,len,v*.5,'sine',36);};
+    if(kind==='dice'){[0,.09,.17,.27,.36,.45,.55].forEach((a,i)=>knock(t0+a,900+((i*377)%700),.16));[[.7,.5],[.78,.22],[1.3,.38],[1.37,.16],[1.7,.26],[1.76,.12]].forEach(([a,v])=>knock(t0+a,620,v,.09));return 1;}
+    if(kind==='dice1'){[0,.07,.15,.22,.34,.42].forEach((a,i)=>knock(t0+a,800+((i*377)%600),.3-i*.03));return .6;}
+    if(kind==='step'){tone(c,out,1250,t0,.05,.75,'triangle',820);tone(c,out,2500,t0,.025,.3,'square',1700);tone(c,out,420,t0,.09,.5,'triangle',300);hiss(t0,.02,.8,3600,1);return .15;}
+    if(kind==='ladder'){for(let i=0;i<8;i++){knock(t0+.05+i*.25,330+i*42,.5,.1);sweep(t0+.12+i*.25,.12,700+i*60,1100+i*60,.1,6);}return 2;}
+    if(kind==='up3'){sweep(t0,.9,350,3600,.5,1.4);for(let i=0;i<7;i++)tone(c,out,N(72+[0,2,4,7,9,12,16][i]),t0+.35+i*.07,.35,.12,'sine');return 1.3;}
+    if(kind==='snow'){sweep(t0,.9,2600,420,.6,1);hiss(t0+.8,.35,.6,700,.6,'lowpass');tone(c,out,95,t0+.8,.25,.4,'sine',50);return 1.3;}
+    if(kind==='avalanche'){rumble(t0,4.4,.62,170);for(let i=0;i<26;i++){const a=.2+Math.random()*3.8;hiss(t0+a,.12+Math.random()*.2,.12+.2*Math.random(),400+Math.random()*1500,.8);if(i%4===0)tone(c,out,80+Math.random()*40,t0+a,.3,.26,'sine',45);}return 4.6;}
+    if(kind==='slip'){tone(c,out,1250,t0,.75,.22,'sine',240);sweep(t0,.7,4200,1500,.16,3);tone(c,out,110,t0+.8,.35,.6,'sine',45);hiss(t0+.8,.25,.5,600,.6,'lowpass');[0,.12,.22].forEach(a=>hiss(t0+1.05+a,.06,.16,5200,3));return 1.7;}
+    if(kind==='lights'){[[72,.42],[67,.42],[72,.42],[77,.42],[76,.42],[74,.42],[72,1.2]].reduce((at,[m,l])=>{tone(c,out,N(m),at,l+.35,.2,'sine');tone(c,out,N(m+12),at,l+.1,.07,'triangle');tone(c,out,N(m-12),at,l+.2,.09,'sine');return at+l;},t0);return 4;}
+    if(kind==='spin'){for(let a=0,d=.035;a<4.9;a+=d,d*=1.034){hiss(t0+a,.03,.17,1500+500*Math.sin(a*5),2.5);tone(c,out,230-28*a,t0+a,.035,.09,'triangle');}[5.2,5.32,5.42,5.5].forEach((a,i)=>knock(t0+a,520-i*40,.45-i*.1));return 5.6;}
+    if(kind==='bell'){[0,.42,.72,1.25].forEach((a,i)=>{sweep(t0+a,.26,500+i*120,2400,.4,1.6);hiss(t0+a+.24,.16,.75,1000,.6,'lowpass');hiss(t0+a+.24,.24,.35,3400,.7);tone(c,out,150-i*8,t0+a+.24,.14,.4,'sine',65);});return 1.9;}
+    if(kind==='whack'){sweep(t0,.22,600,2600,.35,1.5);hiss(t0+.2,.2,.8,900,.6,'lowpass');hiss(t0+.2,.3,.4,3200,.7);tone(c,out,130,t0+.2,.22,.55,'sine',55);return .8;}
+    if(kind==='p_larry'){[.45,1.15,1.7,2.5,3.2,4.1].forEach((a,i)=>{hiss(t0+a,.16,i<3?.75:.5,3800,.5,'highpass');rumble(t0+a+.04,i<3?1.5:1.2,i<3?.55:.38,190);});sweep(t0,4.8,5200,4600,.09,.5);return 5;}
+    if(kind==='p_liz'){for(let i=0;i<9;i++){const a=.3+i*.28,v=.2+.42*Math.sin(Math.PI*(i+1)/10);sweep(t0+a,.24,260,900,v,1);}sweep(t0+.5,1.9,500,2600,.3,2);for(let i=0;i<8;i++)sweep(t0+3+i*.24,.2,240,760,.1+.2*Math.sin(Math.PI*(i+1)/9),1);[[50,0],[57,0],[62,0],[65,0]].forEach(([m])=>tone(c,out,N(m),t0+.1,3.8,.055,'triangle'));return 4.8;}
+    if(kind==='p_nic'){const lp=lpf(1500);tone(c,lp,58,t0,1.3,.3,'sawtooth',330);tone(c,lp,61,t0,1.3,.2,'sawtooth',345);[[.4,1.2],[1.9,1.2],[3.4,1.1]].forEach(([a,l])=>{sweep(t0+a,l,300,2800,.75,.8);tone(c,lp,300,t0+a+l*.5,l*.6,.14,'sawtooth',110);});return 4.7;}
+    if(kind==='p_manue'){tone(c,out,140,t0,.9,.2,'sine',1500);tone(c,out,143,t0,.9,.16,'triangle',1540);sweep(t0,.9,300,5200,.25,3);tone(c,out,150,t0+.88,1.6,.7,'sine',32);hiss(t0+.88,1.1,.7,900,.5,'lowpass');for(let i=0;i<8;i++){tone(c,out,520-i*34,t0+1.25+i*.42,.4,.13*(1-i/10),'sine',210);tone(c,out,526-i*34,t0+1.25+i*.42,.4,.1*(1-i/10),'triangle',214);}return 4.7;}
+    if(kind==='p_sofi'){[60,64,67,72,76].forEach((m,i)=>{tone(c,out,N(m),t0+i*.16,3.8-i*.16,.075,'triangle');});for(let i=0;i<44;i++){const m=[84,86,88,91,93,96,98,100][Math.floor(Math.random()*8)];tone(c,out,N(m),t0+.2+i*.092,.45,.045+.04*Math.random(),'sine');}sweep(t0,2.4,400,4200,.13,1);return 4.7;}
+    // good 2: brass "ta-da!" with a cymbal
+    if(kind==='good2'){const f=lpf(2600);[[0,.16],[.26,1.15]].forEach(([a,l],i)=>[55,62,67,71,74,79].forEach(m=>{tone(c,f,N(m-(i?0:0)),t0+a,l,.1,'sawtooth');tone(c,f,N(m)*1.004,t0+a,l,.05,'sawtooth');}));hiss(t0+.26,.9,.1,7000,.5,'highpass');return 1.7;}
+    // good 3: sleigh bells and the "fa la la" from Deck the Halls (traditional)
+    if(kind==='good3'){for(let k=0;k<10;k++)[2900,3700,4600,5900].forEach(f=>tone(c,out,f*(1+Math.random()*.01),t0+k*.17,.11,k%2?.025:.045,'square'));[[79,.25],[81,.12],[77,.12],[76,.17],[74,.17],[76,.0001],[72,.55]].reduce((at,[m,l])=>{if(l>.01){tone(c,out,N(m),at,l+.08,.4);tone(c,out,N(m+12),at,l+.05,.16,'sine');}return at+Math.max(l,0)+.05;},t0);return 1.9;}
+    // good 1: harp sweeping upward
+    if(kind==='good'){for(let i=0;i<18;i++){const m=[60,64,67,71,74][i%5]+12*Math.floor(i/5);tone(c,out,N(m),t0+i*.048,.7,.13,'sine');tone(c,out,N(m)*2,t0+i*.048,.3,.03,'sine');}return 1.7;}
     if(kind==='bad2'){tone(c,out,1150,t0,1.15,.24,'sine',110);tone(c,out,95,t0+1.2,.4,.6,'sine',42);tone(c,out,160,t0+1.2,.16,.3,'triangle',60);return 1.8;}
-    if(kind==='bad3'){[[67,.3],[63,.3],[60,.3],[56,.45],[55,1.2]].reduce((at,[m,l],i)=>{tone(c,out,N(m-7),at,l,.3);tone(c,out,N(m-19),at,l,.24,'sine');if(i===4)tone(c,out,N(m-4),at,l,.16);return at+l+.03;},t0);return 2.9;}
-    if(kind==='bad'){[[58,.38],[57,.38],[56,.38],[55,1.1]].reduce((at,[m,l],i)=>{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;lp.connect(out);tone(c,lp,N(m),at,l,.3,'sawtooth',i===3?N(m-2):N(m)*.985);return at+l+.03;},t0);return 2.4;}
+    // bad 3: "dun dun DUNNN" with a drum
+    if(kind==='bad3'){const f=lpf(900);[[0,.2,[43,50]],[.32,.2,[43,50]],[.64,1.5,[39,46,51,57]]].forEach(([a,l,ch])=>{ch.forEach(m=>{tone(c,f,N(m),t0+a,l,.12,'sawtooth');tone(c,f,N(m)*1.006,t0+a,l,.085,'sawtooth');});tone(c,out,120,t0+a,.5,.34,'sine',45);hiss(t0+a,.25,.2,300,.7,'lowpass');});return 2.3;}
+    if(kind==='bad'){[[58,.38],[57,.38],[56,.38],[55,1.1]].reduce((at,[m,l],i)=>{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;lp.connect(out);tone(c,lp,N(m),at,l,.6,'sawtooth',i===3?N(m-2):N(m)*.985);return at+l+.03;},t0);return 2.4;}
     // win: fanfare, then the Jingle Bells chorus (1857, public domain)
     [[67,0,.16],[67,.18,.16],[67,.36,.16],[72,.54,.5],[76,1.06,.25],[79,1.33,.9]].forEach(([m,a,l])=>{[0,-5,-12].forEach((d,k)=>tone(c,out,N(m+d),t0+a,l,k?.07:.2,'square'));});
     const b=.27,J=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
@@ -3358,7 +3401,40 @@ if(MODE==='tv'){
   }
   const BAG={good:[],bad:[]},LASTS={};
   function pickSound(k){if(!BAG[k])return k;if(!BAG[k].length){BAG[k]=[k,k+'2',k+'3'].sort(()=>Math.random()-.5);if(BAG[k][0]===LASTS[k])BAG[k].push(BAG[k].shift());}return LASTS[k]=BAG[k].shift();}
-  function sfx(kind){kind=pickSound(kind);window.__sfx=(window.__sfx||[]).concat(kind);try{if(!AC)return;if(AC.state==='suspended')AC.resume();const g=AC.createGain();g.gain.value=.8;g.connect(AC.destination);score(AC,g,kind,AC.currentTime+.05);}catch(_){}}
+  // ---------- soft background music: original, written for this game, made in the browser ----------
+  let MBUF=null,MSRC=null,MG=null,MON=true,MWANT=false;const MVOL=.2;
+  function composeMusic(rate){
+    const bar=3.2,bars=32,len=bar*bars,tail=4,c=new OfflineAudioContext(2,Math.ceil((len+tail)*rate),rate),N=m=>440*Math.pow(2,(m-69)/12),beat=bar/4;
+    const dry=c.createGain(),wet=c.createGain(),cv=c.createConvolver();dry.gain.value=.75;wet.gain.value=.5;
+    const ir=c.createBuffer(2,Math.floor(rate*2.8),rate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);let y=0;for(let i=0;i<d.length;i++){y=y*.55+(Math.random()*2-1)*.45;d[i]=y*Math.pow(1-i/d.length,2.6);}}cv.buffer=ir;
+    const bus=c.createGain();bus.connect(dry);bus.connect(cv);cv.connect(wet);dry.connect(c.destination);wet.connect(c.destination);
+    const note=(f,at,atk,hold,rel,v,type,to,pan)=>{const o=c.createOscillator(),g=c.createGain(),p=c.createStereoPanner();o.type=type;o.frequency.value=f;p.pan.value=pan||0;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+atk);g.gain.setValueAtTime(v,at+atk+hold);g.gain.setTargetAtTime(0,at+atk+hold,rel);o.connect(g);g.connect(p);p.connect(to||bus);o.start(at);o.stop(at+atk+hold+rel*6);};
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=850;lp.connect(bus);
+    const piano=(m,at,v,pan)=>{const f=N(m);note(f,at,.006,.02,.55,v,'triangle',bus,pan);note(f*2,at,.004,.01,.25,v*.28,'sine',bus,pan);note(f*3,at,.003,.005,.1,v*.1,'sine',bus,pan);};
+    const bell=(m,at,l,v)=>{const f=N(m);note(f,at,.01,l*.25,.7,v,'sine',bus,.15);note(f*2.01,at,.005,.02,.35,v*.3,'sine',bus,.2);note(f*4.02,at,.003,.01,.12,v*.1,'sine',bus,.2);};
+    const D=[50,57,62,66],A=[45,57,61,64],Bm=[47,59,62,66],G=[43,55,59,62],P=[D,A,Bm,G,D,A,G,G,Bm,G,D,A,G,A,D,D];
+    const M=[[[78,2],[81,2]],[[76,3],[74,1]],[[74,2],[78,2]],[[83,3],[81,1]],[[81,2],[78,2]],[[76,3],[78,1]],[[79,2],[78,1],[76,1]],[[74,4]],[[78,2],[83,2]],[[83,1],[81,1],[79,2]],[[81,3],[78,1]],[[76,4]],[[79,2],[83,2]],[[81,2],[85,2]],[[86,4]],[]];
+    for(let b=0;b<bars;b++){const ch=P[b%16],t0=b*bar,big=b>=24,quiet=b>=16&&b<20;
+      ch.slice(1).forEach((m,i)=>[-.0035,.0035].forEach((d,k)=>note(N(m)*(1+d),t0,.9,bar-1.1,.55,big?.05:.042,'sawtooth',lp,k?.5:-.5)));
+      note(N(ch[0]-(ch[0]>47?12:0)),t0,.05,bar*.7,.4,.13,'sine');
+      const a=[ch[1],ch[2],ch[3],ch[1]+12,ch[2]+12,ch[1]+12,ch[3],ch[2]];a.forEach((m,i)=>{if(quiet&&i%2)return;piano(m+(big&&i>2&&i<6?12:0),t0+i*beat/2+(i%2?.012:0),(i===0?.085:.055)*(b<1?.7:1),i%2?.25:-.25);});
+      if(b<16||b>=20){let at=t0;M[b%16].forEach(([m,l])=>{bell(m,at,l*beat,.085);if(big)bell(m-12,at,l*beat,.04);at+=l*beat;});}}
+    return c.startRendering().then(B=>{const n=Math.floor(len*rate),out=new AudioBuffer({length:n,numberOfChannels:2,sampleRate:rate});let pk=0;
+      for(let k=0;k<2;k++){const s=B.getChannelData(k),d=out.getChannelData(k);for(let i=0;i<n;i++)d[i]=s[i];for(let i=n;i<s.length;i++)d[i-n]+=s[i];for(let i=0;i<n;i+=3)pk=Math.max(pk,Math.abs(d[i]));}
+      for(let k=0;k<2;k++){const d=out.getChannelData(k);for(let i=0;i<n;i++)d[i]*=.8/pk;}return out;});
+  }
+  window.__composeMusic=composeMusic;
+  function musicLevel(v,sec){if(!MG)return;const T=AC.currentTime;MG.gain.cancelScheduledValues(T);MG.gain.setTargetAtTime(v,T,sec/3);}
+  function startMusic(){
+    MWANT=true;if(!AC||!MBUF)return;if(AC.state==='suspended')AC.resume();
+    if(!MSRC){MG=AC.createGain();MG.gain.value=0;MG.connect(AC.destination);MSRC=AC.createBufferSource();MSRC.buffer=MBUF;MSRC.loop=true;MSRC.connect(MG);MSRC.start();}
+    musicLevel(MON?MVOL:0,3);
+  }
+  function stopMusic(){MWANT=false;musicLevel(0,1.2);}
+  function toggleMusic(){MON=!MON;const b=$('musBtn');if(b)b.textContent=MON?'♪ Music on':'♪ Music off';if(MWANT)musicLevel(MON?MVOL:0,.6);}
+  let duckTm=0;function duck(sec){if(!MWANT||!MON||!MSRC)return;musicLevel(MVOL*.3,.25);clearTimeout(duckTm);duckTm=setTimeout(()=>{if(MWANT)musicLevel(MON?MVOL:0,1.5);},sec*1000);}
+  window.__music=()=>({ready:!!MBUF,playing:!!MSRC,want:MWANT,on:MON,vol:MG?MG.gain.value:null});
+  function sfx(kind){kind=pickSound(kind);window.__sfx=(window.__sfx||[]).concat(kind);try{if(!AC)return;if(AC.state==='suspended')AC.resume();const g=AC.createGain();g.gain.value=.8*({step:.8,p_larry:.7,p_liz:2.1,p_manue:.75,slip:.75,dice:1.3,dice1:1.3}[kind]||1);g.connect(AC.destination);const sl=score(AC,g,kind,AC.currentTime+.05);if(kind!=='win'&&sl>1.05)duck(sl);}catch(_){}}
   window.__score=score;
 
   // ---------- things falling from the top ----------
@@ -3375,12 +3451,12 @@ if(MODE==='tv'){
   // ---------- movement ----------
   async function step(p,to){
     const dir=to>p.pos?1:-1;
-    while(p.pos!==to){p.pos+=dir;placePieces();await sleep(380);}
+    while(p.pos!==to){p.pos+=dir;placePieces();sfx('step');await sleep(380);}
     side();sendView(p);
   }
   async function climb(p,to){
     const g=document.getElementById('pc-'+p.pid);if(g)g.style.transition='transform 2s ease-in-out';
-    p.pos=to;placePieces();await sleep(2200);if(g)g.style.transition='transform .36s ease';side();sendView(p);
+    p.pos=to;placePieces();sfx('ladder');await sleep(2200);if(g)g.style.transition='transform .36s ease';side();sendView(p);
   }
   async function moveBy(p,n){const to=dest(p.pos,n);if(to!==p.pos)await step(p,to);}
   function giveCard(p,type){
@@ -3409,6 +3485,7 @@ if(MODE==='tv'){
   // ---------- game flow ----------
   function curP(){return S.players[S.order[S.turn%S.order.length]];}
   function beginPlay(){
+    startMusic();
     S.phase='play';
     S.order=S.players.map((_,i)=>i).sort(()=>Math.random()-.5);
     S.players.forEach(p=>{p.pos=1;p.cards=[];p.skip=false;p.nun=0;p.menorah=false;p.powerUsed=false;p.extra=false;p.turns=0;});S.unlockShown=false;
@@ -3507,26 +3584,25 @@ if(MODE==='tv'){
     if(p.pos===END)return win(p);
   }
   async function wrestle(att,def){
-    await flash(`<h3>Snow Wrestle!</h3><p>${esc(att.name)} landed on ${esc(def.name)}.</p>`,1800);
+    sfx('bell');await flash(`<h3>Snowball Fight!</h3><p>${esc(att.name)} landed on ${esc(def.name)}.</p>`,1800);
     if(def.nun>0){log(`${def.name}'s candle protects them`);await flash(`<h3>The candle is lit</h3><p>${esc(def.name)} wins automatically (Nun).</p>`,2200);await wrestleLose(att,def);return false;}
-    ov(`<div class="card"><h3>Snow Wrestle</h3><p>Both players: tap Roll on your phone! No rush.</p><p id="wTie"><b>If it's a tie, you both roll again until someone wins.</b></p><div style="display:flex;justify-content:center;gap:calc(6*var(--u));margin-top:calc(1*var(--u))"><div><div class="big" id="wA">?</div><p>${esc(att.name)}</p></div><div class="big" style="align-self:center;font-size:calc(3*var(--u))">vs</div><div><div class="big" id="wB">?</div><p>${esc(def.name)}</p></div></div></div>`);
+    ov(`<div class="card"><h3>Snowball Fight</h3><p>Both players: tap Roll on your phone! No rush.</p><p id="wTie"><b>If it's a tie, you both roll again until someone wins.</b></p><div style="display:flex;justify-content:center;gap:calc(6*var(--u));margin-top:calc(1*var(--u))"><div><div class="big" id="wA">?</div><p>${esc(att.name)}</p></div><div class="big" style="align-self:center;font-size:calc(3*var(--u))">vs</div><div><div class="big" id="wB">?</div><p>${esc(def.name)}</p></div></div></div>`);
     let again=false;
-    const roll=async(p,elId)=>{const v=await ask(p,'wrestle',{vs:p===att?def.name:att.name,again},0);let n=1+rnd(6);if(v&&v.cocoa&&removeCard(p,'cocoa')){const n2=1+rnd(6);n=Math.max(n,n2);log(`${p.name} used Hot Cocoa in the wrestle`);}const e=document.getElementById(elId);if(e)e.textContent=n;return n;};
+    const roll=async(p,elId)=>{const v=await ask(p,'wrestle',{vs:p===att?def.name:att.name,again},0);sfx('dice1');let n=1+rnd(6);if(v&&v.cocoa&&removeCard(p,'cocoa')){const n2=1+rnd(6);n=Math.max(n,n2);log(`${p.name} used Hot Cocoa in the wrestle`);}const e=document.getElementById(elId);if(e)e.textContent=n;return n;};
     let a,b;
     for(;;){
       [a,b]=await Promise.all([roll(att,'wA'),roll(def,'wB')]);
       if(a!==b||ABORT)break;
       again=true;const e=$('wTie');if(e)e.innerHTML=`<b style="color:#A32D2D">It's a tie, ${a} to ${b}! Both roll again.</b>`;
-      log(`Snow wrestle tied ${a}–${b}. Roll again!`);await beat();
+      log(`Snowball fight tied ${a}–${b}. Roll again!`);await beat();
       ['wA','wB'].forEach(i=>{const x=$(i);if(x)x.textContent='?';});
     }
     await beat();ovOff();
-    if(a>b){log(`${att.name} won the snow wrestle (${a}–${b})`);await wrestleLose(def,att);return true;}
-    log(`${def.name} won the snow wrestle (${b}–${a})`);await wrestleLose(att,def);return false;
+    if(a>b){log(`${att.name} won the snowball fight (${a}–${b})`);await wrestleLose(def,att);return true;}
+    log(`${def.name} won the snowball fight (${b}–${a})`);await wrestleLose(att,def);return false;
   }
   async function wrestleLose(loser,winner){
-    
-    await flash(`<h3>${esc(winner.name)} wins!</h3><p>${esc(loser.name)} ${backTxt(loser,3)}.</p>`,2200);
+    sfx('whack');await flash(`<h3>${esc(winner.name)} wins!</h3><p>${esc(loser.name)} ${backTxt(loser,3)}.</p>`,2200);
     await moveBy(loser,-3);sendView(loser);sendView(winner);side();
   }
   async function resolveSpace(p,depth=0){
@@ -3550,7 +3626,7 @@ if(MODE==='tv'){
   }
   async function resolveSpace0(p){
     const sp=SP[p.pos];if(!sp)return;
-    if(sp.k==='plus3'||sp.k==='cut')sfx('good');else if(['back2','lights','aval','hip'].includes(sp.k))sfx('bad');
+    const own={plus3:'up3',back2:'snow',lights:'lights',aval:'avalanche',hip:'slip'}[sp.k];if(own)sfx(own);
     switch(sp.k){
       case 'plus3':log(`${p.name}: ${sp.why} (+3)`);await flash(`<h3>${esc(sp.why)}!</h3><p>${esc(p.name)}: ${esc(sp.how)}</p>`,2400);await moveBy(p,3);break;
       case 'hip':p.skip=true;p.skipWhy='slipped on the ice';log(`${p.name} slipped on the ice`);side();await flash(`<h3>Slipped on the ice!</h3><p>${esc(p.name)} stays here and misses the next turn.</p>`,2400);break;
@@ -3609,7 +3685,7 @@ if(MODE==='tv'){
     const F=[['נ','Nun'],['ג','Gimel'],['ה','Hei'],['ש','Shin']];
     const ri=rnd(4),r=F[ri];
     ov(`<div class="card"><h3>Spin the dreidel!</h3><div class="d3-scene"><div class="d3-shadow" id="d3s"></div><div class="d3" id="d3">${F.map((f,i)=>`<div class="d3-face" style="transform:rotateY(${i*90}deg) translateZ(calc(4*var(--u)))">${f[0]}</div>`).join('')}<div class="d3-top"></div><div class="d3-handle" style="transform:rotateY(0deg)"></div><div class="d3-handle" style="transform:rotateY(90deg)"></div>${[0,1,2,3].map(i=>`<div class="d3-tip" style="transform:rotateY(${i*90}deg) translateZ(calc(4*var(--u))) rotateX(TIPdeg)"></div>`).join('')}</div></div><p id="dw" style="font-size:calc(2*var(--u));min-height:calc(2.6*var(--u))"></p></div>`.replace(/TIP/g,'-41.8'));
-    const D3=$('d3'),T=5200*SPEED,target=360*9+((360-ri*90)%360);
+    sfx('spin');const D3=$('d3'),T=5200*SPEED,target=360*9+((360-ri*90)%360);
     await new Promise(res=>{const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/Math.max(1,T)),e=1-Math.pow(1-k,3),a=target*e,w=(1-e)*10*Math.sin(now/90);
       D3.style.transform=`rotateX(-16deg) rotateZ(${w}deg) rotateY(${a}deg)`;if(k<1)requestAnimationFrame(f);else res();};requestAnimationFrame(f);});
     D3.style.transition='transform .6s cubic-bezier(.5,0,.6,1.4)';D3.style.transform=`rotateX(-16deg) rotateZ(26deg) translateX(calc(1.5*var(--u))) rotateY(${target}deg)`;await sleep(700);
@@ -3646,7 +3722,7 @@ if(MODE==='tv'){
     else log(`${p.name} missed the ${cat} question`);
   }
   async function win(p){
-    S.winner=p.name;S.phase='over';sfx('win');log(`${p.name} reached the North Pole!`);sendAll();side();
+    S.winner=p.name;S.phase='over';stopMusic();sfx('win');log(`${p.name} reached the North Pole!`);sendAll();side();
     const conf=Array.from({length:120},()=>`<i style="left:${rnd(100)}vw;background:${COLORS[rnd(7)]};animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*2}s"></i>`).join('');
     ov(`<div class="confetti">${conf}</div><div class="card"><p style="font-size:calc(2*var(--u))">The North Pole has a new boss…</p>${p.hero&&PORTRAITS.w&&PORTRAITS.w[p.hero]?`<img src="${PORTRAITS.w[p.hero]}" style="height:34vh;border-radius:calc(1*var(--u));border:calc(.35*var(--u)) solid ${p.color};box-shadow:0 0 calc(3*var(--u)) ${p.color};margin:calc(.6*var(--u)) 0">`:''}<div class="big" style="color:${p.color};margin:calc(.6*var(--u)) 0">${esc(p.hero?HEROES[p.hero].n:p.name)}</div>${p.hero&&HEROES[p.hero].n.toLowerCase().includes(p.name.toLowerCase())?'':`<p style="font-size:calc(2*var(--u))">(${esc(p.name)})</p>`}<h3>is the new Santa! 🎅</h3><p>Mrs. Claus is already packing for Ibiza.</p><p class="small" style="margin-top:calc(1.4*var(--u));color:#555">The leader can start a new game from their phone.</p></div>`);
   }
@@ -3775,7 +3851,7 @@ if(MODE==='phone'){
         $('y').onclick=()=>resp(true);$('n').onclick=()=>resp(false);break;
       case 'wrestle':{
         const hasC=me.cards.includes('cocoa');
-        M.innerHTML=`<h2>${d.again?`It's a tie! Roll again vs ${esc(d.vs)}`:`Snow Wrestle vs ${esc(d.vs)}!`}</h2><button class="pbtn rollbtn" id="wr">🎲 ROLL</button>${hasC?'<button class="pbtn sec" id="wc">☕ Use Hot Cocoa and roll (roll twice)</button>':''}`;
+        M.innerHTML=`<h2>${d.again?`It's a tie! Roll again vs ${esc(d.vs)}`:`Snowball Fight vs ${esc(d.vs)}!`}</h2><button class="pbtn rollbtn" id="wr">🎲 ROLL</button>${hasC?'<button class="pbtn sec" id="wc">☕ Use Hot Cocoa and roll (roll twice)</button>':''}`;
         $('wr').onclick=()=>resp({});const wc=$('wc');if(wc)wc.onclick=()=>resp({cocoa:true});break;}
       case 'triviaMode':{
         const others=d.others||[];
