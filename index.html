@@ -86,6 +86,24 @@ button{font:inherit;cursor:pointer}
 @keyframes dieLand{0%{transform:scale(.85)}40%{transform:scale(1.28);box-shadow:0 0 calc(2.5*var(--u)) #F3D27A}100%{transform:scale(1);box-shadow:0 0 calc(1*var(--u)) #F3D27A66}}
 .lu-go{margin-top:calc(2.2*var(--u));font-size:calc(1.8*var(--u));color:#fff;background:rgba(243,210,122,.14);border:calc(.15*var(--u)) solid #F3D27A;border-radius:calc(1*var(--u));padding:calc(.8*var(--u)) calc(2*var(--u));animation:luPulse 1.8s ease-in-out infinite}
 @keyframes luPulse{50%{box-shadow:0 0 calc(2*var(--u)) #F3D27A88}}
+.ru{width:calc(92*var(--u));text-align:left}
+.ru h1{text-align:center;font-size:calc(3.8*var(--u));margin:0 0 calc(.5*var(--u))}
+.ru .goal{text-align:center;font-size:calc(2.1*var(--u));font-weight:700;margin:0 0 calc(1.2*var(--u));color:#fff}
+.ru .goal b{color:#F3D27A}
+.ru .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.4*var(--u))}
+.ru .bx{background:rgba(79,163,255,.1);border:calc(.13*var(--u)) solid #35608f;border-radius:calc(1*var(--u));padding:calc(.8*var(--u)) calc(1.4*var(--u));font-size:calc(1.6*var(--u));line-height:1.35;color:#dbe7ff}
+.ru .bx b{display:block;font-size:calc(2*var(--u));color:#F3D27A;margin-bottom:calc(.3*var(--u))}
+.ru .wr{margin-top:calc(1.1*var(--u));border-color:#FF7A3D;background:rgba(255,122,61,.1)}
+.ru .rl{display:grid;gap:calc(1.1*var(--u))}
+.ru .rl>div{display:flex;align-items:center;gap:calc(1.6*var(--u));font-size:calc(2.1*var(--u));line-height:1.3;color:#fff}
+.ru .rl i{flex:none;width:calc(4*var(--u));height:calc(4*var(--u));border-radius:50%;background:#F3D27A;color:#14203f;font-style:normal;font-weight:900;text-align:center;line-height:calc(4*var(--u))}
+.ru .pl{display:grid;gap:calc(1.1*var(--u));width:calc(74*var(--u));margin:0 auto}
+.ru .pl>div{display:flex;align-items:center;gap:calc(1.8*var(--u));font-size:calc(1.9*var(--u));line-height:1.3;color:#dbe7ff}
+.ru .pl i{flex:none;width:calc(5.6*var(--u));height:calc(5.6*var(--u));border-radius:50%;background-size:cover;background-position:center;border:calc(.3*var(--u)) solid}
+.ru .pl b{display:block;color:#F3D27A;font-size:calc(2.1*var(--u))}
+.ru .sp{display:grid;grid-template-columns:1fr 1fr;gap:calc(1*var(--u)) calc(2.4*var(--u))}
+.ru .sp>div{display:flex;align-items:center;gap:calc(1.3*var(--u));font-size:calc(1.65*var(--u));line-height:1.3;color:#fff}
+.ru .ci{flex:none;width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;border:calc(.4*var(--u)) solid;background:#0d1b30;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:calc(1.05*var(--u));line-height:1.1;text-transform:uppercase}
 .lu-row{display:flex;gap:calc(1.3*var(--u));align-items:flex-start}
 .lu{opacity:0;transform:translateY(calc(3*var(--u)));animation:luIn .9s ease forwards}
 @keyframes luIn{to{opacity:1;transform:none}}
@@ -112,16 +130,18 @@ button{font:inherit;cursor:pointer}
 #die.roll{animation:shake .12s linear infinite}
 @keyframes shake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
 .stand{display:flex;flex-direction:column;gap:calc(.5*var(--u))}
-.srow{display:grid;grid-template-columns:calc(2.6*var(--u)) 1fr auto auto;gap:calc(.8*var(--u));align-items:center;font-size:calc(1.45*var(--u));padding:calc(.45*var(--u)) calc(.6*var(--u));border-radius:calc(.6*var(--u))}
+.srow .ord{font-weight:900;text-align:center;background:#23415f;border-radius:calc(.5*var(--u));padding:calc(.25*var(--u)) 0;font-size:calc(1.2*var(--u))}
+.srow.cur .ord{background:#F3D27A;color:#14203f}
+.srow{display:grid;grid-template-columns:calc(2.1*var(--u)) calc(2.6*var(--u)) 1fr auto auto;gap:calc(.8*var(--u));align-items:center;font-size:calc(1.45*var(--u));padding:calc(.45*var(--u)) calc(.6*var(--u));border-radius:calc(.6*var(--u))}
 .srow.cur{background:#1d3d5c;box-shadow:inset calc(.3*var(--u)) 0 0 #F3D27A}
 .srow .cards{color:var(--ice);font-size:calc(1.15*var(--u))}
 .srow .odds{font-weight:900;font-size:calc(1.35*var(--u));color:#7CFC9A;min-width:calc(3.6*var(--u));text-align:right}
 .srow .togo{font-weight:800;color:var(--gold);font-size:calc(1.25*var(--u))}
-#log{margin-top:auto;font-size:calc(1.15*var(--u));color:#cfd9f0;display:flex;flex-direction:column;gap:calc(.4*var(--u))}
+#log{margin-top:auto;min-height:0;overflow:hidden;flex:0 1 auto;font-size:calc(1.15*var(--u));color:#cfd9f0;display:flex;flex-direction:column;gap:calc(.4*var(--u))}
 #log div:first-child{color:#fff;font-weight:700}
 
 #ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,25,.62);z-index:20}
-.card{background:#fff;color:#14203f;border-radius:calc(1.6*var(--u));padding:calc(2.2*var(--u)) calc(2.8*var(--u));min-width:calc(44*var(--u));max-width:calc(76*var(--u));text-align:center;box-shadow:0 calc(1*var(--u)) calc(3*var(--u)) rgba(0,0,0,.4)}
+.card{background:#fff;color:#14203f;border-radius:calc(1.6*var(--u));padding:calc(2.2*var(--u)) calc(2.8*var(--u));min-width:calc(44*var(--u));max-width:calc(76*var(--u));position:relative;z-index:1;text-align:center;box-shadow:0 calc(1*var(--u)) calc(3*var(--u)) rgba(0,0,0,.4)}
 .card h3{margin:0 0 calc(.6*var(--u));font-size:calc(3*var(--u));line-height:1.1}
 .card p{margin:calc(.4*var(--u)) 0;font-size:calc(1.8*var(--u))}
 .tag{display:inline-block;padding:calc(.3*var(--u)) calc(1*var(--u));border-radius:calc(2*var(--u));font-size:calc(1.3*var(--u));font-weight:800;margin:0 calc(.3*var(--u)) calc(.8*var(--u))}
@@ -135,6 +155,23 @@ button{font:inherit;cursor:pointer}
 .tbar div{height:100%;background:#E24B4A;width:100%}
 .spin{font-size:calc(5*var(--u));font-weight:900;margin:calc(1*var(--u)) 0;min-height:calc(6*var(--u))}
 .big{font-size:calc(7*var(--u));font-weight:900;line-height:1}
+.tnPulse,.tnRing,.tnArrow{display:none}
+.tn .tnRing,.tn .tnPulse,.tn .tnArrow{display:inline}
+.tnRing{fill:#0A9BFF;stroke:#fff;stroke-width:3;animation:tnR .8s ease-in-out infinite alternate}
+@keyframes tnR{from{fill:#0A7DFF;transform:scale(1)}to{fill:#4FD8FF;transform:scale(1.16)}}
+.tnPulse{fill:none;stroke:#35C6FF;stroke-width:7;animation:tnP 1.6s ease-out infinite}.tnPulse.b{animation-delay:.8s}
+.tnArrow{fill:#35C6FF;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;animation:tnA .8s ease-in-out infinite alternate}
+@keyframes tnP{0%{transform:scale(1);opacity:1}100%{transform:scale(2.5);opacity:0}}
+@keyframes tnA{from{transform:translateY(0)}to{transform:translateY(8px)}}
+.picked{animation:pickFlash .65s ease-in-out 2;border-radius:calc(1*var(--u))}
+@keyframes pickFlash{0%,100%{opacity:1;transform:scale(1);background:transparent;box-shadow:none}30%{opacity:1;transform:scale(1.12);background:#FFD84D;box-shadow:0 0 calc(3*var(--u)) calc(1*var(--u)) #FFD84D}65%,75%{opacity:.05;transform:scale(1);background:transparent;box-shadow:none}}
+.fxc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fxon .card{animation:fxCard .5s ease-out 1.5s both}
+@keyframes fxCard{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+.fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fall i{position:absolute;top:0;display:block;opacity:0;animation:fallDown 4s linear both}
+.fall i.fl{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dbeaff 70%,#a9c8ee);box-shadow:0 0 calc(.4*var(--u)) #ffffff99}
+@keyframes fallDown{0%{transform:translateY(-20vh) rotate(0);opacity:1}100%{transform:translateY(112vh) rotate(var(--rot));opacity:1}}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-4vh;width:calc(1*var(--u));height:calc(1.6*var(--u));animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -2628,106 +2665,106 @@ var qrcode = function() {
 }));
 </script>
 <script>const QUESTIONS=[
-{"c": "Sports", "d": "e", "q": "How many players does a soccer team have on the field?", "o": ["12", "9", "11", "10"], "a": 2},
-{"c": "Sports", "d": "e", "q": "How many points is a touchdown worth (before the extra point)?", "o": ["3", "7", "5", "6"], "a": 3},
-{"c": "Sports", "d": "e", "q": "Which sport uses a shuttlecock?", "o": ["Tennis", "Badminton", "Volleyball", "Squash"], "a": 1},
-{"c": "Sports", "d": "e", "q": "How many holes are in a standard round of golf?", "o": ["24", "12", "18", "9"], "a": 2},
-{"c": "Sports", "d": "e", "q": "Michael Jordan won all six of his NBA titles with which team?", "o": ["Boston Celtics", "Chicago Bulls", "Los Angeles Lakers", "New York Knicks"], "a": 1},
-{"c": "Sports", "d": "e", "q": "The Stanley Cup is the championship trophy of which sport?", "o": ["Basketball", "Football", "Ice hockey", "Baseball"], "a": 2},
-{"c": "Sports", "d": "e", "q": "How many bases are on a baseball diamond, counting home plate?", "o": ["3", "6", "5", "4"], "a": 3},
-{"c": "Sports", "d": "e", "q": "In tennis, what is a score of zero called?", "o": ["Duck", "Love", "Zip", "Nil"], "a": 1},
-{"c": "Sports", "d": "e", "q": "The Tour de France is a race in which sport?", "o": ["Running", "Car racing", "Cycling", "Horse racing"], "a": 2},
-{"c": "Sports", "d": "e", "q": "How often are the Summer Olympics held?", "o": ["Every 2 years", "Every 5 years", "Every 3 years", "Every 4 years"], "a": 3},
-{"c": "Sports", "d": "e", "q": "Which swimmer has won the most Olympic gold medals ever?", "o": ["Ian Thorpe", "Michael Phelps", "Mark Spitz", "Ryan Lochte"], "a": 1},
-{"c": "Sports", "d": "e", "q": "The Super Bowl is the championship game of which league?", "o": ["NHL", "NBA", "MLB", "NFL"], "a": 3},
-{"c": "Sports", "d": "e", "q": "How many players per team are on a basketball court at once?", "o": ["7", "6", "5", "4"], "a": 2},
-{"c": "Sports", "d": "e", "q": "In bowling, what are three strikes in a row called?", "o": ["A hat trick", "A spare", "A turkey", "A triple"], "a": 2},
-{"c": "Sports", "d": "e", "q": "Which tennis tournament is played on grass in London?", "o": ["US Open", "Australian Open", "French Open", "Wimbledon"], "a": 3},
-{"c": "Sports", "d": "e", "q": "Eldrick Woods is better known by what nickname?", "o": ["Tiger", "Shark", "Golden Bear", "Lefty"], "a": 0},
-{"c": "Sports", "d": "e", "q": "How many periods are in an NHL hockey game?", "o": ["3", "5", "2", "4"], "a": 0},
-{"c": "Sports", "d": "e", "q": "Tom Brady won his first Super Bowl with which team?", "o": ["Denver Broncos", "New England Patriots", "Tampa Bay Buccaneers", "New York Giants"], "a": 1},
-{"c": "Sports", "d": "e", "q": "How long is a marathon?", "o": ["30 miles", "26.2 miles", "20 miles", "13.1 miles"], "a": 1},
-{"c": "Sports", "d": "e", "q": "What is the name of Miami's NBA team?", "o": ["Marlins", "Magic", "Dolphins", "Heat"], "a": 3},
-{"c": "Reality TV", "d": "e", "q": "On which show does the host say \"The tribe has spoken\"?", "o": ["Survivor", "The Amazing Race", "Big Brother", "Lost"], "a": 0},
-{"c": "Reality TV", "d": "e", "q": "On The Bachelor, what does he hand to the women he wants to keep?", "o": ["A ring", "A rose", "A necklace", "A key"], "a": 1},
-{"c": "Reality TV", "d": "e", "q": "Kris Jenner is the mom on which reality show?", "o": ["Real Housewives", "The Osbournes", "Duck Dynasty", "Keeping Up with the Kardashians"], "a": 3},
-{"c": "Reality TV", "d": "e", "q": "On which show do houseguests compete to be \"Head of Household\"?", "o": ["Love Island", "Big Brother", "The Real World", "Survivor"], "a": 1},
-{"c": "Reality TV", "d": "e", "q": "Gordon Ramsay yells at chefs on which show?", "o": ["Top Chef", "Hell's Kitchen", "Chopped", "MasterChef Junior"], "a": 1},
-{"c": "Reality TV", "d": "e", "q": "On Shark Tank, what are the investors called?", "o": ["Tigers", "Lions", "Dragons", "Sharks"], "a": 3},
-{"c": "Reality TV", "d": "e", "q": "Which reality show starred the Robertson family and their duck-call business?", "o": ["Duck Dynasty", "Swamp People", "Moonshiners", "Pawn Stars"], "a": 0},
-{"c": "Reality TV", "d": "e", "q": "The very first Real Housewives show was set in which place?", "o": ["Orange County", "New Jersey", "Beverly Hills", "Atlanta"], "a": 0},
-{"c": "Reality TV", "d": "e", "q": "Simon Cowell, Paula Abdul and Randy Jackson were the original judges of which show?", "o": ["America's Got Talent", "The Voice", "The X Factor", "American Idol"], "a": 3},
-{"c": "Reality TV", "d": "e", "q": "On Jersey Shore, what did \"GTL\" stand for?", "o": ["Go To Lunch", "Gym, Tan, Laundry", "Get The Look", "Girls, Tan, Lounge"], "a": 1},
-{"c": "Reality TV", "d": "e", "q": "Teams on The Amazing Race compete by doing what?", "o": ["Surviving on an island", "Cooking", "Singing", "Racing around the world"], "a": 3},
-{"c": "Reality TV", "d": "e", "q": "In The Voice's blind auditions, which way are the judges' chairs turned?", "o": ["Away from the singer", "Toward the audience", "Toward the singer", "Toward each other"], "a": 0},
-{"c": "Reality TV", "d": "e", "q": "Where do the contestants on Love Island live?", "o": ["A castle", "A yacht", "A villa", "A cabin"], "a": 2},
-{"c": "Reality TV", "d": "e", "q": "Which reality show is a competition for tattoo artists?", "o": ["Project Runway", "Shark Tank", "Ink Master", "Top Chef"], "a": 2},
-{"c": "Reality TV", "d": "e", "q": "What trophy do winners of Dancing with the Stars get?", "o": ["The Golden Shoe", "The Star Cup", "The Mirrorball Trophy", "The Silver Slipper"], "a": 2},
-{"c": "Reality TV", "d": "e", "q": "Where was the very first season of Survivor filmed?", "o": ["Australia", "Thailand", "Borneo", "Africa"], "a": 2},
-{"c": "Reality TV", "d": "e", "q": "On which show do couples marry a stranger chosen by experts?", "o": ["Married at First Sight", "The Bachelor", "90 Day Fiance", "Love Is Blind"], "a": 0},
-{"c": "Reality TV", "d": "e", "q": "Below Deck follows the crew working on what?", "o": ["A submarine", "A cruise ship", "A fishing boat", "A luxury yacht"], "a": 3},
-{"c": "Reality TV", "d": "e", "q": "Pawn Stars is set in which city?", "o": ["Las Vegas", "Miami", "New Orleans", "Los Angeles"], "a": 0},
-{"c": "Reality TV", "d": "e", "q": "Fixer Upper stars Chip and Joanna who?", "o": ["Gaines", "Johnson", "Gates", "Scott"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "What is 7 × 8?", "o": ["56", "58", "54", "64"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "What is H2O better known as?", "o": ["Hydrogen peroxide", "Oxygen", "Water", "Salt"], "a": 2},
-{"c": "Math and Science", "d": "e", "q": "Which planet is closest to the Sun?", "o": ["Mars", "Earth", "Mercury", "Venus"], "a": 2},
-{"c": "Math and Science", "d": "e", "q": "What is the square root of 81?", "o": ["8", "11", "9", "7"], "a": 2},
-{"c": "Math and Science", "d": "e", "q": "At what temperature does water boil, in Fahrenheit?", "o": ["212°F", "180°F", "250°F", "100°F"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "How many sides does a hexagon have?", "o": ["7", "5", "8", "6"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "Which planet is known as the Red Planet?", "o": ["Mars", "Jupiter", "Saturn", "Venus"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "What is 15% of 200?", "o": ["35", "30", "20", "15"], "a": 1},
-{"c": "Math and Science", "d": "e", "q": "Which gas do plants take in from the air?", "o": ["Carbon dioxide", "Oxygen", "Nitrogen", "Helium"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "How many bones are in the adult human body?", "o": ["206", "306", "106", "156"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "About how fast does light travel?", "o": ["1 million miles per second", "18,600 miles per hour", "186 miles per second", "186,000 miles per second"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "What is the largest planet in our solar system?", "o": ["Saturn", "Neptune", "Earth", "Jupiter"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "What is 1/4 written as a decimal?", "o": ["0.14", "0.25", "0.75", "0.4"], "a": 1},
-{"c": "Math and Science", "d": "e", "q": "What is the chemical symbol for gold?", "o": ["Gd", "Ag", "Go", "Au"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "What is pi rounded to two decimal places?", "o": ["3.41", "3.12", "3.16", "3.14"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "How many degrees are in a right angle?", "o": ["180", "360", "45", "90"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "What is the hardest natural substance?", "o": ["Iron", "Granite", "Quartz", "Diamond"], "a": 3},
-{"c": "Math and Science", "d": "e", "q": "What is the largest organ of the human body?", "o": ["Skin", "Heart", "Brain", "Liver"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "What is 12 squared?", "o": ["144", "124", "148", "122"], "a": 0},
-{"c": "Math and Science", "d": "e", "q": "At what temperature does water freeze, in Celsius?", "o": ["32°C", "-10°C", "0°C", "10°C"], "a": 2},
-{"c": "History", "d": "e", "q": "Who was the first President of the United States?", "o": ["George Washington", "John Adams", "Thomas Jefferson", "Abraham Lincoln"], "a": 0},
-{"c": "History", "d": "e", "q": "In what year did Columbus first sail to the Americas?", "o": ["1392", "1492", "1592", "1776"], "a": 1},
-{"c": "History", "d": "e", "q": "In what year was the Declaration of Independence signed?", "o": ["1812", "1765", "1776", "1789"], "a": 2},
-{"c": "History", "d": "e", "q": "Which famous ship sank on its first voyage in 1912?", "o": ["Mayflower", "Titanic", "Lusitania", "Britannic"], "a": 1},
-{"c": "History", "d": "e", "q": "Who was Britain's Prime Minister for most of World War II?", "o": ["Margaret Thatcher", "Neville Chamberlain", "Tony Blair", "Winston Churchill"], "a": 3},
-{"c": "History", "d": "e", "q": "The Great Wall is in which country?", "o": ["Mongolia", "China", "India", "Japan"], "a": 1},
-{"c": "History", "d": "e", "q": "Who was the first person to walk on the Moon?", "o": ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "John Glenn"], "a": 1},
-{"c": "History", "d": "e", "q": "In what year did the Berlin Wall fall?", "o": ["1989", "1979", "1961", "1991"], "a": 0},
-{"c": "History", "d": "e", "q": "The Great Pyramids of Giza are in which country?", "o": ["Peru", "Egypt", "Greece", "Mexico"], "a": 1},
-{"c": "History", "d": "e", "q": "Who gave the \"I Have a Dream\" speech?", "o": ["Malcolm X", "Martin Luther King Jr.", "Frederick Douglass", "John F. Kennedy"], "a": 1},
-{"c": "History", "d": "e", "q": "Which Roman city was buried by Mount Vesuvius?", "o": ["Athens", "Venice", "Pompeii", "Rome"], "a": 2},
-{"c": "History", "d": "e", "q": "The American war between the North and the South was called what?", "o": ["The War of 1812", "The Mexican War", "The Civil War", "The Revolutionary War"], "a": 2},
-{"c": "History", "d": "e", "q": "Which French emperor was defeated at Waterloo?", "o": ["Louis XIV", "Napoleon", "Julius Caesar", "Charlemagne"], "a": 1},
-{"c": "History", "d": "e", "q": "The Statue of Liberty was a gift from which country?", "o": ["Italy", "Spain", "England", "France"], "a": 3},
-{"c": "History", "d": "e", "q": "In what year did World War II end?", "o": ["1950", "1918", "1945", "1941"], "a": 2},
-{"c": "History", "d": "e", "q": "Who is credited with inventing the telephone?", "o": ["Alexander Graham Bell", "Thomas Edison", "Nikola Tesla", "Samuel Morse"], "a": 0},
-{"c": "History", "d": "e", "q": "Which empire built the Colosseum?", "o": ["The Greek Empire", "The Persian Empire", "The Roman Empire", "The Ottoman Empire"], "a": 2},
-{"c": "History", "d": "e", "q": "In what year was Pearl Harbor attacked?", "o": ["1944", "1939", "1945", "1941"], "a": 3},
-{"c": "History", "d": "e", "q": "Which British queen reigned for 70 years?", "o": ["Elizabeth I", "Elizabeth II", "Mary I", "Victoria"], "a": 1},
-{"c": "History", "d": "e", "q": "The Wright brothers made their first flight in which state?", "o": ["Ohio", "North Carolina", "Florida", "Kansas"], "a": 1},
-{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"Here's looking at you, kid\"?", "o": ["Casablanca", "Gone with the Wind", "Citizen Kane", "The Godfather"], "a": 0},
-{"c": "Hollywood", "d": "e", "q": "Who played Jack in Titanic?", "o": ["Brad Pitt", "Johnny Depp", "Matt Damon", "Leonardo DiCaprio"], "a": 3},
-{"c": "Hollywood", "d": "e", "q": "What did the Hollywood sign originally say?", "o": ["Hollywood Hills", "Hollywoodland", "Hollywood Studios", "Holly Woods"], "a": 1},
-{"c": "Hollywood", "d": "e", "q": "In which movie does a great white shark terrorize Amity Island?", "o": ["Deep Blue Sea", "The Meg", "Jaws", "Open Water"], "a": 2},
-{"c": "Hollywood", "d": "e", "q": "Who played Kevin in Home Alone?", "o": ["Jonathan Taylor Thomas", "Elijah Wood", "Macaulay Culkin", "Haley Joel Osment"], "a": 2},
-{"c": "Hollywood", "d": "e", "q": "Who directed Jurassic Park?", "o": ["George Lucas", "Steven Spielberg", "James Cameron", "Ridley Scott"], "a": 1},
-{"c": "Hollywood", "d": "e", "q": "What is the name of Dorothy's dog in The Wizard of Oz?", "o": ["Rex", "Benji", "Toto", "Lassie"], "a": 2},
-{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"I'll be back\"?", "o": ["Die Hard", "Rambo", "Predator", "The Terminator"], "a": 3},
-{"c": "Hollywood", "d": "e", "q": "Who played Forrest Gump?", "o": ["Tom Hanks", "Jim Carrey", "Robin Williams", "Kevin Costner"], "a": 0},
-{"c": "Hollywood", "d": "e", "q": "Which was the first non-English-language film to win Best Picture?", "o": ["Roma", "Life Is Beautiful", "Parasite", "Crouching Tiger, Hidden Dragon"], "a": 2},
-{"c": "Hollywood", "d": "e", "q": "Who starred as Buddy in the Christmas movie Elf?", "o": ["Jim Carrey", "Adam Sandler", "Vince Vaughn", "Will Ferrell"], "a": 3},
-{"c": "Hollywood", "d": "e", "q": "Who played Holly Golightly in Breakfast at Tiffany's?", "o": ["Grace Kelly", "Audrey Hepburn", "Elizabeth Taylor", "Marilyn Monroe"], "a": 1},
-{"c": "Hollywood", "d": "e", "q": "What is the name of the cowboy doll in Toy Story?", "o": ["Jessie", "Bo", "Woody", "Buzz"], "a": 2},
-{"c": "Hollywood", "d": "e", "q": "What is the family name in The Godfather?", "o": ["Gambino", "Corleone", "Montana", "Soprano"], "a": 1},
-{"c": "Hollywood", "d": "e", "q": "In which Christmas movie does George Bailey appear?", "o": ["It's a Wonderful Life", "A Christmas Story", "Miracle on 34th Street", "White Christmas"], "a": 0},
-{"c": "Hollywood", "d": "e", "q": "Which actor played Tony Stark in the Iron Man movies?", "o": ["Chris Hemsworth", "Mark Ruffalo", "Robert Downey Jr.", "Chris Evans"], "a": 2},
-{"c": "Hollywood", "d": "e", "q": "The movie Rocky is set in which city?", "o": ["Philadelphia", "New York", "Boston", "Chicago"], "a": 0},
-{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"Nobody puts Baby in a corner\"?", "o": ["Flashdance", "Dirty Dancing", "Footloose", "Grease"], "a": 1},
-{"c": "Hollywood", "d": "e", "q": "Which movie alien wants to \"phone home\"?", "o": ["Yoda", "Stitch", "Alf", "E.T."], "a": 3},
-{"c": "Hollywood", "d": "e", "q": "Which actor plays Jack Sparrow in Pirates of the Caribbean?", "o": ["Orlando Bloom", "Keanu Reeves", "Tom Cruise", "Johnny Depp"], "a": 3},
+{"c": "Sports", "d": "e", "q": "What is a perfect score in bowling?", "o": ["360", "300", "270", "250"], "a": 1},
+{"c": "Sports", "d": "e", "q": "Which country won the first soccer World Cup, in 1930?", "o": ["Argentina", "Italy", "Brazil", "Uruguay"], "a": 3},
+{"c": "Sports", "d": "e", "q": "How far is the NBA free throw line from the backboard?", "o": ["18 feet", "20 feet", "12 feet", "15 feet"], "a": 3},
+{"c": "Sports", "d": "e", "q": "How many minutes are in a regulation NBA game?", "o": ["40", "52", "48", "60"], "a": 2},
+{"c": "Sports", "d": "e", "q": "Which boxer was born Cassius Clay?", "o": ["George Foreman", "Sugar Ray Leonard", "Joe Frazier", "Muhammad Ali"], "a": 3},
+{"c": "Sports", "d": "e", "q": "Which city hosted the 1996 Summer Olympics?", "o": ["Sydney", "Barcelona", "Atlanta", "Los Angeles"], "a": 2},
+{"c": "Sports", "d": "e", "q": "Which team did Babe Ruth play for before the Yankees?", "o": ["Chicago Cubs", "St. Louis Cardinals", "Philadelphia Phillies", "Boston Red Sox"], "a": 3},
+{"c": "Sports", "d": "e", "q": "How many Grand Slam singles titles did Serena Williams win?", "o": ["20", "25", "18", "23"], "a": 3},
+{"c": "Sports", "d": "e", "q": "In which year did the Miami Dolphins have their perfect season?", "o": ["1968", "1975", "1972", "1984"], "a": 2},
+{"c": "Sports", "d": "e", "q": "Which race is NOT part of horse racing's Triple Crown?", "o": ["Breeders' Cup Classic", "Preakness Stakes", "Kentucky Derby", "Belmont Stakes"], "a": 0},
+{"c": "Sports", "d": "e", "q": "What color jersey does the overall leader of the Tour de France wear?", "o": ["White", "Yellow", "Red", "Green"], "a": 1},
+{"c": "Sports", "d": "e", "q": "In golf, what is two under par on a hole called?", "o": ["A bogey", "An eagle", "A birdie", "An albatross"], "a": 1},
+{"c": "Sports", "d": "e", "q": "Which sport has a \"scrum\"?", "o": ["Rugby", "Lacrosse", "Cricket", "Water polo"], "a": 0},
+{"c": "Sports", "d": "e", "q": "Which team did the US hockey team beat in the 1980 \"Miracle on Ice\"?", "o": ["Soviet Union", "Finland", "Canada", "Sweden"], "a": 0},
+{"c": "Sports", "d": "e", "q": "Who broke Major League Baseball's color barrier in 1947?", "o": ["Willie Mays", "Jackie Robinson", "Hank Aaron", "Satchel Paige"], "a": 1},
+{"c": "Sports", "d": "e", "q": "How many players does each hockey team normally have on the ice, counting the goalie?", "o": ["5", "8", "6", "7"], "a": 2},
+{"c": "Sports", "d": "e", "q": "How long is a football field in yards, counting both end zones?", "o": ["100", "120", "130", "110"], "a": 1},
+{"c": "Sports", "d": "e", "q": "Which country did sprinter Usain Bolt run for?", "o": ["Jamaica", "Bahamas", "Kenya", "Trinidad and Tobago"], "a": 0},
+{"c": "Sports", "d": "e", "q": "The Super Bowl trophy is named after which coach?", "o": ["Vince Lombardi", "George Halas", "Tom Landry", "Don Shula"], "a": 0},
+{"c": "Sports", "d": "e", "q": "Who hit the most career home runs in Major League Baseball?", "o": ["Babe Ruth", "Alex Rodriguez", "Barry Bonds", "Hank Aaron"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Who won the first season of American Idol?", "o": ["Fantasia Barrino", "Kelly Clarkson", "Carrie Underwood", "Ruben Studdard"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "Who won the first season of Survivor?", "o": ["Rob Mariano", "Rudy Boesch", "Richard Hatch", "Kelly Wiglesworth"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Who hosts Survivor?", "o": ["Jeff Probst", "Phil Keoghan", "Chris Harrison", "Ryan Seacrest"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Who hosts The Amazing Race?", "o": ["Jeff Probst", "Tom Bergeron", "Phil Keoghan", "Ty Pennington"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Who made \"Make it work!\" famous on Project Runway?", "o": ["Tim Gunn", "Michael Kors", "Heidi Klum", "Nina Garcia"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Which Shark Tank investor is nicknamed \"Mr. Wonderful\"?", "o": ["Mark Cuban", "Robert Herjavec", "Daymond John", "Kevin O'Leary"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "Who was the first Bachelorette?", "o": ["Ali Fedotowsky", "Jillian Harris", "Trista Rehn", "Emily Maynard"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Who was NOT one of the original coaches on The Voice?", "o": ["Usher", "Adam Levine", "Blake Shelton", "CeeLo Green"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "On RuPaul's Drag Race, how do the bottom two fight to stay?", "o": ["A comedy routine", "A lip sync", "A dance-off", "A sewing challenge"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "The first season of MTV's The Real World was set in which city?", "o": ["Miami", "New York", "San Francisco", "Los Angeles"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "How many chefs start each episode of Chopped?", "o": ["4", "3", "5", "6"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "Deadliest Catch follows crab fishermen in which sea?", "o": ["North Sea", "Caribbean Sea", "Baltic Sea", "Bering Sea"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "Teresa Giudice famously flipped a table on which Real Housewives show?", "o": ["New York City", "Atlanta", "Orange County", "New Jersey"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "On Love Is Blind, where do couples first get to know each other?", "o": ["On a train", "In pods", "At a villa", "On a yacht"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "What is the weekly winner called on The Great British Bake Off?", "o": ["Head Baker", "Golden Whisk", "Star Baker", "Top Crust"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "Ozzy Osbourne of The Osbournes was the singer of which band?", "o": ["Deep Purple", "Led Zeppelin", "Iron Maiden", "Black Sabbath"], "a": 3},
+{"c": "Reality TV", "d": "e", "q": "Who starred with Paris Hilton on The Simple Life?", "o": ["Nicole Richie", "Britney Spears", "Kim Kardashian", "Lindsay Lohan"], "a": 0},
+{"c": "Reality TV", "d": "e", "q": "On Newlyweds, what did Jessica Simpson wonder if her tuna really was?", "o": ["Turkey", "Chicken", "Pork", "Beef"], "a": 1},
+{"c": "Reality TV", "d": "e", "q": "The Masked Singer is based on a show from which country?", "o": ["Sweden", "Netherlands", "South Korea", "Japan"], "a": 2},
+{"c": "Reality TV", "d": "e", "q": "90 Day Fiancé is about couples using which US visa?", "o": ["H-1B", "B-2", "F-1", "K-1"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is 13 × 12?", "o": ["154", "166", "156", "146"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "What is 2 to the 8th power?", "o": ["264", "128", "512", "256"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What do the inside angles of a pentagon add up to?", "o": ["540°", "720°", "450°", "360°"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "An $80 jacket is 35% off. What does it cost?", "o": ["$48", "$52", "$45", "$55"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "What is the next prime number after 23?", "o": ["25", "29", "31", "27"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "What is the chemical symbol for sodium?", "o": ["S", "Sd", "So", "Na"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "What is the most common gas in Earth's atmosphere?", "o": ["Oxygen", "Argon", "Carbon dioxide", "Nitrogen"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "Which is the hottest planet in our solar system?", "o": ["Mercury", "Venus", "Mars", "Jupiter"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "Which planet spins tilted on its side?", "o": ["Saturn", "Mars", "Neptune", "Uranus"], "a": 3},
+{"c": "Math and Science", "d": "e", "q": "Which part of a cell is called its powerhouse?", "o": ["Nucleus", "Mitochondria", "Membrane", "Ribosome"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "How many chambers does the human heart have?", "o": ["4", "2", "6", "3"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "What is the pH of pure water?", "o": ["10", "0", "7", "5"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "Where is the smallest bone in the human body?", "o": ["The nose", "The toe", "The ear", "The finger"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "How many chromosomes are in a typical human cell?", "o": ["46", "44", "48", "23"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "Who came up with the three laws of motion?", "o": ["Isaac Newton", "Albert Einstein", "Johannes Kepler", "Galileo Galilei"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "Which metal is liquid at room temperature?", "o": ["Mercury", "Zinc", "Lead", "Tin"], "a": 0},
+{"c": "Math and Science", "d": "e", "q": "About how long does sunlight take to reach Earth?", "o": ["1 day", "1 hour", "8 minutes", "8 seconds"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "What instrument records earthquakes?", "o": ["Altimeter", "Seismograph", "Barometer", "Hygrometer"], "a": 1},
+{"c": "Math and Science", "d": "e", "q": "What is the average of 10, 20, 30 and 60?", "o": ["35", "40", "30", "25"], "a": 2},
+{"c": "Math and Science", "d": "e", "q": "Which blood type is the universal red cell donor?", "o": ["A positive", "AB positive", "B negative", "O negative"], "a": 3},
+{"c": "History", "d": "e", "q": "Who was the second President of the United States?", "o": ["John Adams", "Thomas Jefferson", "James Monroe", "James Madison"], "a": 0},
+{"c": "History", "d": "e", "q": "Which country sold the Louisiana Territory to the US in 1803?", "o": ["Britain", "Mexico", "France", "Spain"], "a": 2},
+{"c": "History", "d": "e", "q": "In what year did the American Civil War begin?", "o": ["1870", "1861", "1855", "1848"], "a": 1},
+{"c": "History", "d": "e", "q": "Which country sold Alaska to the United States?", "o": ["Canada", "Britain", "Japan", "Russia"], "a": 3},
+{"c": "History", "d": "e", "q": "Who was the first woman to fly solo across the Atlantic?", "o": ["Harriet Quimby", "Bessie Coleman", "Sally Ride", "Amelia Earhart"], "a": 3},
+{"c": "History", "d": "e", "q": "Whose assassination helped trigger World War I?", "o": ["Archduke Franz Ferdinand", "Tsar Nicholas II", "Kaiser Wilhelm II", "King George V"], "a": 0},
+{"c": "History", "d": "e", "q": "In what year was the Magna Carta sealed?", "o": ["1588", "1415", "1215", "1066"], "a": 2},
+{"c": "History", "d": "e", "q": "Who painted the ceiling of the Sistine Chapel?", "o": ["Michelangelo", "Raphael", "Donatello", "Leonardo da Vinci"], "a": 0},
+{"c": "History", "d": "e", "q": "The D-Day landings took place in which part of France?", "o": ["Brittany", "Normandy", "Provence", "Burgundy"], "a": 1},
+{"c": "History", "d": "e", "q": "Which civilization built Machu Picchu?", "o": ["Inca", "Maya", "Aztec", "Olmec"], "a": 0},
+{"c": "History", "d": "e", "q": "Who is the only US president elected four times?", "o": ["Theodore Roosevelt", "Harry Truman", "Woodrow Wilson", "Franklin D. Roosevelt"], "a": 3},
+{"c": "History", "d": "e", "q": "In what year did the stock market crash that led to the Great Depression?", "o": ["1919", "1933", "1929", "1939"], "a": 2},
+{"c": "History", "d": "e", "q": "Who was the first person in space?", "o": ["Neil Armstrong", "Yuri Gagarin", "John Glenn", "Alan Shepard"], "a": 1},
+{"c": "History", "d": "e", "q": "Which amendment gave American women the right to vote?", "o": ["21st", "15th", "19th", "13th"], "a": 2},
+{"c": "History", "d": "e", "q": "Who was president during the Cuban Missile Crisis?", "o": ["Lyndon Johnson", "John F. Kennedy", "Dwight Eisenhower", "Richard Nixon"], "a": 1},
+{"c": "History", "d": "e", "q": "Who wrote the 1776 pamphlet Common Sense?", "o": ["Thomas Jefferson", "Benjamin Franklin", "Thomas Paine", "Alexander Hamilton"], "a": 2},
+{"c": "History", "d": "e", "q": "Which wall did the Romans build across northern England?", "o": ["Hadrian's Wall", "Nero's Wall", "Trajan's Wall", "Caesar's Wall"], "a": 0},
+{"c": "History", "d": "e", "q": "Who was South Africa's first Black president?", "o": ["Thabo Mbeki", "Desmond Tutu", "Kofi Annan", "Nelson Mandela"], "a": 3},
+{"c": "History", "d": "e", "q": "In what year did the Soviet Union break up?", "o": ["1995", "1989", "1985", "1991"], "a": 3},
+{"c": "History", "d": "e", "q": "Which city was the first US capital under the Constitution?", "o": ["Washington, D.C.", "New York City", "Philadelphia", "Boston"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Who directed Titanic?", "o": ["Ron Howard", "Steven Spielberg", "James Cameron", "Ridley Scott"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Which movie won the first Academy Award for Best Picture?", "o": ["The Jazz Singer", "Wings", "City Lights", "Metropolis"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Who played the Joker in The Dark Knight?", "o": ["Heath Ledger", "Jack Nicholson", "Joaquin Phoenix", "Jared Leto"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Which movie has the line \"You can't handle the truth!\"?", "o": ["Top Gun", "A Few Good Men", "The Firm", "Jerry Maguire"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Who played Hannibal Lecter in The Silence of the Lambs?", "o": ["Gary Oldman", "Brian Cox", "Anthony Hopkins", "Ralph Fiennes"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Who does Rocky fight in the first Rocky movie's title bout?", "o": ["Apollo Creed", "Tommy Gunn", "Ivan Drago", "Clubber Lang"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "What is the name of the hotel in The Shining?", "o": ["Bates Motel", "Grand Budapest Hotel", "Plaza Hotel", "Overlook Hotel"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "Who directed Psycho?", "o": ["Billy Wilder", "Orson Welles", "Stanley Kubrick", "Alfred Hitchcock"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "What is the name of the building in Die Hard?", "o": ["Wayne Tower", "Nakatomi Plaza", "Oscorp Tower", "Stark Tower"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Who starred with Julia Roberts in Pretty Woman?", "o": ["George Clooney", "Hugh Grant", "Richard Gere", "Kevin Costner"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "What kind of car is the time machine in Back to the Future?", "o": ["DeLorean", "Mustang", "Corvette", "Trans Am"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Which actress won four Best Actress Oscars?", "o": ["Ingrid Bergman", "Bette Davis", "Meryl Streep", "Katharine Hepburn"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "Who composed the music for Star Wars?", "o": ["Danny Elfman", "John Williams", "James Horner", "Hans Zimmer"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "Who directed Pulp Fiction?", "o": ["Martin Scorsese", "Quentin Tarantino", "Robert Rodriguez", "David Fincher"], "a": 1},
+{"c": "Hollywood", "d": "e", "q": "What does Ralphie want for Christmas in A Christmas Story?", "o": ["A bicycle", "A train set", "A football", "A BB gun"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "Who played the Grinch in the 2000 movie?", "o": ["Robin Williams", "Mike Myers", "Jim Carrey", "Tim Allen"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "In Home Alone, which city does Kevin's family fly to?", "o": ["London", "Rome", "Paris", "Orlando"], "a": 2},
+{"c": "Hollywood", "d": "e", "q": "Which singer starred in the movie White Christmas?", "o": ["Dean Martin", "Nat King Cole", "Frank Sinatra", "Bing Crosby"], "a": 3},
+{"c": "Hollywood", "d": "e", "q": "What is Indiana Jones afraid of?", "o": ["Snakes", "Rats", "Heights", "Spiders"], "a": 0},
+{"c": "Hollywood", "d": "e", "q": "Who starred as Maximus in Gladiator?", "o": ["Russell Crowe", "Gerard Butler", "Mel Gibson", "Brad Pitt"], "a": 0},
 ];</script>
 <script>
 function initIntroScene(){
@@ -2836,35 +2873,33 @@ const HELPERS=[
   {keys:['manue','manuela','manu'],name:'Manue',why:'Need help planning a vacation'},
 ];
 const SP={};
-SP[3]={k:'plus3',l:'+3',c:'blue',why:"Shoveled the neighbor's sidewalk",how:'Move up 3 as a reward.'};
-SP[13]={k:'plus3',l:'+3',c:'blue',why:'Hitched a ride on a passing dog sled',how:'Move up 3.'};
-SP[27]={k:'plus3',l:'+3',c:'blue',why:'Found a hidden tunnel through the ice',how:'Move up 3.'};
-[7,31,35].forEach(i=>SP[i]={k:'back2',l:'Back 2',c:'coral'});
+const END=30,COLS=6;
+SP[5]={k:'plus3',l:'+3',c:'blue',why:"Shoveled the neighbor's sidewalk",how:'Move up 3 as a reward.'};
+SP[17]={k:'plus3',l:'+3',c:'blue',why:'Hitched a ride on a passing dog sled',how:'Move up 3.'};
+[6,26].forEach(i=>SP[i]={k:'back2',l:'Back 2',c:'coral'});
 SP[18]={k:'hip',l:'Slipped|on ice',c:'red'};
-SP[28]={k:'aval',l:'Avalanche',c:'red'};
-SP[14]={k:'lights',l:'Blue|lights',c:'coral'};
-[12,16,25,32,36].forEach(i=>SP[i]={k:'ask',l:'Trivia|Teammates',c:'green'});
-SP[10]={k:'cut',l:'Shortcut',c:'pink',to:23};SP[19]={k:'cut',l:'Shortcut',c:'pink',to:30};
-SP[23]={k:'land',l:'Landing',c:'pink'};SP[30]={k:'land',l:'Landing',c:'pink'};
-[5,22].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
-[15,33].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
-[8,17,26,34].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
-SP[20]={k:'dreidel',l:'Dreidel',c:'amber'};
-[37,38,39].forEach(i=>SP[i]={k:'safe',l:'Safe',c:'teal'});
-SP[40]={k:'pole',l:'North|Pole',c:'gold'};
+SP[21]={k:'aval',l:'Avalanche',c:'red'};
+SP[12]={k:'lights',l:'Blue|lights',c:'coral'};
+[3,7,24].forEach(i=>SP[i]={k:'ask',l:'Trivia|Teammates',c:'green'});
+SP[9]={k:'cut',l:'Shortcut',c:'pink',to:16};SP[14]={k:'cut',l:'Shortcut',c:'pink',to:23};
+SP[16]={k:'land',l:'Landing',c:'pink'};SP[23]={k:'land',l:'Landing',c:'pink'};
+[4,8,13,19,22].forEach(i=>SP[i]={k:'trivia',l:'Trivia',c:'purple'});
+SP[15]={k:'dreidel',l:'Dreidel',c:'amber'};
+[27,28,29].forEach(i=>SP[i]={k:'safe',l:'Safe',c:'teal'});
+SP[END]={k:'pole',l:'North|Pole',c:'gold'};
 SP[1]={k:'start',l:'Start',c:'start'};
 // every move that is not your own dice roll ends on a free or trivia space
 const CLEAR=i=>{const k=SP[i]&&SP[i].k;return !k||['land','safe','start','trivia','ask'].includes(k);};
 function dest(from,n){
-  const raw=Math.max(1,Math.min(39,from+n));if(raw===from||CLEAR(raw))return raw;
+  const raw=Math.max(1,Math.min(END-1,from+n));if(raw===from||CLEAR(raw))return raw;
   const dir=n>0?1:-1;
-  for(let d=1;d<12;d++){const a=raw-dir*d,b=raw+dir*d;if((a-from)*dir>0&&CLEAR(a))return a;if(b>=1&&b<=39&&CLEAR(b))return b;}
+  for(let d=1;d<12;d++){const a=raw-dir*d,b=raw+dir*d;if((a-from)*dir>0&&CLEAR(a))return a;if(b>=1&&b<END&&CLEAR(b))return b;}
   return from;
 }
 const up=(p,n)=>dest(p.pos,n)-p.pos,back=(p,n)=>p.pos-dest(p.pos,-n);
 const backTxt=(p,n)=>back(p,n)?`goes back ${back(p,n)}`:'is already at the start';
 // Night Flight: the closest player ahead, only within 6 spaces and never on a Safe space
-const flyTo=(me,all)=>{const a=all.filter(x=>x.pos>me.pos).sort((a,b)=>a.pos-b.pos)[0];return a&&a.pos-me.pos<=6&&a.pos<37?a:null;};
+const flyTo=(me,all)=>{const a=all.filter(x=>x.pos>me.pos).sort((a,b)=>a.pos-b.pos)[0];return a&&a.pos-me.pos<=6&&a.pos<END-3?a:null;};
 const PAL={gray:['#4b6480','#8aa3bf'],start:['#c9d6e6','#e8eef6'],blue:['#4FA3FF','#bfe0ff'],coral:['#FF7A3D','#ffc2a3'],red:['#FF3B3B','#ffb3b3'],green:['#5BD16B','#c6f5cc'],pink:['#36D6E7','#c4f6fb'],amber:['#FFB020','#ffe2a3'],purple:['#A78BFA','#ddd2ff'],teal:['#2DD4BF','#b9f5ec'],gold:['#F3D27A','#fff1c4']};
 const CATS=['Sports','Reality TV','Math and Science','History','Hollywood'];
 const SPEED=new URLSearchParams(location.search).has('fast')?0.04:1;
@@ -2996,7 +3031,8 @@ if(MODE==='tv'){
     if(m.t==='skipIntro'&&pid===S.leader&&S.phase==='intro'){introDone();return;}
     if(m.t==='again'&&pid===S.leader&&S.phase==='over'){resetGame();return;}
     if(m.t==='restart'&&pid===S.leader){startOver();return;}
-    if(m.t==='go'&&pid===S.leader&&S.phase==='lineup'){if(lineupGo)lineupGo();else goEarly=true;return;}
+    if(m.t==='go'&&pid===S.leader&&/^rules/.test(S.phase)){if(m.at===S.phase&&lineupGo)lineupGo();return;}
+    if(m.t==='go'&&pid===S.leader&&S.phase==='lineup'&&(!m.at||m.at==='lineup')){if(lineupGo)lineupGo();else goEarly=true;return;}
     if(m.t==='resp'&&p.prompt&&p.prompt.id===m.id&&pending[m.id]){pending[m.id](m.value);}
   }
 
@@ -3052,6 +3088,23 @@ if(MODE==='tv'){
     lineup().then(()=>{$('intro').hidden=true;$('tv').hidden=false;$('lobby').hidden=true;const g=$('game');g.style.opacity=0;g.hidden=false;
       beginPlay();requestAnimationFrame(()=>{g.style.transition='opacity 1.4s';g.style.opacity=1;});});
   }
+  const PSHORT={larry:'Every other player goes back 2.',liz:'Swap places with the closest player ahead, if they are within 6 spaces and not on a Safe space.',nic:'Add 3 to your roll.',manue:'Pick any player. They go back 4.',sofi:'Take an extra turn right after this one.'};
+  function rulesPage(n){
+    if(n===1)return `<div class="ru"><h1 class="xmas">How to Play</h1><p class="goal">Be the first to land <b>exactly</b> on the North Pole and become the new Santa.</p>
+      <div class="rl">${['Roll the die on your turn.','Your player will automatically move that number of spaces.','Follow the instructions for the space you land on.','Before you roll, you can use your special power. Powers unlock after everyone has had at least 2 turns.'].map((x,i)=>`<div><i>${i+1}</i><span>${x}</span></div>`).join('')}</div>
+      <div class="bx wr"><b>Snow Wrestle</b>Land on another hero and you both roll. The higher roll stays and the lower roll goes back 3. If it's a tie, you both roll again until someone wins. Nothing else happens on that space.</div></div>`;
+    if(n===2)return `<div class="ru"><h1 class="xmas">Special Powers</h1><p class="goal">Use yours <b>once</b> per game, before you roll, after everyone has had at least 2 turns.</p>
+      <div class="pl">${S.players.map(p=>{const H=HEROES[p.hero];return `<div><i style="border-color:${H.c};background-color:${H.c};${pic(p.hero)?`background-image:url(${pic(p.hero)})`:''}"></i><span><b>${esc(H.n)}: ${esc(H.p)}</b>${esc(PSHORT[p.hero]||H.d)}</span></div>`;}).join('')}</div></div>`;
+    const R=[['purple','Trivia','Answer on your phone in 15 seconds. Get it right and move up your roll again.'],['green','Trivia<br>Team-<br>mates','You and a teammate get 25 seconds. Get it right and you both move up.'],['blue','+3','Move up 3.'],['coral','Back 2','Go back 2.'],['pink','Shortcut','Climb the ladder.'],['coral','Blue<br>lights','Stop for the Hanukkah lights and go back 2.'],['amber','Dreidel','Gimel: up 9. Hei: up 4. Shin: trivia. Nun: nothing.'],['red','Ava-<br>lanche','Get swept back 5.'],['teal','Safe','Nobody can Snow Wrestle you here.'],['red','Slipped<br>on ice','Stay put and miss your next turn.']];
+    return `<div class="ru"><h1 class="xmas" style="margin-bottom:calc(1.6*var(--u))">What the Spaces Do</h1><div class="sp">${R.map(([c,l,d])=>`<div><span class="ci" style="border-color:${PAL[c][0]};color:${PAL[c][1]};box-shadow:0 0 calc(1.2*var(--u)) ${PAL[c][0]}77">${l}</span><span>${d}</span></div>`).join('')}</div></div>`;
+  }
+  async function showRules(L){
+    const who=esc((S.players.find(x=>x.pid===S.leader)||{name:'Leader'}).name);
+    for(const n of [1,2,3]){
+      S.phase='rules'+n;L.innerHTML=rulesPage(n)+`<div class="lu-go" style="margin-top:calc(1.6*var(--u))"><b>${who}</b>, tap <b>${n<3?'Next':'Start the race'}</b> on your phone.</div>`;sendAll();
+      await new Promise(r=>{lineupGo=r;L.onclick=r;});lineupGo=null;
+    }
+  }
   let lineupGo=null,goEarly=false;
   async function lineup(){
     const ps=S.players,n=ps.length,W=Math.min(15,88/n);
@@ -3061,8 +3114,9 @@ if(MODE==='tv'){
     document.body.appendChild(L);
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));L.style.opacity=1;
     await new Promise(r=>setTimeout(r,(1600+n*550)*SPEED));
-    const go=document.createElement('div');go.className='lu-go';go.innerHTML=`<b>${esc((S.players.find(x=>x.pid===S.leader)||{name:'Leader'}).name)}</b>, tap <b>Begin the race</b> on your phone when everyone is ready.`;L.appendChild(go);
+    const go=document.createElement('div');go.className='lu-go';go.innerHTML=`<b>${esc((S.players.find(x=>x.pid===S.leader)||{name:'Leader'}).name)}</b>, tap <b>Show the rules</b> on your phone when everyone is ready.`;L.appendChild(go);
     if(!goEarly)await new Promise(r=>{lineupGo=r;L.onclick=r;});lineupGo=null;goEarly=false;
+    await showRules(L);
     L.style.opacity=0;await new Promise(r=>setTimeout(r,1300*SPEED));L.remove();
   }
 
@@ -3070,13 +3124,13 @@ if(MODE==='tv'){
   const NS='http://www.w3.org/2000/svg';
   function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   const XY={};
-  for(let i=1;i<=40;i++){const r=Math.floor((i-1)/8),k=(i-1)%8;const x=r%2===0?110+k*140:1090-k*140;XY[i]={x,y:800-r*168+24*Math.sin(x/120+r*1.7)};}
+  for(let i=1;i<=END;i++){const r=Math.floor((i-1)/COLS),k=(i-1)%COLS,st=980/(COLS-1);const x=r%2===0?110+k*st:1090-k*st;XY[i]={x,y:800-r*168+24*Math.sin(x/120+r*1.7)};}
   let pieceLayer=null;
   function trailPath(){
     const pts=[{x:XY[1].x-90,y:XY[1].y+10}];
-    for(let i=1;i<=40;i++){pts.push(XY[i]);
-      if(i%8===0&&i<40){const r=i/8-1,right=r%2===0;const a=XY[i],b=XY[i+1];pts.push({x:a.x+(right?78:-78),y:a.y-40},{x:b.x+(right?78:-78),y:b.y+40});}}
-    pts.push({x:XY[40].x+60,y:XY[40].y-30});
+    for(let i=1;i<=END;i++){pts.push(XY[i]);
+      if(i%COLS===0&&i<END){const r=i/COLS-1,right=r%2===0;const a=XY[i],b=XY[i+1];pts.push({x:a.x+(right?78:-78),y:a.y-40},{x:b.x+(right?78:-78),y:b.y+40});}}
+    pts.push({x:XY[END].x+60,y:XY[END].y-30});
     let d=`M ${pts[0].x} ${pts[0].y}`;
     for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
       const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6,c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;
@@ -3110,16 +3164,16 @@ if(MODE==='tv'){
     // jagged rocks along the trail
     [[60,560],[1150,470],[50,240],[1160,140],[600,505],[300,340]].forEach(([x,y])=>el('path',{d:`M${x-26} ${y+14} L${x-14} ${y-12} L${x-2} ${y-4} L${x+8} ${y-22} L${x+24} ${y+14}Z`,fill:'#0c1a2a',stroke:'#2b4a6a','stroke-width':2},B));
     // north pole beacon
-    const P=XY[40];
+    const P=XY[END];
     el('circle',{cx:P.x,cy:P.y,r:95,fill:'#F3D27A',opacity:.18,filter:'url(#blur)'},B);
     el('rect',{x:P.x+64,y:P.y-118,width:10,height:104,fill:'#d9d9d9'},B);for(let k=0;k<8;k++)el('rect',{x:P.x+64,y:P.y-114+k*12,width:10,height:5,fill:'#C62828'},B);
     el('path',{d:`M${P.x+74} ${P.y-118} L${P.x+112} ${P.y-104} L${P.x+74} ${P.y-90}Z`,fill:'#C62828'},B);
     // rope-ladder shortcuts
-    [[10,23],[19,30]].forEach(([a,b])=>{const A=XY[a],Bp=XY[b];const x=A.x;
+    Object.keys(SP).filter(i=>SP[i].to).map(i=>[+i,SP[i].to]).forEach(([a,b])=>{const A=XY[a],Bp=XY[b];const x=A.x;
       [-12,12].forEach(o=>el('line',{x1:x+o,y1:A.y,x2:x+o,y2:Bp.y,stroke:'#C8A26B','stroke-width':5},B));
       for(let y=Math.min(A.y,Bp.y)+56;y<Math.max(A.y,Bp.y)-50;y+=13)el('line',{x1:x-14,y1:y,x2:x+14,y2:y,stroke:'#8a6a3d','stroke-width':4},B);});
     // stones
-    for(let i=1;i<=40;i++){const s=SP[i]||{l:'',c:'gray'},[ring,tc]=PAL[s.c],{x,y}=XY[i];const R=i===40?60:50;
+    for(let i=1;i<=END;i++){const s=SP[i]||{l:'',c:'gray'},[ring,tc]=PAL[s.c],{x,y}=XY[i];const R=i===END?62:56;
       el('ellipse',{cx:x,cy:y+9,rx:R+2,ry:R-2,fill:'#01050b',opacity:.7},B);
       if(s.c!=='gray')el('circle',{cx:x,cy:y,r:R+4,fill:'none',stroke:ring,'stroke-width':10,opacity:.55,filter:'url(#glow)'},B);
       el('circle',{cx:x,cy:y,r:R,fill:'#122233',stroke:ring,'stroke-width':s.c==='gray'?3:6},B);
@@ -3130,32 +3184,35 @@ if(MODE==='tv'){
     }
     el('text',{x:XY[1].x-62,y:XY[1].y-66,'font-size':18,'font-weight':800,fill:'#8aa3bf','font-family':'Helvetica Neue,Arial','letter-spacing':'2'},B).textContent='WORKSHOP GATE';
     pieceLayer=el('g',{},B);
-    S.players.forEach(p=>{const g=el('g',{id:'pc-'+p.pid,style:'transition:transform .36s ease'},pieceLayer);const u=pic(p.hero);
+    S.players.forEach(p=>{const g=el('g',{id:'pc-'+p.pid,style:'transition:transform .36s ease'},pieceLayer);
+      el('circle',{r:27,class:'tnPulse'},g);el('circle',{r:27,class:'tnPulse b'},g);el('circle',{r:29,class:'tnRing'},g);el('path',{d:'M0 38 L15 58 L-15 58Z',class:'tnArrow'},g);
+      const u=pic(p.hero);
       if(u){const cp=el('clipPath',{id:'cp-'+p.pid},g);el('circle',{r:21},cp);el('circle',{r:23,fill:'#000',opacity:.5,cy:3},g);const im=el('image',{x:-21,y:-21,width:42,height:42,'clip-path':`url(#cp-${p.pid})`,preserveAspectRatio:'xMidYMid slice'},g);im.setAttribute('href',u);el('circle',{r:21,fill:'none',stroke:p.color,'stroke-width':4.5},g);return;}
       el('circle',{r:17,fill:p.color,stroke:'#fff','stroke-width':4},g);const t=el('text',{y:6,'text-anchor':'middle','font-size':17,'font-weight':900,fill:'#fff','font-family':'Helvetica Neue,Arial'},g);t.textContent=(p.hero?HEROES[p.hero].n[0]:(p.name[0]||'?')).toUpperCase();});
-    placePieces();
+    placePieces();markTurn(S.players[S.order[S.turn%S.order.length]]);
   }
   function placePieces(){
     const groups={};S.players.forEach(p=>{(groups[p.pos]=groups[p.pos]||[]).push(p);});
-    Object.entries(groups).forEach(([pos,ps])=>{const {x,y}=XY[pos];ps.forEach((p,k)=>{const n=ps.length;const ox=n===1?0:((k%4)-(Math.min(n,4)-1)/2)*30;const oy=n<=4?36:(k<4?28:52);const g=document.getElementById('pc-'+p.pid);if(g)g.setAttribute('transform',`translate(${x+ox} ${y+oy-(n>1?0:0)})`);});});
+    Object.entries(groups).forEach(([pos,ps])=>{const {x,y}=XY[pos];ps.forEach((p,k)=>{const n=ps.length;const ox=n===1?0:((k%4)-(Math.min(n,4)-1)/2)*(n>2?36:46);const oy=n<=4?36:(k<4?28:52);const g=document.getElementById('pc-'+p.pid);if(g)g.setAttribute('transform',`translate(${x+ox} ${y+oy-(n>1?0:0)})`);});});
   }
   // ---------- live win probability (Monte Carlo from the current position) ----------
   let oddsKey='',ODDS={};
   function winOdds(){
     const ord=S.order.map(i=>S.players[i]);const N=ord.length;if(N<2)return {};
     if(S.turn===0&&ord.every(p=>p.pos===1)){const e={};ord.forEach(p=>e[p.pid]=100/N);return e;}
-    const key=S.turn+'|'+ord.map(p=>[p.pos,p.skip?1:0,p.cards.length,p.powerUsed?1:0].join(',')).join(';');
+    const key=S.turn+(S.moved?'m':'')+'|'+ord.map(p=>[p.pos,p.skip?1:0,p.cards.length,p.powerUsed?1:0].join(',')).join(';');
     if(key===oddsKey)return ODDS;oddsKey=key;
-    const K=2500,wins=new Array(N).fill(0),R=Math.random,d6=()=>1+Math.floor(R()*6),cl=v=>Math.max(1,Math.min(39,v));
+    const K=12000,wins=new Array(N).fill(0),R=Math.random,d6=()=>1+Math.floor(R()*6),cl=v=>Math.max(1,Math.min(END-1,v));
     for(let k=0;k<K;k++){
-      const st=ord.map(p=>({pos:p.pos,skip:p.skip,pw:!p.powerUsed}));
-      let i=S.turn%N,w=-1;
+      const st=ord.map(p=>({pos:p.pos,skip:p.skip,pw:!p.powerUsed,tn:p.turns||0}));let un=st.every(x=>x.tn>=2);
+      let i=(S.turn+(S.moved?1:0))%N,w=-1;
       for(let n=0;n<600&&w<0;n++,i=(i+1)%N){
         const p=st[i];if(p.skip){p.skip=false;continue;}
         let bonus=0;
-        if(p.pw&&p.pos<34&&R()<.18){p.pw=false;bonus+=3;}
-        const roll=d6();let to=p.pos+roll+bonus;if(to>40)to=dest(40,40-to);p.pos=to;
-        if(to===40){w=i;break;}
+        if(un&&p.pw&&p.pos<END-6&&R()<.18){p.pw=false;bonus+=3;}
+        if(!un){p.tn++;un=st.every(x=>x.tn>=2);}
+        const roll=d6();let to=p.pos+roll+bonus;if(to>END)to=dest(END,END-to);p.pos=to;
+        if(to===END){w=i;break;}
         const o=st.find(x=>x!==p&&x.pos===p.pos);
         if(o&&!(SP[p.pos]&&(SP[p.pos].k==='safe'||SP[p.pos].k==='dreidel'))){if(R()<.5)p.pos=dest(p.pos,-3);else o.pos=dest(o.pos,-3);continue;}
         for(let dep=0;dep<4;dep++){
@@ -3167,20 +3224,24 @@ if(MODE==='tv'){
           else if(s==='dreidel'){const f=R();if(f<.25)p.pos=dest(p.pos,+9);else if(f<.5)p.pos=dest(p.pos,+4);else if(f<.75&&R()<.7)p.pos=dest(p.pos,+roll);}
           if(p.pos===was)break;
           const k2=SP[p.pos]&&SP[p.pos].k,o2=k2==='safe'||k2==='dreidel'||k2==='start'?null:st.find(x=>x!==p&&x.pos===p.pos);
-          if(o2){if(R()<.58)o2.pos=dest(o2.pos,-3);else{p.pos=dest(p.pos,-3);break;}}
+          if(o2){if(R()<.5)o2.pos=dest(o2.pos,-3);else p.pos=dest(p.pos,-3);break;}
         }
       }
       if(w>=0)wins[w]++;
     }
     ODDS={};ord.forEach((p,j)=>ODDS[p.pid]=wins[j]/K*100);return ODDS;
   }
+  function markTurn(cur){
+    S.players.forEach(p=>{const g=document.getElementById('pc-'+p.pid);if(!g)return;const on=S.phase==='play'&&p===cur;
+      if(on&&!g.classList.contains('tn')&&g.parentNode.lastChild!==g)g.parentNode.appendChild(g);g.classList.toggle('tn',on);});
+  }
   function side(){
-    const cur=S.players[S.order[S.turn%S.order.length]];
+    const cur=S.players[S.order[S.turn%S.order.length]];markTurn(cur);
     $('turnWho').innerHTML=cur?`<span style="color:color-mix(in srgb,${cur.color} 60%,white)">${esc(cur.name)}</span>`:'—';
-    $('turnSub').innerHTML=`Round ${S.round}`+(cur&&cur.hero&&!cur.powerUsed&&S.phase==='play'&&(HEROES[cur.hero].fx!=='swap'||flyTo(cur,S.players))?`<div style="color:color-mix(in srgb,${HEROES[cur.hero].c} 60%,white);font-size:calc(1.15*var(--u));margin-top:calc(.3*var(--u))">⚡ ${esc(HEROES[cur.hero].p)} is ready: use it on your phone, then roll</div>`:'');
+    $('turnSub').innerHTML=`Round ${S.round}`+(S.phase==='play'&&!unlocked()?'<div style="color:#8aa3bf;font-size:calc(1.15*var(--u));margin-top:calc(.3*var(--u))">⚡ Powers unlock after everyone has had 2 turns</div>':'')+(unlocked()&&cur&&cur.hero&&!cur.powerUsed&&S.phase==='play'&&(HEROES[cur.hero].fx!=='swap'||flyTo(cur,S.players))?`<div style="color:color-mix(in srgb,${HEROES[cur.hero].c} 60%,white);font-size:calc(1.15*var(--u));margin-top:calc(.3*var(--u))">⚡ ${esc(HEROES[cur.hero].p)} is ready: use it on your phone, then roll</div>`:'');
     const ranked=[...S.players].sort((a,b)=>b.pos-a.pos);const OD=S.order.length&&S.phase==='play'?winOdds():{};
-    $('stand').innerHTML='<div class="srow" style="padding-top:0;padding-bottom:0;font-size:calc(.95*var(--u));color:#8aa3bf"><span></span><span></span><span></span><span style="text-align:right">Win chance</span></div>'+ranked.map(p=>`<div class="srow${p===cur?' cur':''}"><span class="dot" style="${dotStyle(p.hero,p.color)}">${esc((p.hero?HEROES[p.hero].n[0]:(p.name[0]||'?')).toUpperCase())}</span><span><span style="color:color-mix(in srgb,${p.color} 60%,white);font-weight:800">${p.hero?esc(HEROES[p.hero].n):esc(p.name)}${p.powerUsed?'':' ⚡'}</span>${p.skip?' ❄':''}</span><span class="togo">${40-p.pos===0?'Pole!':(40-p.pos)+' to go'}</span><span class="odds" title="Chance to win">${S.winner?(S.winner===p.name?'🏆':''):Math.round(OD[p.pid]||0)+'%'}</span></div>`).join('');
-    $('log').innerHTML=S.log.slice(0,5).map(x=>`<div>${esc(x)}</div>`).join('');
+    $('stand').innerHTML='<div class="srow" style="padding-top:0;padding-bottom:0;font-size:calc(.95*var(--u));color:#8aa3bf"><span style="text-align:center">Turn</span><span></span><span></span><span></span><span style="text-align:right">Win chance</span></div>'+ranked.map(p=>`<div class="srow${p===cur?' cur':''}"><span class="ord">${S.order.length?S.order.indexOf(S.players.indexOf(p))+1:''}</span><span class="dot" style="${dotStyle(p.hero,p.color)}">${esc((p.hero?HEROES[p.hero].n[0]:(p.name[0]||'?')).toUpperCase())}</span><span><span style="color:color-mix(in srgb,${p.color} 60%,white);font-weight:800">${p.hero?esc(HEROES[p.hero].n):esc(p.name)}${p.powerUsed?'':' ⚡'}</span>${p.skip?' ❄':''}</span><span class="togo">${END-p.pos===0?'Pole!':(END-p.pos)+' to go'}</span><span class="odds" title="Chance to win">${S.winner?(S.winner===p.name?'🏆':''):Math.round(OD[p.pid]||0)+'%'}</span></div>`).join('');
+    $('log').innerHTML=S.log.slice(0,4).map(x=>`<div>${esc(x)}</div>`).join('');
   }
   function log(s){S.log.unshift(s);side();}
   const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -3193,13 +3254,84 @@ if(MODE==='tv'){
   async function rollDie(){const D=$('die');D.classList.remove('landed');void D.offsetWidth;D.classList.add('hop');
     const n=1+rnd(6),T=2000*SPEED;cubeSpin=[cubeSpin[0]+360*(2+rnd(2)),cubeSpin[1]+360*(2+rnd(2))];
     cubeTo(n,cubeSpin[0],cubeSpin[1],T);await sleep(2000);
-    D.classList.remove('hop');void D.offsetWidth;D.classList.add('landed');await sleep(1200);return n;}
+    D.classList.remove('hop');void D.offsetWidth;D.classList.add('landed');await sleep(900);return n;}
 
   // ---------- overlay ----------
   function ov(html){const O=$('ov');O.innerHTML=html;O.hidden=false;}
   function ovOff(){$('ov').hidden=true;$('ov').innerHTML='';}
   const beat=()=>sleep(2000);
-  async function flash(html,ms=2600){ms=Math.max(3000,ms*1.3);ov(`<div class="card">${html}</div>`);await sleep(ms);ovOff();}
+  // ---------- full-screen effects for the special powers ----------
+  let FXH=null;
+  const sr=k=>{const x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x);};   // steady pseudo-random
+  function bolt(c,x0,y0,x1,y1,seed,w,col,glow){
+    const pts=[[x0,y0]],n=11;for(let i=1;i<n;i++){const f=i/n;pts.push([x0+(x1-x0)*f+(sr(seed+i)-.5)*Math.hypot(x1-x0,y1-y0)*.17,y0+(y1-y0)*f+(sr(seed+i*3.3)-.5)*18]);}pts.push([x1,y1]);
+    const line=(p,ww)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.lineJoin='round';const ga=c.globalAlpha;c.strokeStyle=glow;for(const [m,a] of [[7,.1],[4.4,.17],[2.3,.5]]){c.globalAlpha=ga*a;c.lineWidth=ww*m;c.stroke();}c.globalAlpha=ga;c.strokeStyle=col;c.lineWidth=ww;c.stroke();};
+    line(pts,w);
+    for(const k of [3,5,7]){const a=pts[k],d=sr(seed+k*9)<.5?-1:1,L=(y1-y0)*(.14+.14*sr(seed+k));line([a,[a[0]+d*L*.45,a[1]+L*.4],[a[0]+d*L*.6,a[1]+L*.75],[a[0]+d*L,a[1]+L]],w*.5);}
+  }
+  const DOTS={};
+  function glowDot(col){if(DOTS[col])return DOTS[col];const k=document.createElement('canvas');k.width=k.height=64;const c=k.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,col);g.addColorStop(.3,col+'88');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(0,0,64,64);return DOTS[col]=k;}
+  function star4(c,x,y,s,rot,col,a){
+    c.save();c.translate(x,y);c.globalAlpha=a*.55;c.drawImage(glowDot(col),-s,-s,2*s,2*s);c.rotate(rot);c.globalAlpha=a;c.fillStyle=col;c.beginPath();
+    for(let i=0;i<8;i++){const g=i*Math.PI/4,q=i%2?s*.17:s;c.lineTo(Math.cos(g)*q,Math.sin(g)*q);}c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,0,s*.16,0,7);c.fill();c.restore();
+  }
+  const ease=(a,b,t)=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f);};
+  const POWERFX={
+    larry(c,W,H,t){ // Thunderstorm
+      c.fillStyle=`rgba(4,8,20,${.75*ease(0,.4,t)})`;c.fillRect(0,0,W,H);
+      const hits=[.45,.62,1.15,1.7,1.86,2.5,3.2,3.35,4.1,4.9,5.6];
+      hits.forEach((h,k)=>{const d=t-h;if(d<0||d>.42)return;const f=1-d/.42;c.fillStyle=`rgba(170,205,255,${.38*f*f})`;c.fillRect(0,0,W,H);
+        for(let b=0;b<2;b++){const x=W*(.06+.88*sr(k*5+b*2+1));c.globalAlpha=Math.min(1,f*1.6)*(d>.1&&d<.16?.25:1);bolt(c,x,H*.1,x+(sr(k+b*7)-.5)*W*.22,H*(.75+.25*sr(k+b)),k*31+b*17,5.5,'#ffffff','#5aa8ff');c.globalAlpha=1;}});
+      for(let i=0;i<34;i++){const x=((sr(i)*1.3+t*.025*(1+sr(i+9)))%1.3-.15)*W,y=H*(.0+.12*sr(i+50)),r=H*(.1+.1*sr(i+80));const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(52,66,96,.85)');g.addColorStop(1,'rgba(30,40,64,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);}
+      c.strokeStyle='rgba(165,200,255,.38)';c.lineWidth=2;c.beginPath();for(let i=0;i<170;i++){const x=sr(i)*W*1.15,y=((sr(i+300)+t*(1.5+sr(i+7)*.5))%1.15-.1)*H;c.moveTo(x,y);c.lineTo(x-9,y+34);}c.stroke();
+    },
+    liz(c,W,H,t){ // Night Flight
+      c.fillStyle=`rgba(10,3,14,${.72*ease(0,.5,t)})`;c.fillRect(0,0,W,H);
+      const mx=W*.78,my=H*.27,mr=H*.2,ma=ease(.1,.8,t);const g=c.createRadialGradient(mx,my,mr*.7,mx,my,mr*2.4);g.addColorStop(0,`rgba(255,225,205,${.55*ma})`);g.addColorStop(1,'rgba(255,90,90,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+      c.globalAlpha=ma;c.fillStyle='#ffeadb';c.beginPath();c.arc(mx,my,mr,0,7);c.fill();c.fillStyle='rgba(215,170,155,.5)';[[-.3,-.2,.2],[.25,.3,.26],[.35,-.35,.13],[-.35,.4,.12]].forEach(([a,b,r])=>{c.beginPath();c.arc(mx+a*mr,my+b*mr,r*mr,0,7);c.fill();});c.globalAlpha=1;
+      const path=u=>[W*(-.12+1.24*u),H*(.86-.72*Math.sin(Math.PI*Math.min(1,u*.95))+.1*u)];
+      const wing=(u,sc)=>{if(u<0||u>1.02)return;const [x,y]=path(u),[x2,y2]=path(u+.01),an=Math.atan2(y2-y,x2-x),fl=Math.sin(t*9)*.45,S=H*sc;
+        for(let k=0;k<3;k++){c.beginPath();for(let q=0;q<=22;q++){const v=u-q*.013;const [a,b]=path(v);const off=(k-1)*S*.34*(1-q/40);q?c.lineTo(a,b+off):c.moveTo(a,b+off);}const lg=c.createLinearGradient(x,y,...path(u-.28));lg.addColorStop(0,'rgba(255,60,60,.95)');lg.addColorStop(1,'rgba(255,40,40,0)');c.strokeStyle=lg;c.lineWidth=S*(k===1?.075:.035);c.lineCap='round';const lw=c.lineWidth;c.globalAlpha=.25;c.lineWidth=lw*2.4;c.stroke();c.globalAlpha=1;c.lineWidth=lw;c.stroke();}
+        c.save();c.translate(x,y);c.rotate(an*.6);c.fillStyle='#0b0710';c.strokeStyle='#ff4a4a';c.lineWidth=S*.014;
+        for(const m of [1,-1]){c.save();c.scale(1,m*(1+fl*(m>0?.25:1)));c.beginPath();c.moveTo(S*.16,0);c.bezierCurveTo(S*.1,-S*.35,-S*.12,-S*.72,-S*.55,-S*.92);[[-.42,-.66],[-.66,-.62],[-.44,-.42],[-.64,-.32],[-.36,-.2],[-.45,-.06]].forEach(([a,b])=>c.lineTo(a*S,b*S));c.lineTo(-S*.1,0);c.closePath();c.fill();c.stroke();c.restore();}
+        c.beginPath();c.ellipse(-S*.02,0,S*.3,S*.075,0,0,7);c.fill();c.stroke();c.beginPath();c.arc(S*.3,0,S*.075,0,7);c.fill();c.stroke();c.restore();};
+      wing((t-.3)/2.3,.3);wing((t-3)/2.6,.22);
+      for(let i=0;i<46;i++){const b=.6+sr(i)*3.4,d=t-b;if(d<0||d>3)continue;const x=W*sr(i+20)+Math.sin(d*2+i)*30,y=H*(sr(i+40)*.6)+d*H*.16;c.save();c.translate(x,y);c.rotate(Math.sin(d*2.4+i)*1.1);c.globalAlpha=Math.min(1,d*3)*(1-d/3);c.fillStyle=i%3?'#1c1220':'#d92f3a';c.strokeStyle='#ff5a5a';c.lineWidth=1.2;c.beginPath();c.ellipse(0,0,5,19+8*sr(i),0,0,7);c.fill();c.stroke();c.restore();}
+      c.globalAlpha=1;
+    },
+    nic(c,W,H,t){ // Nitro Boost
+      c.fillStyle=`rgba(6,10,20,${.7*ease(0,.3,t)})`;c.fillRect(0,0,W,H);
+      const sp=ease(.1,1,t);
+      for(let i=0;i<120;i++){const y=sr(i)*H,v=1.4+sr(i+60)*2.4,x=((sr(i+200)+1.6-(t*v)%1.6)%1.6-.3)*W,L=W*(.06+.2*sr(i+90))*sp;const g=c.createLinearGradient(x,0,x+L,0);const col=i%4===0?'255,150,40':i%4===1?'90,190,255':'225,235,250';g.addColorStop(0,`rgba(${col},.85)`);g.addColorStop(1,`rgba(${col},0)`);c.strokeStyle=g;c.lineWidth=1.5+3*sr(i+11);c.beginPath();c.moveTo(x,y);c.lineTo(x+L,y);c.stroke();}
+      const jet=(u,y,s)=>{if(u<0||u>1.5)return;const x=W*(-.1+1.15*u*u);c.globalCompositeOperation='lighter';
+        for(let i=0;i<70;i++){const f=sr(i+Math.floor(t*30)),d=f*W*.42*s,r=H*.075*s*(1-f)*(0.6+.6*sr(i+5)),yy=y+(sr(i*2+Math.floor(t*30))-.5)*H*.09*s*(.4+f);const g=c.createRadialGradient(x-d,yy,0,x-d,yy,r+2);const a=.55*(1-f);g.addColorStop(0,f<.25?`rgba(150,215,255,${a})`:`rgba(255,${Math.round(190-130*f)},40,${a})`);g.addColorStop(1,'rgba(255,60,0,0)');c.fillStyle=g;c.fillRect(x-d-r-2,yy-r-2,2*r+4,2*r+4);}
+        c.globalCompositeOperation='source-over';c.save();c.translate(x,y);const S=H*.1*s;c.fillStyle='#d7dee8';c.strokeStyle='#e2412f';c.lineWidth=S*.09;c.beginPath();c.moveTo(S*1.7,0);c.quadraticCurveTo(S*.7,-S*.5,-S*.5,-S*.36);c.lineTo(-S*.8,-S*.75);c.lineTo(-S*.35,0);c.lineTo(-S*.8,S*.75);c.lineTo(-S*.5,S*.36);c.quadraticCurveTo(S*.7,S*.5,S*1.7,0);c.closePath();c.fill();c.stroke();c.restore();};
+      jet((t-.35)/1.25,H*.2,1.25);jet((t-1.9)/1.3,H*.84,1);jet((t-3.4)/1.3,H*.13,.9);jet((t-4.7)/1.2,H*.88,1.1);
+    },
+    manue(c,W,H,t){ // Mind Blast
+      c.fillStyle=`rgba(14,4,28,${.74*ease(0,.4,t)})`;c.fillRect(0,0,W,H);const x=W/2,y=H/2,R=Math.hypot(x,y);c.globalCompositeOperation='lighter';
+      for(let i=0;i<60;i++){const d=(sr(i)+1-(t*.8)%1)%1;if(t>.9)break;const a=sr(i+70)*6.283,rr=R*d;c.fillStyle=`rgba(200,120,255,${(1-d)*.9})`;c.beginPath();c.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr,3+4*sr(i+3),0,7);c.fill();}
+      const core=t<.9?ease(0,.9,t):Math.max(.35,1-(t-.9)*.5);const g=c.createRadialGradient(x,y,0,x,y,H*.5*core);g.addColorStop(0,`rgba(240,205,255,${.95*core})`);g.addColorStop(.35,`rgba(170,70,255,${.55*core})`);g.addColorStop(1,'rgba(110,20,220,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+      for(let k=0;k<12;k++){const d=(t-.85-k*.42)/1.5;if(d<0||d>1)continue;const rr=R*1.05*d,a=1-d;c.beginPath();for(let q=0;q<=120;q++){const an=q/120*6.2832,w=rr*(1+.035*Math.sin(an*9+t*7+k*2));q?c.lineTo(x+Math.cos(an)*w,y+Math.sin(an)*w):c.moveTo(x+w,y);}c.strokeStyle=k%2?`rgba(255,120,235,${a})`:`rgba(165,95,255,${a})`;const lw=3+18*a;c.globalAlpha=.16;c.lineWidth=lw*3.4;c.stroke();c.globalAlpha=.3;c.lineWidth=lw*1.9;c.stroke();c.globalAlpha=1;c.lineWidth=lw;c.stroke();}
+      if(t>.85)for(let i=0;i<9;i++){const s=Math.floor(t*11)+i*13,a=sr(s)*6.283;c.globalAlpha=.75;bolt(c,x+Math.cos(a)*H*.12,y+Math.sin(a)*H*.12,x+Math.cos(a)*R*.95,y+Math.sin(a)*R*.95,s,2.2,'#f6e6ff','#a64dff');c.globalAlpha=1;}
+      if(t>.85&&t<1.2){c.fillStyle=`rgba(230,190,255,${.7*(1-(t-.85)/.35)})`;c.fillRect(0,0,W,H);}
+      c.globalCompositeOperation='source-over';
+    },
+    sofi(c,W,H,t){ // Second Sun
+      c.fillStyle=`rgba(16,12,4,${.6*ease(0,.4,t)})`;c.fillRect(0,0,W,H);const x=W/2,y=H*(1.12-.4*ease(.1,2.2,t)),up=ease(.1,1.6,t);c.globalCompositeOperation='lighter';
+      c.save();c.translate(x,y);c.rotate(t*.13);for(let i=0;i<18;i++){c.rotate(6.2832/18);const g=c.createLinearGradient(0,0,0,-H*1.25);g.addColorStop(0,`rgba(255,215,90,${.34*up})`);g.addColorStop(1,'rgba(255,190,60,0)');c.fillStyle=g;c.beginPath();c.moveTo(-H*.03,0);c.lineTo(-H*(i%2?.13:.08),-H*1.25);c.lineTo(H*(i%2?.13:.08),-H*1.25);c.lineTo(H*.03,0);c.fill();}c.restore();
+      const g=c.createRadialGradient(x,y,0,x,y,H*.62);g.addColorStop(0,`rgba(255,250,215,${up})`);g.addColorStop(.3,`rgba(255,212,85,${.85*up})`);g.addColorStop(1,'rgba(255,170,40,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+      const C=['#ffe27a','#fff6cf','#7df0a0','#ffd24a','#c9ffd9'];
+      for(let i=0;i<150;i++){const b=.15+sr(i)*1.2,life=1.1+sr(i+31)*1.3,d=t-b;if(d<0)continue;const n=Math.floor(d/life),f=(d%life)/life,k=i+n*151;const px=W*sr(k+7),py=H*(sr(k+77)*1.05-.05)+f*H*.1,a=Math.sin(Math.PI*f);star4(c,px,py,(7+24*Math.pow(sr(k+3),2.2))*(.5+.6*a)*H/720,sr(k)*1.5+t*.7,C[k%5],a);}
+      c.globalCompositeOperation='source-over';
+    }
+  };
+  function powerFx(h){
+    const o=$('ov'),k=document.createElement('canvas');k.className='fxc';const r=o.getBoundingClientRect(),q=Math.min(1,1280/Math.max(1,r.width));k.width=Math.round(r.width*q)||1280;k.height=Math.round(r.height*q)||720;o.appendChild(k);
+    const c=k.getContext('2d'),t0=performance.now();
+    const f=()=>{if(!k.isConnected){o.classList.remove('fxon');return;}const t=window.__fxt!=null?window.__fxt:(performance.now()-t0)/1000;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,k.width,k.height);POWERFX[h](c,k.width,k.height,t);requestAnimationFrame(f);};f();
+  }
+  async function flash(html,ms=2600){ms=Math.max(3000,ms*1.3);const fh=FXH;FXH=null;ov(`<div class="card">${html}</div>`);if(fh&&POWERFX[fh]){ms+=1700;$('ov').classList.add('fxon');powerFx(fh);}await sleep(ms);ovOff();}
 
   // ---------- sounds (made in the browser, nothing to download) ----------
   let AC=null;
@@ -3210,7 +3342,11 @@ if(MODE==='tv'){
   }
   function score(c,out,kind,t0){
     const N=(m)=>440*Math.pow(2,(m-69)/12);
+    if(kind==='good2'){[[67,.14],[72,.14],[76,.14],[79,.26],[76,.13],[79,.6]].reduce((at,[m,l])=>{tone(c,out,N(m),at,l,.24,'square');tone(c,out,N(m+12),at,l,.2);return at+l+.02;},t0);return 1.7;}
+    if(kind==='good3'){for(let i=0;i<14;i++){const m=[72,74,76,79,81][i%5]+12*Math.floor(i/5);tone(c,out,N(m),t0+i*.055,.35,.13,'sine');}[84,88,91].forEach(m=>tone(c,out,N(m),t0+.82,1,.12));return 2;}
     if(kind==='good'){[72,76,79,84].forEach((m,i)=>{tone(c,out,N(m),t0+i*.12,i===3?.9:.3,.28);tone(c,out,N(m+12),t0+i*.12,i===3?.9:.25,.08,'sine');});return 1.4;}
+    if(kind==='bad2'){tone(c,out,1150,t0,1.15,.24,'sine',110);tone(c,out,95,t0+1.2,.4,.6,'sine',42);tone(c,out,160,t0+1.2,.16,.3,'triangle',60);return 1.8;}
+    if(kind==='bad3'){[[67,.3],[63,.3],[60,.3],[56,.45],[55,1.2]].reduce((at,[m,l],i)=>{tone(c,out,N(m-7),at,l,.3);tone(c,out,N(m-19),at,l,.24,'sine');if(i===4)tone(c,out,N(m-4),at,l,.16);return at+l+.03;},t0);return 2.9;}
     if(kind==='bad'){[[58,.38],[57,.38],[56,.38],[55,1.1]].reduce((at,[m,l],i)=>{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;lp.connect(out);tone(c,lp,N(m),at,l,.3,'sawtooth',i===3?N(m-2):N(m)*.985);return at+l+.03;},t0);return 2.4;}
     // win: fanfare, then the Jingle Bells chorus (1857, public domain)
     [[67,0,.16],[67,.18,.16],[67,.36,.16],[72,.54,.5],[76,1.06,.25],[79,1.33,.9]].forEach(([m,a,l])=>{[0,-5,-12].forEach((d,k)=>tone(c,out,N(m+d),t0+a,l,k?.07:.2,'square'));});
@@ -3220,8 +3356,21 @@ if(MODE==='tv'){
     for(let k=0;k<32;k++)[3100,4300,5600].forEach(f=>tone(c,out,f,s0+k*b,.09,.018,'square'));
     return at-t0+.5;
   }
-  function sfx(kind){window.__sfx=(window.__sfx||[]).concat(kind);try{if(!AC)return;if(AC.state==='suspended')AC.resume();const g=AC.createGain();g.gain.value=.8;g.connect(AC.destination);score(AC,g,kind,AC.currentTime+.05);}catch(_){}}
+  const BAG={good:[],bad:[]},LASTS={};
+  function pickSound(k){if(!BAG[k])return k;if(!BAG[k].length){BAG[k]=[k,k+'2',k+'3'].sort(()=>Math.random()-.5);if(BAG[k][0]===LASTS[k])BAG[k].push(BAG[k].shift());}return LASTS[k]=BAG[k].shift();}
+  function sfx(kind){kind=pickSound(kind);window.__sfx=(window.__sfx||[]).concat(kind);try{if(!AC)return;if(AC.state==='suspended')AC.resume();const g=AC.createGain();g.gain.value=.8;g.connect(AC.destination);score(AC,g,kind,AC.currentTime+.05);}catch(_){}}
   window.__score=score;
+
+  // ---------- things falling from the top ----------
+  const MENORAH=(()=>{let s='';for(let i=0;i<9;i++){const x=10+i*10,y=i===4?22:32;s+=`<rect x="${x-2}" y="${y}" width="4" height="${i===4?16:14}" fill="#eaf3ff"/><circle cx="${x}" cy="${y-6}" r="7" fill="#2f8bff" opacity=".45"/><path d="M${x} ${y-13} q4.5 7 0 12 q-4.5 -5 0 -12Z" fill="#7cc4ff"/>`;}
+    for(let k=1;k<=4;k++)s+=`<path d="M${50-k*10} 46 V50 A${k*10} ${k*8} 0 0 0 ${50+k*10} 50 V46" fill="none" stroke="#e7bd55" stroke-width="3.2"/>`;
+    return `<svg viewBox="0 0 100 100" width="100%">${s}<path d="M50 38V90M32 93H68" stroke="#e7bd55" stroke-width="4.5" stroke-linecap="round"/></svg>`;})();
+  function fall(kind){
+    const D=document.createElement('div');D.className='fall';let h='';const R=Math.random;
+    if(kind==='menorah')for(let i=0;i<26;i++){const w=4.5+R()*4.5;h+=`<i style="left:${R()*96}%;width:calc(${w}*var(--u));animation-duration:${3+R()*2}s;animation-delay:${R()*1.8}s;--rot:${R()*40-20}deg">${MENORAH}</i>`;}
+    else for(let i=0;i<240;i++){const big=R()<.16,w=big?2.2+R()*3.4:.4+R()*1.1;h+=`<i class="fl" style="left:${R()*100}%;width:calc(${w}*var(--u));height:calc(${w}*var(--u));animation-duration:${big?1.3+R()*1.2:1.6+R()*2.2}s;animation-delay:${R()*2.6}s;--rot:${R()*200}deg"></i>`;}
+    D.innerHTML=h;Promise.resolve().then(()=>$('ov').appendChild(D));
+  }
 
   // ---------- movement ----------
   async function step(p,to){
@@ -3262,7 +3411,7 @@ if(MODE==='tv'){
   function beginPlay(){
     S.phase='play';
     S.order=S.players.map((_,i)=>i).sort(()=>Math.random()-.5);
-    S.players.forEach(p=>{p.pos=1;p.cards=[];p.skip=false;p.nun=0;p.menorah=false;p.powerUsed=false;p.extra=false;});
+    S.players.forEach(p=>{p.pos=1;p.cards=[];p.skip=false;p.nun=0;p.menorah=false;p.powerUsed=false;p.extra=false;p.turns=0;});S.unlockShown=false;
     drawBoard();dieFace(1);log('The race is on!');sendAll();
     loop();
   }
@@ -3286,32 +3435,35 @@ if(MODE==='tv'){
     while(!S.winner){
       const p=curP();side();sendAll();
       if(p.skip){const why=p.skipWhy||'snowed in';p.skip=false;p.skipWhy='';log(`${p.name} skips a turn (${why})`);await flash(`<h3>${why==='slipped on the ice'?'🧊 Still getting up off the ice':why==='frozen solid'?'❄ Frozen solid':'❄ Snowed in'}</h3><p>${esc(p.name)} skips this turn.</p>`,2200);}
-      else{await takeTurn(p);if(p.extra&&!S.winner){p.extra=false;side();await flash(`<h3>☀️ Second Sun</h3><p>${esc(p.name)} takes another turn!</p>`,1800);await takeTurn(p);}}
+      else{await takeTurn(p);p.turns=(p.turns||0)+1;if(p.extra&&!S.winner){p.extra=false;side();await flash(`<h3>☀️ Second Sun</h3><p>${esc(p.name)} takes another turn!</p>`,1800);await takeTurn(p);}}
       if(S.winner)break;
       if(p.nun>0)p.nun--;
-      S.turn++;if(S.turn%S.order.length===0)S.round++;
+      S.turn++;S.moved=false;if(S.turn%S.order.length===0)S.round++;
       await beat();
     }
     S.phase='over';sendAll();
   }
+  const unlocked=()=>S.players.every(p=>(p.turns||0)>=2);
   async function takeTurn(p){
+    S.moved=false;
+    if(unlocked()&&!S.unlockShown){S.unlockShown=true;side();await flash('<h3>⚡ Powers unlocked!</h3><p>Everyone has had 2 turns. You can now use your special power before you roll, once per game.</p>',3500);}
     const minPos=Math.min(...S.players.map(x=>x.pos));
     // (no catch-up card)
     let boost=0,cocoa=false,used=false,coffee=false;
     for(;;){
-      const a=await ask(p,'turn',{used,boost,cocoa,power:!p.powerUsed},0);
+      const a=await ask(p,'turn',{used,boost,cocoa,power:!p.powerUsed&&unlocked(),locked:!p.powerUsed&&!unlocked()},0);
       if(!a)continue;if(a.kind==='roll')break;
-      if(a.kind==='power'&&!p.powerUsed&&p.hero){
+      if(a.kind==='power'&&!p.powerUsed&&p.hero&&unlocked()){
         const H=HEROES[p.hero];
         const fx=H.fx,T=`<h3 style="color:${H.c}">${esc(H.n)}: ${esc(H.p)}!</h3>`;
-        if(fx==='boost6'){p.powerUsed=true;boost+=3;log(`${p.name} hit the Nitro (+3)`);await flash(`${T}<p>${esc(p.name)} adds 3 to this roll.</p>`,2200);}
+        if(fx==='boost6'){p.powerUsed=true;boost+=3;log(`${p.name} hit the Nitro (+3)`);FXH=p.hero;await flash(`${T}<p>${esc(p.name)} adds 3 to this roll.</p>`,2200);}
         else if(fx==='freeze'||fx==='snipe'){const tg=S.players.find(x=>x.pid===a.target&&x!==p);if(!tg)continue;p.powerUsed=true;
-          if(fx==='freeze'){tg.skip=true;tg.skipWhy='frozen solid';log(`${p.name} froze ${tg.name} solid`);side();await flash(`${T}<p>${esc(tg.name)} is frozen solid and loses their next turn.</p>`,2400);}
-          else{log(`${p.name} blasted ${tg.name} (−${back(tg,4)})`);await flash(`${T}<p>Direct hit. ${esc(tg.name)} ${backTxt(tg,4)}.</p>`,2200);await moveBy(tg,-4);}}
-        else if(fx==='flood'){p.powerUsed=true;log(`${p.name} called down a Thunderstorm`);await flash(`${T}<p>Thunder and lightning! Everyone else is blown back 2.</p>`,2400);for(const x of S.players)if(x!==p)await moveBy(x,-2);}
-        else if(fx==='swap'){const ah=flyTo(p,S.players);if(!ah)continue;p.powerUsed=true;const a1=p.pos;p.pos=ah.pos;ah.pos=a1;placePieces();side();sendView(ah);log(`${p.name} swooped past ${ah.name}`);await flash(`${T}<p>${esc(p.name)} swoops over ${esc(ah.name)} and swaps places.</p>`,2400);}
-        else if(fx==='coffee'){p.powerUsed=true;coffee=true;log(`${p.name} downed a Coffee Rush`);await flash(`${T}<p>${esc(p.name)} rolls two dice and adds them together.</p>`,2200);}
-        else if(fx==='extra'){p.powerUsed=true;p.extra=true;log(`${p.name} called a Second Sun`);await flash(`${T}<p>${esc(p.name)} will take another turn after this one.</p>`,2200);}
+          if(fx==='freeze'){tg.skip=true;tg.skipWhy='frozen solid';log(`${p.name} froze ${tg.name} solid`);side();FXH=p.hero;await flash(`${T}<p>${esc(tg.name)} is frozen solid and loses their next turn.</p>`,2400);}
+          else{log(`${p.name} blasted ${tg.name} (−${back(tg,4)})`);FXH=p.hero;await flash(`${T}<p>Direct hit. ${esc(tg.name)} ${backTxt(tg,4)}.</p>`,2200);await moveBy(tg,-4);}}
+        else if(fx==='flood'){p.powerUsed=true;log(`${p.name} called down a Thunderstorm`);FXH=p.hero;await flash(`${T}<p>Thunder and lightning! Everyone else is blown back 2.</p>`,2400);for(const x of S.players)if(x!==p)await moveBy(x,-2);}
+        else if(fx==='swap'){const ah=flyTo(p,S.players);if(!ah)continue;p.powerUsed=true;const a1=p.pos;p.pos=ah.pos;ah.pos=a1;placePieces();side();sendView(ah);log(`${p.name} swooped past ${ah.name}`);FXH=p.hero;await flash(`${T}<p>${esc(p.name)} swoops over ${esc(ah.name)} and swaps places.</p>`,2400);}
+        else if(fx==='coffee'){p.powerUsed=true;coffee=true;log(`${p.name} downed a Coffee Rush`);FXH=p.hero;await flash(`${T}<p>${esc(p.name)} rolls two dice and adds them together.</p>`,2200);}
+        else if(fx==='extra'){p.powerUsed=true;p.extra=true;log(`${p.name} called a Second Sun`);FXH=p.hero;await flash(`${T}<p>${esc(p.name)} will take another turn after this one.</p>`,2200);}
         sendView(p);side();continue;
       }
       if(a.kind==='card'&&!used&&p.cards.includes(a.card)){
@@ -3332,36 +3484,44 @@ if(MODE==='tv'){
       }
     }
     // roll
-    let r=await rollDie();p.lastRoll=r;
+    let r=await rollDie();S.moved=true;p.lastRoll=r;
     if(cocoa){await sleep(500);const r2=await rollDie();await flash(`<p>Hot Cocoa rolls: ${r} and ${r2}</p><div class="big">${Math.max(r,r2)}</div>`,1600);r=Math.max(r,r2);dieFace(r);}
     if(coffee){await beat();const r2=await rollDie();await flash(`<p>Coffee Rush: ${r} + ${r2}</p><div class="big">${r+r2}</div>`,1600);r=r+r2;}
     const total=r+boost;
     log(`${p.name} rolled ${r}${boost?' + '+boost:''}`);
     let target=p.pos+total;
-    if(target>40){
-      const over=40-dest(40,-(target-40));target=40-over;
-      await step(p,40);await flash(`<h3>Too far!</h3><p>${esc(p.name)} needed an exact roll and bounces back ${over}.</p>`,1800);
-      await step(p,target);
-    } else await step(p,target);
-    if(p.pos===40){return win(p);}
+    if(target>END){
+      const over=END-dest(END,-(target-END));target=END-over;
+      await step(p,END);await flash(`<h3>Too far!</h3><p>${esc(p.name)} needed an exact roll and bounces back ${over}.</p>`,1800);
+    }
+    await step(p,target);
+    if(p.pos===END){return win(p);}
     // wrestle
     const sp=SP[p.pos]||{};
     if(sp.k!=='safe'&&sp.k!=='dreidel'){
       const other=S.players.find(x=>x!==p&&x.pos===p.pos);
-      if(other){await beat();const won=await wrestle(p,other);if(!won)return;}
+      if(other){await beat();await wrestle(p,other);return;}
     }
     if(sp.k&&!['land','safe','start'].includes(sp.k))await beat();
     await resolveSpace(p);
-    if(p.pos===40)return win(p);
+    if(p.pos===END)return win(p);
   }
   async function wrestle(att,def){
     await flash(`<h3>Snow Wrestle!</h3><p>${esc(att.name)} landed on ${esc(def.name)}.</p>`,1800);
     if(def.nun>0){log(`${def.name}'s candle protects them`);await flash(`<h3>The candle is lit</h3><p>${esc(def.name)} wins automatically (Nun).</p>`,2200);await wrestleLose(att,def);return false;}
-    ov(`<div class="card"><h3>Snow Wrestle</h3><p>Both players: tap Roll on your phone! No rush.</p><div style="display:flex;justify-content:center;gap:calc(6*var(--u));margin-top:calc(1*var(--u))"><div><div class="big" id="wA">?</div><p>${esc(att.name)}</p></div><div class="big" style="align-self:center;font-size:calc(3*var(--u))">vs</div><div><div class="big" id="wB">?</div><p>${esc(def.name)}</p></div></div></div>`);
-    const roll=async(p,elId)=>{const v=await ask(p,'wrestle',{vs:p===att?def.name:att.name},0);let n=1+rnd(6);if(v&&v.cocoa&&removeCard(p,'cocoa')){const n2=1+rnd(6);n=Math.max(n,n2);log(`${p.name} used Hot Cocoa in the wrestle`);}const e=document.getElementById(elId);if(e)e.textContent=n;return n;};
-    const [a,b]=await Promise.all([roll(att,'wA'),roll(def,'wB')]);
+    ov(`<div class="card"><h3>Snow Wrestle</h3><p>Both players: tap Roll on your phone! No rush.</p><p id="wTie"><b>If it's a tie, you both roll again until someone wins.</b></p><div style="display:flex;justify-content:center;gap:calc(6*var(--u));margin-top:calc(1*var(--u))"><div><div class="big" id="wA">?</div><p>${esc(att.name)}</p></div><div class="big" style="align-self:center;font-size:calc(3*var(--u))">vs</div><div><div class="big" id="wB">?</div><p>${esc(def.name)}</p></div></div></div>`);
+    let again=false;
+    const roll=async(p,elId)=>{const v=await ask(p,'wrestle',{vs:p===att?def.name:att.name,again},0);let n=1+rnd(6);if(v&&v.cocoa&&removeCard(p,'cocoa')){const n2=1+rnd(6);n=Math.max(n,n2);log(`${p.name} used Hot Cocoa in the wrestle`);}const e=document.getElementById(elId);if(e)e.textContent=n;return n;};
+    let a,b;
+    for(;;){
+      [a,b]=await Promise.all([roll(att,'wA'),roll(def,'wB')]);
+      if(a!==b||ABORT)break;
+      again=true;const e=$('wTie');if(e)e.innerHTML=`<b style="color:#A32D2D">It's a tie, ${a} to ${b}! Both roll again.</b>`;
+      log(`Snow wrestle tied ${a}–${b}. Roll again!`);await beat();
+      ['wA','wB'].forEach(i=>{const x=$(i);if(x)x.textContent='?';});
+    }
     await beat();ovOff();
-    if(a>=b){log(`${att.name} won the snow wrestle (${a}–${b})`);await wrestleLose(def,att);return true;}
+    if(a>b){log(`${att.name} won the snow wrestle (${a}–${b})`);await wrestleLose(def,att);return true;}
     log(`${def.name} won the snow wrestle (${b}–${a})`);await wrestleLose(att,def);return false;
   }
   async function wrestleLose(loser,winner){
@@ -3372,14 +3532,14 @@ if(MODE==='tv'){
   async function resolveSpace(p,depth=0){
     const before=p.pos,sp=SP[p.pos];
     if(!sp||!pieceLayer)await resolveSpace0(p);
-    else{const {x,y}=XY[p.pos],R=p.pos===40?60:50,ring=PAL[sp.c][0];
+    else{const {x,y}=XY[p.pos],R=p.pos===END?60:50,ring=PAL[sp.c][0];
       const hl=el('circle',{cx:x,cy:y,r:R+10,fill:ring,'fill-opacity':.18,stroke:'#fff','stroke-width':7,class:'hl'},pieceLayer.parentNode);
       pieceLayer.parentNode.insertBefore(hl,pieceLayer);
       try{await resolveSpace0(p);}finally{hl.remove();}}
     // a space that moved you lands you on a new space: that space happens too (up to 3 in a row)
     if(!S.winner&&p.pos!==before){
       const k=(SP[p.pos]||{}).k,other=k==='safe'||k==='dreidel'||k==='start'?null:S.players.find(x=>x!==p&&x.pos===p.pos);
-      if(other){await beat();const won=await wrestle(p,other);if(!won)return;}
+      if(other){await beat();await wrestle(p,other);return;}
     }
     const ns=SP[p.pos];
     if(!S.winner&&depth<3&&p.pos!==before&&ns&&!['land','safe','start','pole'].includes(ns.k)){
@@ -3396,8 +3556,8 @@ if(MODE==='tv'){
       case 'hip':p.skip=true;p.skipWhy='slipped on the ice';log(`${p.name} slipped on the ice`);side();await flash(`<h3>Slipped on the ice!</h3><p>${esc(p.name)} stays here and misses the next turn.</p>`,2400);break;
       case 'bgift':await bonusGift(p);break;
       case 'back2':log(`${p.name} hit a Snowdrift`);await flash(`<h3>Snowdrift</h3><p>${esc(p.name)} goes back 2.</p>`,1600);await moveBy(p,-2);break;
-      case 'aval':log(`${p.name} got caught in an Avalanche`);await flash(`<h3>AVALANCHE!</h3><p>${esc(p.name)} is swept back 5.</p>`,2000);await moveBy(p,-5);break;
-      case 'lights':log(`${p.name} stopped for the Hanukkah lights`);await flash(`<h3>✨ Blue lights</h3><p>${esc(p.name)} got captivated by the wonderful blue lights of Hanukkah and goes back 2.</p>`,2600);await moveBy(p,-2);break;
+      case 'aval':fall('snow');log(`${p.name} got caught in an Avalanche`);await flash(`<h3>AVALANCHE!</h3><p>${esc(p.name)} is swept back 5.</p>`,3800);await moveBy(p,-5);break;
+      case 'lights':fall('menorah');log(`${p.name} stopped for the Hanukkah lights`);await flash(`<h3>✨ Blue lights</h3><p>${esc(p.name)} got captivated by the wonderful blue lights of Hanukkah and goes back 2.</p>`,4200);await moveBy(p,-2);break;
       case 'cut':log(`${p.name} took a Shortcut`);await flash(`<h3>Shortcut!</h3><p>${esc(p.name)} climbs the rope ladder up to the Landing.</p>`,1600);await climb(p,sp.to);break;
       case 'gift':await trivia(p);break;
       case 'ask':await askHelp(p);break;
@@ -3422,21 +3582,25 @@ if(MODE==='tv'){
   }
   async function askHelp(p){
     const avail=S.players.filter(x=>x!==p),roll=p.lastRoll||1;
-    ov(`<div class="card"><div class="hlbig" style="background:#1f8a4c">🤝 TRIVIA TEAMMATES</div><p>${esc(p.name)} gets a teammate for this question. Who will it be?</p><div class="spin" id="hs">…</div></div>`);
-    const h=avail[rnd(avail.length)],others=avail.filter(x=>x!==h).sort(()=>Math.random()-.5);
-    if(!others.length)await sleep(900);
-    for(let k=0;k<Math.max(others.length,others.length>1?4:others.length);k++){const x=others[k%others.length],e=$('hs');if(e){e.textContent=x.name;e.style.color=x.color;}await sleep(900);}
-    $('hs').textContent='⭐ '+h.name+' ⭐';$('hs').style.color=h.color;
+    ov(`<div class="card"><div class="hlbig" style="background:#1f8a4c">🤝 TRIVIA TEAMMATES</div><h3>${esc(p.name)} gets a teammate!</h3><p>You will answer one question together. Talk it over and agree on an answer.</p><p>Either of you can tap it on your phone. Get it right and you <b>both</b> move up.</p></div>`);
+    // full reading time the first two times, then a quick reminder
+    S.teamSeen=(S.teamSeen||0)+1;await sleep(S.teamSeen<=2?6000:3000);
+    const h=avail[rnd(avail.length)];
+    ov(`<div class="card"><div class="hlbig" style="background:#1f8a4c">🤝 TRIVIA TEAMMATES</div><p>Who will help ${esc(p.name)}?</p><div class="spin" id="hs">…</div></div>`);
+    if(avail.length>1){const seq=[];let k=(avail.indexOf(h)-9%avail.length+avail.length)%avail.length;for(let n=0;n<9;n++)seq.push(avail[(k+n)%avail.length]);
+      for(let n=0;n<seq.length;n++){const e=$('hs');if(e){e.textContent=seq[n].name;e.style.color=seq[n].color;}await sleep(350+n*70);}}
+    else await sleep(900);
+    $('hs').textContent='⭐ '+h.name+' ⭐';$('hs').classList.add('picked');$('hs').style.color=h.color;
     await beat();
     const cat=CATS[rnd(CATS.length)];const q=pickQ(cat,'e');
     ov(qCard(q,cat,null,`<p><b style="color:${p.color}">${esc(p.name)}</b> and <b style="color:${h.color}">${esc(h.name)}</b> work together. Agree on an answer, then either of you taps it. Right: ${esc(p.name)} moves up ${up(p,roll)} and ${esc(h.name)} moves up ${up(h,roll)}.</p>`));runTimer(25000);
     const v=await new Promise(res=>{let done=false,left=2;
       const got=(x,v)=>{if(done)return;if(v==null){if(--left<=0){done=true;res(null);}return;}done=true;[p,h].forEach(y=>{if(y!==x)cancelPrompt(y);});res(v);};
-      ask(p,'answer',{team:h.name,cat,q:q.q,o:q.o},25000,null).then(v=>got(p,v));ask(h,'answer',{team:p.name,cat,q:q.q,o:q.o},25000,null).then(v=>got(h,v));});
+      ask(p,'answer',{team:h.name,gain:up(p,roll),tgain:up(h,roll),cat,q:q.q,o:q.o},25000,null).then(v=>got(p,v));ask(h,'answer',{team:p.name,gain:up(h,roll),tgain:up(p,roll),cat,q:q.q,o:q.o},25000,null).then(v=>got(h,v));});
     const ok=v===q.a;
     sfx(ok?'good':'bad');$('op'+q.a).classList.add('right');if(v!=null&&!ok){const e=$('op'+v);if(e)e.classList.add('wrong');}
     $('qs').innerHTML=v==null?'Time ran out! No move this time.':(ok?`<b style="color:#27500A">Correct!</b> ${esc(p.name)} moves up ${up(p,roll)} and ${esc(h.name)} moves up ${up(h,roll)}.`:`<b style="color:#A32D2D">Wrong!</b> No move this time.`);
-    await sleep(4000);ovOff();
+    await sleep(3400);ovOff();
     if(ok){log(`${p.name} and ${h.name} got it together: +${up(p,roll)} and +${up(h,roll)}`);await moveBy(p,roll);await moveBy(h,roll);}
     else log(`${p.name} and ${h.name} missed the teammate question`);
   }
@@ -3450,7 +3614,7 @@ if(MODE==='tv'){
       D3.style.transform=`rotateX(-16deg) rotateZ(${w}deg) rotateY(${a}deg)`;if(k<1)requestAnimationFrame(f);else res();};requestAnimationFrame(f);});
     D3.style.transition='transform .6s cubic-bezier(.5,0,.6,1.4)';D3.style.transform=`rotateX(-16deg) rotateZ(26deg) translateX(calc(1.5*var(--u))) rotateY(${target}deg)`;await sleep(700);
     const msg={Gimel:'Gimel! Ahead 9 spaces.',Hei:'Hei! Ahead 4 spaces.',Shin:'Shin! Answer a trivia question to move up.',Nun:'Nun! Nothing happens this time.'}[r[1]];
-    $('dw').textContent=msg;if(r[1]==='Gimel'||r[1]==='Hei')sfx('good');await sleep(4000);ovOff();log(`${p.name} spun ${r[1]}`);
+    $('dw').textContent=msg;if(r[1]==='Gimel'||r[1]==='Hei')sfx('good');await sleep(3400);ovOff();log(`${p.name} spun ${r[1]}`);
     if(r[1]==='Gimel')await moveBy(p,9);
     else if(r[1]==='Hei')await moveBy(p,4);
     else if(r[1]==='Shin')await trivia(p);
@@ -3470,14 +3634,14 @@ if(MODE==='tv'){
     ov(`<div class="card"><h3>🔮 Trivia</h3><div class="spin" id="cs">…</div><p>${esc(p.name)}: get it right to move up ${roll} more!</p></div>`);
     // each subject is readable: the other four one at a time, then the chosen one
     for(const x of CATS.filter(x=>x!==cat).sort(()=>Math.random()-.5)){$('cs').textContent=x;await sleep(900);}
-    $('cs').textContent='⭐ '+cat+' ⭐';await beat();
+    $('cs').textContent='⭐ '+cat+' ⭐';$('cs').classList.add('picked');await beat();
     const q=pickQ(cat,'e');
     ov(qCard(q,cat,null,`<p><b>${esc(p.name)}</b> is answering on their phone. Right answer: move up ${roll}.</p>`));runTimer(15000);
-    const v=await ask(p,'answer',{cat,q:q.q,o:q.o},15000,null);
+    const v=await ask(p,'answer',{gain:roll,cat,q:q.q,o:q.o},15000,null);
     const ok=v===q.a;
     sfx(ok?'good':'bad');$('op'+q.a).classList.add('right');if(v!=null&&!ok)$('op'+v)&&$('op'+v).classList.add('wrong');
     $('qs').innerHTML=v==null?'Time ran out! No move this time.':(ok?`<b style="color:#27500A">Correct! Move up ${roll}.</b>`:`<b style="color:#A32D2D">Wrong! No move this time.</b>`);
-    await sleep(4000);ovOff();
+    await sleep(3400);ovOff();
     if(ok){log(`${p.name} got the ${cat} question right (+${roll})`);await step(p,p.pos+roll);}
     else log(`${p.name} missed the ${cat} question`);
   }
@@ -3487,7 +3651,7 @@ if(MODE==='tv'){
     ov(`<div class="confetti">${conf}</div><div class="card"><p style="font-size:calc(2*var(--u))">The North Pole has a new boss…</p>${p.hero&&PORTRAITS.w&&PORTRAITS.w[p.hero]?`<img src="${PORTRAITS.w[p.hero]}" style="height:34vh;border-radius:calc(1*var(--u));border:calc(.35*var(--u)) solid ${p.color};box-shadow:0 0 calc(3*var(--u)) ${p.color};margin:calc(.6*var(--u)) 0">`:''}<div class="big" style="color:${p.color};margin:calc(.6*var(--u)) 0">${esc(p.hero?HEROES[p.hero].n:p.name)}</div>${p.hero&&HEROES[p.hero].n.toLowerCase().includes(p.name.toLowerCase())?'':`<p style="font-size:calc(2*var(--u))">(${esc(p.name)})</p>`}<h3>is the new Santa! 🎅</h3><p>Mrs. Claus is already packing for Ibiza.</p><p class="small" style="margin-top:calc(1.4*var(--u));color:#555">The leader can start a new game from their phone.</p></div>`);
   }
   function resetGame(){
-    ovOff();S.winner=null;S.turn=0;S.round=1;S.used={};S.log=[];
+    ovOff();S.winner=null;S.turn=0;S.moved=false;S.round=1;S.used={};S.log=[];
     S.phase='play';beginPlay();
   }
 }
@@ -3547,7 +3711,7 @@ if(MODE==='phone'){
   function resp(value){if(!V.prompt||busy)return;busy=true;busyAt=Date.now();lastResp={t:'resp',id:V.prompt.id,value};send({t:'resp',id:V.prompt.id,value});render();}
   function header(){
     const me=V.me;$('phDot').setAttribute('style',dotStyle(me.hero,me.color));$('phDot').textContent=(me.name[0]||'?').toUpperCase();
-    $('phName').textContent=me.hero?HEROES[me.hero].n:'Pick your hero';$('phPos').textContent=V.phase==='play'||V.phase==='over'?(me.pos>=40?'At the Pole!':`${40-me.pos} to go`):'';
+    $('phName').textContent=me.hero?HEROES[me.hero].n:'Pick your hero';$('phPos').textContent=V.phase==='play'||V.phase==='over'?(me.pos>=END?'At the Pole!':`${END-me.pos} to go`):'';
   }
   function timerBar(){const p=V.prompt;if(!p||!p.ms)return '';const left=Math.max(0,p.ms-(Date.now()-p.at));return `<div class="timer"><div style="width:100%;animation:none" data-left="${left}" data-ms="${p.ms}"></div></div>`;}
   function handHTML(playable,targets){
@@ -3566,9 +3730,14 @@ if(MODE==='phone'){
       M.querySelectorAll('[data-hero]').forEach(x=>x.onclick=()=>send({t:'hero',id:x.dataset.hero}));
       return;
     }
+    if(/^rules/.test(V.phase)){
+      const one=V.phase!=='rules3',at=V.phase;
+      M.innerHTML=`<h2>The rules are on the TV</h2>${V.leader?`<p>Give everyone time to read.</p><button class="pbtn" id="go">${one?'Next':'Start the race'}</button>`:'<p>Read along. The race starts soon.</p>'}`;
+      const b=$('go');if(b)b.onclick=()=>{send({t:'go',at});b.disabled=true;b.textContent=one?'Next…':'Starting…';};return;
+    }
     if(V.phase==='lineup'){
-      M.innerHTML=V.leader?`<h2>Meet the contenders 📺</h2><p>When everyone is ready, start the race.</p><button class="pbtn" id="go">Begin the race</button>`:`<h2>Meet the contenders 📺</h2><p>Waiting for the leader to start the race.</p>`;
-      const b=$('go');if(b)b.onclick=()=>{send({t:'go'});b.disabled=true;b.textContent='Starting…';};return;
+      M.innerHTML=V.leader?`<h2>Meet the contenders 📺</h2><p>When everyone is ready, show the rules on the TV.</p><button class="pbtn" id="go">Show the rules</button>`:`<h2>Meet the contenders 📺</h2><p>Waiting for the leader to start the race.</p>`;
+      const b=$('go');if(b)b.onclick=()=>{send({t:'go',at:'lineup'});b.disabled=true;b.textContent='One moment…';};return;
     }
     if(V.phase==='intro'){
       M.innerHTML=`<h2>Eyes on the TV! 📺</h2><p>The story is starting.</p>${V.leader?'<button class="pbtn sec" id="sk">Skip the intro</button>':''}`;
@@ -3593,7 +3762,7 @@ if(MODE==='phone'){
         else if(sel.card){const list=sel.card==='snowball'?ahead:anyone;tgt=`<h2>${CARD_INFO[sel.card].t}: pick a target</h2><div class="targets">${list.length?list.map(x=>`<button class="pbtn sec" data-tg="${x.pid}"><span class="dot" style="background:${x.color};width:22px;height:22px;font-size:11px;border-width:2px;vertical-align:-4px;margin-right:6px">${esc(x.name[0])}</span>${esc(x.name)}</button>`).join(''):'<p>No one you can target right now.</p>'}<button class="pbtn red" id="cx">Cancel</button></div>`;}
         M.innerHTML=tgt||`<p><span class="pill">Your turn</span></p>
           <button class="pbtn rollbtn" id="rb" ${busy?'disabled':''}>🎲 ROLL</button>
-          ${me.hero&&d.power&&HEROES[me.hero].fx==='swap'&&!flyTo(me,V.players)?'<p class="small">⚡ Night Flight is not available this turn. The closest player ahead must be within 6 spaces and not on a Safe space.</p>':me.hero&&d.power?`<button class="pbtn" id="pw" style="background:${HEROES[me.hero].c};color:#fff">⚡ ${esc(HEROES[me.hero].p)} <span style="font-weight:400;font-size:14px">(once per game)</span></button><p class="small">${esc(HEROES[me.hero].d)}</p>`:(me.hero?'<p class="small">⚡ Hero power already used.</p>':'')}`;
+          ${me.hero&&d.locked?'<p class="small">⚡ Special powers unlock after everyone has had 2 turns.</p>':me.hero&&d.power&&HEROES[me.hero].fx==='swap'&&!flyTo(me,V.players)?'<p class="small">⚡ Night Flight is not available this turn. The closest player ahead must be within 6 spaces and not on a Safe space.</p>':me.hero&&d.power?`<button class="pbtn" id="pw" style="background:${HEROES[me.hero].c};color:#fff">⚡ ${esc(HEROES[me.hero].p)} <span style="font-weight:400;font-size:14px">(once per game)</span></button><p class="small">${esc(HEROES[me.hero].d)}</p>`:(me.hero?'<p class="small">⚡ Hero power already used.</p>':'')}`;
         const rb=$('rb');if(rb)rb.onclick=()=>resp({kind:'roll'});
         const pw=$('pw');if(pw)pw.onclick=()=>{const H=HEROES[me.hero];if(H.target){sel={power:1};render();}else resp({kind:'power'});};
         M.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{sel={};resp({kind:'power',target:b.dataset.pt});});
@@ -3606,7 +3775,7 @@ if(MODE==='phone'){
         $('y').onclick=()=>resp(true);$('n').onclick=()=>resp(false);break;
       case 'wrestle':{
         const hasC=me.cards.includes('cocoa');
-        M.innerHTML=`<h2>Snow Wrestle vs ${esc(d.vs)}!</h2><button class="pbtn rollbtn" id="wr">🎲 ROLL</button>${hasC?'<button class="pbtn sec" id="wc">☕ Use Hot Cocoa and roll (roll twice)</button>':''}`;
+        M.innerHTML=`<h2>${d.again?`It's a tie! Roll again vs ${esc(d.vs)}`:`Snow Wrestle vs ${esc(d.vs)}!`}</h2><button class="pbtn rollbtn" id="wr">🎲 ROLL</button>${hasC?'<button class="pbtn sec" id="wc">☕ Use Hot Cocoa and roll (roll twice)</button>':''}`;
         $('wr').onclick=()=>resp({});const wc=$('wc');if(wc)wc.onclick=()=>resp({cocoa:true});break;}
       case 'triviaMode':{
         const others=d.others||[];
@@ -3625,7 +3794,7 @@ if(MODE==='phone'){
         M.innerHTML=`<h2>The challenge is yours!</h2><p>${esc(d.from)}'s challenge was passed to you: <b>${esc(d.cat)}</b> · ${d.diff==='h'?'Hard':'Easy'}. Get ready!</p><button class="pbtn" id="ok">Bring it on</button>`;
         $('ok').onclick=()=>resp(true);break;
       case 'answer':
-        M.innerHTML=`${d.cat?`<p><span class="pill">${esc(d.cat)}</span></p>`:''}<h2>${d.q?esc(d.q):'Look at the TV and answer!'}</h2>${d.team?`<p>🤝 You and <b>${esc(d.team)}</b> are teammates. Agree on an answer, then either of you taps it.</p>`:'<p>Tap your answer:</p>'}<div style="display:grid;gap:10px">${(d.o||['','','','']).map((x,i)=>`<button class="pbtn" data-a="${i}" style="text-align:left;white-space:normal;width:100%"><b>${'ABCD'[i]}</b>&nbsp;&nbsp;${esc(x)}</button>`).join('')}</div>`;
+        M.innerHTML=`${d.cat?`<p><span class="pill">${esc(d.cat)}</span></p>`:''}<h2>${d.q?esc(d.q):'Look at the TV and answer!'}</h2>${d.team?`<p>🤝 You and <b>${esc(d.team)}</b> are teammates. Agree on an answer, then either of you taps it.</p>${d.gain!=null?`<p><b>Right answer:</b> you move up <b>${d.gain}</b>, ${esc(d.team)} moves up <b>${d.tgain}</b>.</p>`:''}`:`<p>${d.gain!=null?`<b>Right answer:</b> you move up <b>${d.gain}</b>.`:'Tap your answer:'}</p>`}<div style="display:grid;gap:10px">${(d.o||['','','','']).map((x,i)=>`<button class="pbtn" data-a="${i}" style="text-align:left;white-space:normal;width:100%"><b>${'ABCD'[i]}</b>&nbsp;&nbsp;${esc(x)}</button>`).join('')}</div>`;
         M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>resp(+b.dataset.a));break;
       case 'bonus':
         M.innerHTML=`<h2>⭐ Bonus Trivia!</h2><p>You rolled a <b>${d.roll}</b>. Answer one trivia question:</p><p>✅ Right: move up <b>${d.up}</b><br>❌ Wrong: go back <b>${d.down}</b></p><button class="pbtn" id="by">Take the risk</button><button class="pbtn sec" id="bn">No thanks</button>`;
